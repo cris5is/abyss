@@ -11,9 +11,9 @@ var height: int
 var cells: Dictionary = {}   # Vector2i -> bitmask (laturile deschise)
 
 func can_move(from: Vector2i, dir: int) -> bool:
-	return 0
+	return 0 # controleaza daca player-ul poate merge inainte
 func neighbors(cell: Vector2i) -> Array[Vector2i]:
-	return [Vector2i(0, 0)]
+	return [Vector2i(0, 0)] #vecinii din toate directiile
 func is_wall_between(a: Vector2i, b: Vector2i) -> bool:
 	return 0
 static func make_test_maze(): #trebuie sa dee return MazeData(aista e labirint hard codat, pentru teste)
