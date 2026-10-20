@@ -16,6 +16,7 @@ extends Node3D
 
 func generate_in_editor() -> void:
 	var maze = RecursiveBacktracker.generate(maze_width,maze_height)
+	LoopAdder.add_loops(maze, maze_width)
 	maze.print_box_ascii()
 	build_3d_maze(maze)
 

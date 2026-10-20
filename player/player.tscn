@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://tcixmbdqrk8k"]
 
-[ext_resource type="Script" uid="uid://suyxcqp51ys7" path="res://game/camera_3d.gd" id="1_g1dw6"]
-[ext_resource type="Script" uid="uid://dpekbcucdcmxa" path="res://game/item_sway.gd" id="2_yw30f"]
+[ext_resource type="Script" uid="uid://suyxcqp51ys7" path="res://player/camera_3d.gd" id="1_g1dw6"]
+[ext_resource type="Script" uid="uid://burpj0fxtryd0" path="res://player/player.gd" id="1_yw30f"]
 [ext_resource type="PackedScene" uid="uid://dlkt8bqgdree8" path="res://light.glb" id="3_qjkh3"]
 
 [node name="Player" type="Node3D" unique_id=633808273]
+script = ExtResource("1_yw30f")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1527277051]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
@@ -12,19 +13,21 @@ fov = 80.0
 script = ExtResource("1_g1dw6")
 
 [node name="LeftHand" type="Node3D" parent="Camera3D" unique_id=1731882721]
-script = ExtResource("2_yw30f")
-sway_amount = 0.2
-max_sway = 0.2
 
 [node name="Light" parent="Camera3D/LeftHand" unique_id=214774037 instance=ExtResource("3_qjkh3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1502743, -1.0547873, -1.1033587)
 
 [node name="RightHand" type="Node3D" parent="Camera3D" unique_id=2102219656]
-script = ExtResource("2_yw30f")
-sway_amount = 0.2
-max_sway = 0.2
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Camera3D" unique_id=214980764]
 light_color = Color(0.9773143, 0.56907904, 0, 1)
-light_indirect_energy = 3.376
-light_volumetric_fog_energy = 3.059
+light_energy = 0.36
+light_indirect_energy = 3.216
+light_volumetric_fog_energy = 0.979
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1818873271]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=604883888]
+offset_right = 359.0
+offset_bottom = 123.0
+text = "debug info"
