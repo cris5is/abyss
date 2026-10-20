@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://baj8g26bmfty6"]
+
+[ext_resource type="PackedScene" uid="uid://ricv54jsw2dp" path="res://cell.glb" id="1_4p4fn"]
+[ext_resource type="Script" uid="uid://oi7mdnj6i0x3" path="res://maze/world/cell.gd" id="2_wrk57"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6my4e"]
+cull_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_52emh"]
+cull_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_22qoe"]
+cull_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q01pi"]
+cull_mode = 2
+
+[node name="cell" unique_id=773700083 instance=ExtResource("1_4p4fn")]
+script = ExtResource("2_wrk57")
+
+[node name="Floor" parent="." index="0" unique_id=41155982]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Wall_E" parent="." index="1" unique_id=132556154]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4, 0, 1.7484555e-07)
+material_override = SubResource("StandardMaterial3D_6my4e")
+
+[node name="Wall_N" parent="." index="2" unique_id=138490688]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.7484555e-07, 0, -3.9999998)
+material_override = SubResource("StandardMaterial3D_52emh")
+
+[node name="Wall_S" parent="." index="3" unique_id=1277288587]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 4)
+material_override = SubResource("StandardMaterial3D_22qoe")
+
+[node name="Wall_W" parent="." index="4" unique_id=1711155890]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4, 0, -1.7484555e-07)
+material_override = SubResource("StandardMaterial3D_q01pi")

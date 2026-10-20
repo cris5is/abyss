@@ -1,14 +1,16 @@
-extends Node
-@export var maze_size=int(5)
-func _ready():
-	# Aici apelăm funcția ta din MazeData
+extends Node3D
 
-	print("Se generează labirintul de test...")
-	var labirint_prebuilt = MazeData.make_test_maze()
-	print("Gata! Iată labirintul:")
-	var labirint_random=RecursiveBacktracker.generate(maze_size,maze_size)
-	print("Se generează labirintul random...")
-	labirint_random.print_box_ascii()
-	LoopAdder.add_loops(labirint_random,maze_size)
-	labirint_random.print_box_ascii()
-	print("Gata! Iată labirintul:")
+@onready var maze_level: MazeBuilder = $MazeLevel
+@onready var camera: Camera3D = $Camera3D
+var cell_size = 4.0
+var maze_size = 15
+
+func _ready() -> void:
+	var maze = RecursiveBacktracker.generate(maze_size,maze_size)
+# construim celulele 
+	if maze_level:
+		maze_level.build_3d_maze(maze)
+		camera.global_position = Vector3((maze_size * cell_size)/2, 40.0, (maze_size * cell_size)/2 )
+		print("o mars")
+	else:
+		printerr("patare nu merge")

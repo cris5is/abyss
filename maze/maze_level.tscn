@@ -1,3 +1,1773 @@
 [gd_scene format=3 uid="uid://r25kty7sub3g"]
 
+[ext_resource type="Script" uid="uid://drfhu5laudk8n" path="res://maze/world/maze_builder.gd" id="1_wysob"]
+[ext_resource type="PackedScene" uid="uid://baj8g26bmfty6" path="res://maze/world/cell.tscn" id="2_q01pi"]
+[ext_resource type="Script" uid="uid://oi7mdnj6i0x3" path="res://maze/world/cell.gd" id="3_q01pi"]
+
 [node name="MazeLevel" type="Node3D" unique_id=90842764]
+script = ExtResource("1_wysob")
+maze_width = 21
+maze_height = 21
+
+[node name="@Node3D@29384" type="Node3D" parent="." unique_id=773700083 instance=ExtResource("2_q01pi")]
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29385" type="Node3D" parent="." unique_id=1162037116 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29386" type="Node3D" parent="." unique_id=762240598 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29387" type="Node3D" parent="." unique_id=1714907098 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29388" type="Node3D" parent="." unique_id=1454151030 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 0)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29389" type="Node3D" parent="." unique_id=2021683250 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29390" type="Node3D" parent="." unique_id=828857947 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 0)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29391" type="Node3D" parent="." unique_id=175996910 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 0)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29392" type="Node3D" parent="." unique_id=542229887 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 0)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29393" type="Node3D" parent="." unique_id=817237596 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 0)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29394" type="Node3D" parent="." unique_id=202024504 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 0)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29395" type="Node3D" parent="." unique_id=2028462503 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 0)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29396" type="Node3D" parent="." unique_id=1180239406 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 0)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29397" type="Node3D" parent="." unique_id=1296294920 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 0)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29398" type="Node3D" parent="." unique_id=946979448 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 0)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29399" type="Node3D" parent="." unique_id=339265679 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 0)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29400" type="Node3D" parent="." unique_id=1283476979 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 0)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29401" type="Node3D" parent="." unique_id=2110298738 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0, 0)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29402" type="Node3D" parent="." unique_id=167800594 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 0)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29403" type="Node3D" parent="." unique_id=889277505 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 0, 0)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29404" type="Node3D" parent="." unique_id=2090315733 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, 0)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29405" type="Node3D" parent="." unique_id=527734715 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29406" type="Node3D" parent="." unique_id=1833824928 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 4)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29407" type="Node3D" parent="." unique_id=1856476401 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 4)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29408" type="Node3D" parent="." unique_id=227178049 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 4)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29409" type="Node3D" parent="." unique_id=345167323 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 4)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29410" type="Node3D" parent="." unique_id=1605630848 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 4)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29411" type="Node3D" parent="." unique_id=644442553 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 4)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29412" type="Node3D" parent="." unique_id=1248323798 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 4)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29413" type="Node3D" parent="." unique_id=1256435532 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 4)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29414" type="Node3D" parent="." unique_id=217858361 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 4)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29415" type="Node3D" parent="." unique_id=1542125191 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 4)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29416" type="Node3D" parent="." unique_id=273941710 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 4)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29417" type="Node3D" parent="." unique_id=2655410 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 4)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29418" type="Node3D" parent="." unique_id=1386770620 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 4)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29419" type="Node3D" parent="." unique_id=344866472 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 4)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29420" type="Node3D" parent="." unique_id=1844998975 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 4)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29421" type="Node3D" parent="." unique_id=410186528 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 4)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29422" type="Node3D" parent="." unique_id=1058799000 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0, 4)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29423" type="Node3D" parent="." unique_id=2068657195 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 4)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29424" type="Node3D" parent="." unique_id=189718742 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 0, 4)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29425" type="Node3D" parent="." unique_id=1117993913 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, 4)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29426" type="Node3D" parent="." unique_id=275100024 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29427" type="Node3D" parent="." unique_id=1279184274 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 8)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29428" type="Node3D" parent="." unique_id=1045416691 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 8)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29429" type="Node3D" parent="." unique_id=1551573397 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 8)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29430" type="Node3D" parent="." unique_id=1338766855 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 8)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29431" type="Node3D" parent="." unique_id=1299240935 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 8)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29432" type="Node3D" parent="." unique_id=1377026585 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 8)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29433" type="Node3D" parent="." unique_id=1951533246 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 8)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29434" type="Node3D" parent="." unique_id=1319446416 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 8)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29435" type="Node3D" parent="." unique_id=509925067 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 8)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29436" type="Node3D" parent="." unique_id=438902166 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 8)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29437" type="Node3D" parent="." unique_id=1993852968 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 8)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29438" type="Node3D" parent="." unique_id=609491385 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 8)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29439" type="Node3D" parent="." unique_id=1122211625 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 8)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29440" type="Node3D" parent="." unique_id=558703995 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 8)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29441" type="Node3D" parent="." unique_id=142336227 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 8)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29442" type="Node3D" parent="." unique_id=932797589 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 8)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29443" type="Node3D" parent="." unique_id=415827336 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0, 8)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29444" type="Node3D" parent="." unique_id=1164835257 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 8)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29445" type="Node3D" parent="." unique_id=1302512590 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 0, 8)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29446" type="Node3D" parent="." unique_id=832220316 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, 8)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29447" type="Node3D" parent="." unique_id=1154418944 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29448" type="Node3D" parent="." unique_id=301548929 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 12)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29449" type="Node3D" parent="." unique_id=2062020386 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 12)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29450" type="Node3D" parent="." unique_id=1511918214 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 12)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29451" type="Node3D" parent="." unique_id=98361630 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 12)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29452" type="Node3D" parent="." unique_id=938482311 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 12)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29453" type="Node3D" parent="." unique_id=110402839 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 12)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29454" type="Node3D" parent="." unique_id=725309160 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 12)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29455" type="Node3D" parent="." unique_id=246975590 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 12)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29456" type="Node3D" parent="." unique_id=2046034421 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 12)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29457" type="Node3D" parent="." unique_id=720080284 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 12)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29458" type="Node3D" parent="." unique_id=686978406 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 12)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29459" type="Node3D" parent="." unique_id=730329597 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 12)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29460" type="Node3D" parent="." unique_id=1745235817 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 12)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29461" type="Node3D" parent="." unique_id=591197997 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 12)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29462" type="Node3D" parent="." unique_id=145136517 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 12)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29463" type="Node3D" parent="." unique_id=678935959 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 12)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29464" type="Node3D" parent="." unique_id=1167618660 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0, 12)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29465" type="Node3D" parent="." unique_id=816155143 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 12)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29466" type="Node3D" parent="." unique_id=581173487 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 0, 12)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29467" type="Node3D" parent="." unique_id=719722319 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, 12)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29468" type="Node3D" parent="." unique_id=1701726771 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29469" type="Node3D" parent="." unique_id=1761728756 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 16)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29470" type="Node3D" parent="." unique_id=1438524718 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 16)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29471" type="Node3D" parent="." unique_id=1241140089 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 16)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29472" type="Node3D" parent="." unique_id=669347301 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 16)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29473" type="Node3D" parent="." unique_id=1424503894 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 16)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29474" type="Node3D" parent="." unique_id=5357754 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 16)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29475" type="Node3D" parent="." unique_id=53730226 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 16)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29476" type="Node3D" parent="." unique_id=1797894247 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 16)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29477" type="Node3D" parent="." unique_id=1250312499 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 16)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29478" type="Node3D" parent="." unique_id=1217582336 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 16)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29479" type="Node3D" parent="." unique_id=1833415588 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 16)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29480" type="Node3D" parent="." unique_id=1700225479 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 16)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29481" type="Node3D" parent="." unique_id=916964284 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 16)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29482" type="Node3D" parent="." unique_id=1394376623 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 16)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29483" type="Node3D" parent="." unique_id=2001398895 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 16)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29484" type="Node3D" parent="." unique_id=2084827496 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 16)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29485" type="Node3D" parent="." unique_id=1134977280 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0, 16)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29486" type="Node3D" parent="." unique_id=2106352641 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 16)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29487" type="Node3D" parent="." unique_id=133968596 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 0, 16)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29488" type="Node3D" parent="." unique_id=650867073 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, 16)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29489" type="Node3D" parent="." unique_id=1467098999 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29490" type="Node3D" parent="." unique_id=1702752885 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 20)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29491" type="Node3D" parent="." unique_id=860317887 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 20)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29492" type="Node3D" parent="." unique_id=1545687411 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 20)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29493" type="Node3D" parent="." unique_id=1536116626 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 20)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29494" type="Node3D" parent="." unique_id=465311273 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 20)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29495" type="Node3D" parent="." unique_id=1153141182 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 20)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29496" type="Node3D" parent="." unique_id=887259704 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 20)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29497" type="Node3D" parent="." unique_id=1116165401 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 20)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29498" type="Node3D" parent="." unique_id=1274958071 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 20)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29499" type="Node3D" parent="." unique_id=703587989 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 20)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29500" type="Node3D" parent="." unique_id=270845022 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 20)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29501" type="Node3D" parent="." unique_id=1069991342 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 20)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29502" type="Node3D" parent="." unique_id=41667474 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 20)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29503" type="Node3D" parent="." unique_id=560963810 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 20)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29504" type="Node3D" parent="." unique_id=420428182 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 20)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29505" type="Node3D" parent="." unique_id=314790857 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 20)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29506" type="Node3D" parent="." unique_id=1722907399 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0, 20)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29507" type="Node3D" parent="." unique_id=1870977985 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 20)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29508" type="Node3D" parent="." unique_id=1695035835 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 0, 20)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29509" type="Node3D" parent="." unique_id=406506253 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, 20)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29510" type="Node3D" parent="." unique_id=78748366 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 24)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29511" type="Node3D" parent="." unique_id=1456544467 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 24)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29512" type="Node3D" parent="." unique_id=711819604 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 24)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29513" type="Node3D" parent="." unique_id=1500499107 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 24)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29514" type="Node3D" parent="." unique_id=283080386 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 24)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29515" type="Node3D" parent="." unique_id=1181287984 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 24)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29516" type="Node3D" parent="." unique_id=977510207 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 24)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29517" type="Node3D" parent="." unique_id=1619250113 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 24)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29518" type="Node3D" parent="." unique_id=798505684 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 24)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29519" type="Node3D" parent="." unique_id=624823239 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 24)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29520" type="Node3D" parent="." unique_id=1443190637 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 24)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29521" type="Node3D" parent="." unique_id=255565269 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 24)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29522" type="Node3D" parent="." unique_id=1410705736 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 24)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29523" type="Node3D" parent="." unique_id=277851924 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 24)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29524" type="Node3D" parent="." unique_id=865514640 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 24)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29525" type="Node3D" parent="." unique_id=1065765129 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 24)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29526" type="Node3D" parent="." unique_id=2099474577 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 24)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29527" type="Node3D" parent="." unique_id=1980388489 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0, 24)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29528" type="Node3D" parent="." unique_id=908113219 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 24)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29529" type="Node3D" parent="." unique_id=2084048315 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 0, 24)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29530" type="Node3D" parent="." unique_id=238005409 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, 24)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29531" type="Node3D" parent="." unique_id=119312831 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 28)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29532" type="Node3D" parent="." unique_id=1584152747 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 28)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29533" type="Node3D" parent="." unique_id=1857020611 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 28)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29534" type="Node3D" parent="." unique_id=496307489 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 28)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29535" type="Node3D" parent="." unique_id=1217259062 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 28)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29536" type="Node3D" parent="." unique_id=267237726 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 28)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29537" type="Node3D" parent="." unique_id=1333803200 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 28)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29538" type="Node3D" parent="." unique_id=196399021 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 28)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29539" type="Node3D" parent="." unique_id=1207312676 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 28)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29540" type="Node3D" parent="." unique_id=688566096 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 28)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29541" type="Node3D" parent="." unique_id=98672383 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 28)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29542" type="Node3D" parent="." unique_id=449880440 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 28)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29543" type="Node3D" parent="." unique_id=920431411 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 28)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29544" type="Node3D" parent="." unique_id=949395021 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 28)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29545" type="Node3D" parent="." unique_id=1947847136 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 28)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29546" type="Node3D" parent="." unique_id=1711194554 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 28)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29547" type="Node3D" parent="." unique_id=625820680 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 28)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29548" type="Node3D" parent="." unique_id=1598274284 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0, 28)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29549" type="Node3D" parent="." unique_id=477292894 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 28)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29550" type="Node3D" parent="." unique_id=318367996 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 0, 28)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29551" type="Node3D" parent="." unique_id=369743965 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, 28)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29552" type="Node3D" parent="." unique_id=1655612181 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 32)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29553" type="Node3D" parent="." unique_id=877937025 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 32)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29554" type="Node3D" parent="." unique_id=504499155 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 32)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29555" type="Node3D" parent="." unique_id=1091687100 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 32)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29556" type="Node3D" parent="." unique_id=790713689 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 32)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29557" type="Node3D" parent="." unique_id=400130195 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 32)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29558" type="Node3D" parent="." unique_id=512158891 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 32)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29559" type="Node3D" parent="." unique_id=1921573976 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 32)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29560" type="Node3D" parent="." unique_id=1350083323 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 32)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29561" type="Node3D" parent="." unique_id=1006393296 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 32)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29562" type="Node3D" parent="." unique_id=730646538 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 32)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29563" type="Node3D" parent="." unique_id=929596874 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 32)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29564" type="Node3D" parent="." unique_id=181251803 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 32)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29565" type="Node3D" parent="." unique_id=1055757112 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 32)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29566" type="Node3D" parent="." unique_id=1469640640 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 32)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29567" type="Node3D" parent="." unique_id=1428917060 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 32)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29568" type="Node3D" parent="." unique_id=1130864180 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 32)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29569" type="Node3D" parent="." unique_id=2095243997 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0, 32)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29570" type="Node3D" parent="." unique_id=1651860627 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 32)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29571" type="Node3D" parent="." unique_id=2145175574 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 0, 32)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29572" type="Node3D" parent="." unique_id=1746742729 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, 32)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29573" type="Node3D" parent="." unique_id=618566374 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 36)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29574" type="Node3D" parent="." unique_id=249418027 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 36)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29575" type="Node3D" parent="." unique_id=290200414 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 36)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29576" type="Node3D" parent="." unique_id=1793695021 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 36)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29577" type="Node3D" parent="." unique_id=1741969532 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 36)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29578" type="Node3D" parent="." unique_id=1803856299 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 36)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29579" type="Node3D" parent="." unique_id=74815389 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 36)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29580" type="Node3D" parent="." unique_id=1556070726 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 36)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29581" type="Node3D" parent="." unique_id=1376072658 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 36)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29582" type="Node3D" parent="." unique_id=1040202692 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 36)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29583" type="Node3D" parent="." unique_id=1671542352 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 36)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29584" type="Node3D" parent="." unique_id=1791697072 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 36)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29585" type="Node3D" parent="." unique_id=1348758307 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 36)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29586" type="Node3D" parent="." unique_id=1760801796 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 36)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29587" type="Node3D" parent="." unique_id=1946815016 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 36)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29588" type="Node3D" parent="." unique_id=1053893258 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 36)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29589" type="Node3D" parent="." unique_id=1874608349 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 36)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29590" type="Node3D" parent="." unique_id=200188906 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0, 36)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29591" type="Node3D" parent="." unique_id=550300123 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 36)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29592" type="Node3D" parent="." unique_id=1808275235 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 0, 36)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29593" type="Node3D" parent="." unique_id=1982703465 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, 36)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29594" type="Node3D" parent="." unique_id=769195897 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 40)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29595" type="Node3D" parent="." unique_id=755863334 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 40)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29596" type="Node3D" parent="." unique_id=309150221 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 40)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29597" type="Node3D" parent="." unique_id=709040041 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 40)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29598" type="Node3D" parent="." unique_id=179233025 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 40)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29599" type="Node3D" parent="." unique_id=1586043230 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 40)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29600" type="Node3D" parent="." unique_id=490113048 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 40)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29601" type="Node3D" parent="." unique_id=1523803512 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 40)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29602" type="Node3D" parent="." unique_id=275054002 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 40)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29603" type="Node3D" parent="." unique_id=1185771437 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 40)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29604" type="Node3D" parent="." unique_id=520492711 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 40)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29605" type="Node3D" parent="." unique_id=1522847510 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 40)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29606" type="Node3D" parent="." unique_id=503370495 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 40)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29607" type="Node3D" parent="." unique_id=767558211 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 40)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29608" type="Node3D" parent="." unique_id=781289183 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 40)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29609" type="Node3D" parent="." unique_id=2052083924 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 40)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29610" type="Node3D" parent="." unique_id=1252458623 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 40)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29611" type="Node3D" parent="." unique_id=1781417171 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0, 40)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29612" type="Node3D" parent="." unique_id=282381553 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 40)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29613" type="Node3D" parent="." unique_id=1809715010 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 0, 40)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29614" type="Node3D" parent="." unique_id=370205570 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, 40)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29615" type="Node3D" parent="." unique_id=1212190673 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 44)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29616" type="Node3D" parent="." unique_id=1874543322 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 44)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29617" type="Node3D" parent="." unique_id=946691164 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 44)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29618" type="Node3D" parent="." unique_id=1157383797 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 44)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29619" type="Node3D" parent="." unique_id=1445127483 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 44)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29620" type="Node3D" parent="." unique_id=1718602398 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 44)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29621" type="Node3D" parent="." unique_id=643601653 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 44)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29622" type="Node3D" parent="." unique_id=1001730278 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 44)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29623" type="Node3D" parent="." unique_id=749701072 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 44)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29624" type="Node3D" parent="." unique_id=1186973852 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 44)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29625" type="Node3D" parent="." unique_id=111773483 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 44)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29626" type="Node3D" parent="." unique_id=398652187 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 44)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29627" type="Node3D" parent="." unique_id=1189748160 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 44)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29628" type="Node3D" parent="." unique_id=12721363 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 44)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29629" type="Node3D" parent="." unique_id=1782685085 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 44)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29630" type="Node3D" parent="." unique_id=1066563092 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 44)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29631" type="Node3D" parent="." unique_id=1278123343 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 44)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29632" type="Node3D" parent="." unique_id=784946576 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0, 44)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29633" type="Node3D" parent="." unique_id=1960376819 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 44)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29634" type="Node3D" parent="." unique_id=178848510 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 0, 44)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29635" type="Node3D" parent="." unique_id=438034778 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, 44)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29636" type="Node3D" parent="." unique_id=178925856 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 48)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29637" type="Node3D" parent="." unique_id=98594345 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 48)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29638" type="Node3D" parent="." unique_id=1002633335 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 48)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29639" type="Node3D" parent="." unique_id=1099313515 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 48)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29640" type="Node3D" parent="." unique_id=2055202906 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 48)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29641" type="Node3D" parent="." unique_id=1058155952 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 48)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29642" type="Node3D" parent="." unique_id=891749418 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 48)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29643" type="Node3D" parent="." unique_id=1517926701 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 48)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29644" type="Node3D" parent="." unique_id=770705183 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 48)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29645" type="Node3D" parent="." unique_id=969994538 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 48)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29646" type="Node3D" parent="." unique_id=1094949561 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 48)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29647" type="Node3D" parent="." unique_id=303262481 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 48)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29648" type="Node3D" parent="." unique_id=1147450202 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 48)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29649" type="Node3D" parent="." unique_id=436870725 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 48)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29650" type="Node3D" parent="." unique_id=1546361554 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 48)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29651" type="Node3D" parent="." unique_id=1575575746 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 48)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29652" type="Node3D" parent="." unique_id=1403259596 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 48)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29653" type="Node3D" parent="." unique_id=1093977162 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0, 48)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29654" type="Node3D" parent="." unique_id=1985111360 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 48)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29655" type="Node3D" parent="." unique_id=221251362 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 0, 48)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29656" type="Node3D" parent="." unique_id=2131536174 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, 48)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29657" type="Node3D" parent="." unique_id=640014409 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 52)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29658" type="Node3D" parent="." unique_id=405500974 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 52)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29659" type="Node3D" parent="." unique_id=1625308352 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 52)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29660" type="Node3D" parent="." unique_id=348292420 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 52)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29661" type="Node3D" parent="." unique_id=1756819086 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 52)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29662" type="Node3D" parent="." unique_id=684186213 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 52)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29663" type="Node3D" parent="." unique_id=795106750 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 52)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29664" type="Node3D" parent="." unique_id=1478538575 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 52)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29665" type="Node3D" parent="." unique_id=161657745 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 52)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29666" type="Node3D" parent="." unique_id=279062405 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 52)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29667" type="Node3D" parent="." unique_id=812885471 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 52)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29668" type="Node3D" parent="." unique_id=629030796 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 52)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29669" type="Node3D" parent="." unique_id=1594888751 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 52)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29670" type="Node3D" parent="." unique_id=1523613107 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 52)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29671" type="Node3D" parent="." unique_id=1142298794 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 52)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29672" type="Node3D" parent="." unique_id=725844408 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 52)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29673" type="Node3D" parent="." unique_id=934716553 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 52)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29674" type="Node3D" parent="." unique_id=707698759 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0, 52)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29675" type="Node3D" parent="." unique_id=1147693089 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 52)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29676" type="Node3D" parent="." unique_id=1844011231 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 0, 52)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29677" type="Node3D" parent="." unique_id=2113685438 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, 52)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29678" type="Node3D" parent="." unique_id=1275066498 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 56)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29679" type="Node3D" parent="." unique_id=674338264 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 56)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29680" type="Node3D" parent="." unique_id=1954987509 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 56)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29681" type="Node3D" parent="." unique_id=496587774 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 56)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29682" type="Node3D" parent="." unique_id=1009584265 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 56)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29683" type="Node3D" parent="." unique_id=673456681 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 56)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29684" type="Node3D" parent="." unique_id=1114520006 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 56)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29685" type="Node3D" parent="." unique_id=51192129 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 56)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29686" type="Node3D" parent="." unique_id=239468469 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 56)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29687" type="Node3D" parent="." unique_id=807091364 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 56)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29688" type="Node3D" parent="." unique_id=1646151133 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 56)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29689" type="Node3D" parent="." unique_id=438885660 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 56)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29690" type="Node3D" parent="." unique_id=1993053665 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 56)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29691" type="Node3D" parent="." unique_id=879113497 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 56)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29692" type="Node3D" parent="." unique_id=349313146 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 56)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29693" type="Node3D" parent="." unique_id=1160552790 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 56)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29694" type="Node3D" parent="." unique_id=2134381555 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 56)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29695" type="Node3D" parent="." unique_id=710592415 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0, 56)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29696" type="Node3D" parent="." unique_id=2141146763 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 56)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29697" type="Node3D" parent="." unique_id=2117986331 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 0, 56)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29698" type="Node3D" parent="." unique_id=1207999383 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, 56)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29699" type="Node3D" parent="." unique_id=501042580 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 60)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29700" type="Node3D" parent="." unique_id=233464866 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 60)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29701" type="Node3D" parent="." unique_id=768964614 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 60)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29702" type="Node3D" parent="." unique_id=1264411851 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 60)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29703" type="Node3D" parent="." unique_id=1093987656 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 60)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29704" type="Node3D" parent="." unique_id=196135859 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 60)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29705" type="Node3D" parent="." unique_id=1703701335 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 60)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29706" type="Node3D" parent="." unique_id=1326971847 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 60)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29707" type="Node3D" parent="." unique_id=723034906 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 60)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29708" type="Node3D" parent="." unique_id=1820107371 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 60)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29709" type="Node3D" parent="." unique_id=953326193 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 60)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29710" type="Node3D" parent="." unique_id=26105144 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 60)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29711" type="Node3D" parent="." unique_id=1927397709 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 60)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29712" type="Node3D" parent="." unique_id=1854025615 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 60)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29713" type="Node3D" parent="." unique_id=1216421980 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 60)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29714" type="Node3D" parent="." unique_id=1663858499 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 60)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29715" type="Node3D" parent="." unique_id=1589173355 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 60)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29716" type="Node3D" parent="." unique_id=1767889545 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0, 60)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29717" type="Node3D" parent="." unique_id=207748291 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 60)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29718" type="Node3D" parent="." unique_id=723029878 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 0, 60)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29719" type="Node3D" parent="." unique_id=975448482 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, 60)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29720" type="Node3D" parent="." unique_id=1032068700 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 64)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29721" type="Node3D" parent="." unique_id=1697800205 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 64)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29722" type="Node3D" parent="." unique_id=2132584211 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 64)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29723" type="Node3D" parent="." unique_id=983595105 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 64)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29724" type="Node3D" parent="." unique_id=1919771491 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 64)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29725" type="Node3D" parent="." unique_id=976358526 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 64)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29726" type="Node3D" parent="." unique_id=1027950235 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 64)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29727" type="Node3D" parent="." unique_id=2084746150 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 64)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29728" type="Node3D" parent="." unique_id=757132739 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 64)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29729" type="Node3D" parent="." unique_id=1945174708 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 64)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29730" type="Node3D" parent="." unique_id=70886991 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 64)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29731" type="Node3D" parent="." unique_id=312291259 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 64)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29732" type="Node3D" parent="." unique_id=664795387 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 64)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29733" type="Node3D" parent="." unique_id=929704724 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 64)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29734" type="Node3D" parent="." unique_id=787810620 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 64)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29735" type="Node3D" parent="." unique_id=761012287 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 64)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29736" type="Node3D" parent="." unique_id=182068194 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 64)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29737" type="Node3D" parent="." unique_id=374180587 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0, 64)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29738" type="Node3D" parent="." unique_id=1726328290 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 64)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29739" type="Node3D" parent="." unique_id=1250123545 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 0, 64)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29740" type="Node3D" parent="." unique_id=1599955196 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, 64)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29741" type="Node3D" parent="." unique_id=1240511502 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 68)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29742" type="Node3D" parent="." unique_id=457916636 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 68)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29743" type="Node3D" parent="." unique_id=1519436886 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 68)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29744" type="Node3D" parent="." unique_id=1287107713 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 68)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29745" type="Node3D" parent="." unique_id=402228948 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 68)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29746" type="Node3D" parent="." unique_id=725917382 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 68)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29747" type="Node3D" parent="." unique_id=792539671 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 68)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29748" type="Node3D" parent="." unique_id=1874540724 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 68)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29749" type="Node3D" parent="." unique_id=344512523 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 68)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29750" type="Node3D" parent="." unique_id=1508651250 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 68)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29751" type="Node3D" parent="." unique_id=225171526 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 68)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29752" type="Node3D" parent="." unique_id=370059678 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 68)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29753" type="Node3D" parent="." unique_id=1797378840 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 68)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29754" type="Node3D" parent="." unique_id=396892553 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 68)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29755" type="Node3D" parent="." unique_id=1562114485 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 68)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29756" type="Node3D" parent="." unique_id=732745541 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 68)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29757" type="Node3D" parent="." unique_id=919329684 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 68)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29758" type="Node3D" parent="." unique_id=1752581281 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0, 68)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29759" type="Node3D" parent="." unique_id=812833018 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 68)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29760" type="Node3D" parent="." unique_id=1563741319 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 0, 68)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29761" type="Node3D" parent="." unique_id=759678273 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, 68)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29762" type="Node3D" parent="." unique_id=746304931 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 72)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29763" type="Node3D" parent="." unique_id=1783652291 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 72)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29764" type="Node3D" parent="." unique_id=1533378495 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 72)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29765" type="Node3D" parent="." unique_id=1521255322 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 72)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29766" type="Node3D" parent="." unique_id=105436851 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 72)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29767" type="Node3D" parent="." unique_id=1323646624 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 72)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29768" type="Node3D" parent="." unique_id=1938364594 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 72)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29769" type="Node3D" parent="." unique_id=1797439469 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 72)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29770" type="Node3D" parent="." unique_id=2009981026 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 72)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29771" type="Node3D" parent="." unique_id=1925112553 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 72)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29772" type="Node3D" parent="." unique_id=2012721631 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 72)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29773" type="Node3D" parent="." unique_id=827260691 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 72)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29774" type="Node3D" parent="." unique_id=1355624635 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 72)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29775" type="Node3D" parent="." unique_id=224715728 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 72)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29776" type="Node3D" parent="." unique_id=1738748951 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 72)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29777" type="Node3D" parent="." unique_id=1460562507 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 72)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29778" type="Node3D" parent="." unique_id=470974367 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 72)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29779" type="Node3D" parent="." unique_id=1596144137 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0, 72)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29780" type="Node3D" parent="." unique_id=1054551818 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 72)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29781" type="Node3D" parent="." unique_id=429766 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 0, 72)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29782" type="Node3D" parent="." unique_id=20078067 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, 72)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29783" type="Node3D" parent="." unique_id=715289121 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 76)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29784" type="Node3D" parent="." unique_id=537435054 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 76)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29785" type="Node3D" parent="." unique_id=1399081497 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 76)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29786" type="Node3D" parent="." unique_id=1696969306 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 76)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29787" type="Node3D" parent="." unique_id=292409950 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 76)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29788" type="Node3D" parent="." unique_id=1566387562 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 76)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29789" type="Node3D" parent="." unique_id=603354539 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 76)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29790" type="Node3D" parent="." unique_id=1619573717 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 76)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29791" type="Node3D" parent="." unique_id=1512136402 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 76)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29792" type="Node3D" parent="." unique_id=2107467010 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 76)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29793" type="Node3D" parent="." unique_id=1564156332 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 76)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29794" type="Node3D" parent="." unique_id=1269053362 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 76)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29795" type="Node3D" parent="." unique_id=1668544084 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 76)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29796" type="Node3D" parent="." unique_id=1591561964 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 76)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29797" type="Node3D" parent="." unique_id=226160273 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 76)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29798" type="Node3D" parent="." unique_id=1898653687 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 76)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29799" type="Node3D" parent="." unique_id=1079126187 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 76)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29800" type="Node3D" parent="." unique_id=2129265076 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0, 76)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29801" type="Node3D" parent="." unique_id=1497823699 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 76)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29802" type="Node3D" parent="." unique_id=523716157 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 0, 76)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29803" type="Node3D" parent="." unique_id=1120926620 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, 76)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29804" type="Node3D" parent="." unique_id=1840168904 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 80)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29805" type="Node3D" parent="." unique_id=946474008 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 80)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29806" type="Node3D" parent="." unique_id=1933178332 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 80)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29807" type="Node3D" parent="." unique_id=228422544 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 80)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29808" type="Node3D" parent="." unique_id=1631624470 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 80)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29809" type="Node3D" parent="." unique_id=1409874238 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 80)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29810" type="Node3D" parent="." unique_id=299780202 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 80)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29811" type="Node3D" parent="." unique_id=2043740313 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 80)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29812" type="Node3D" parent="." unique_id=1480443809 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 80)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29813" type="Node3D" parent="." unique_id=1910627665 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 80)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29814" type="Node3D" parent="." unique_id=84674894 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 80)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29815" type="Node3D" parent="." unique_id=618031862 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 80)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29816" type="Node3D" parent="." unique_id=1087766432 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 80)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29817" type="Node3D" parent="." unique_id=1968146645 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 80)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29818" type="Node3D" parent="." unique_id=1103102333 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 80)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29819" type="Node3D" parent="." unique_id=377491148 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 80)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29820" type="Node3D" parent="." unique_id=1659442006 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 80)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29821" type="Node3D" parent="." unique_id=1255276223 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0, 80)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29822" type="Node3D" parent="." unique_id=39582633 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 80)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29823" type="Node3D" parent="." unique_id=2132417424 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 0, 80)
+script = ExtResource("3_q01pi")
+
+[node name="@Node3D@29824" type="Node3D" parent="." unique_id=1224051470 instance=ExtResource("2_q01pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, 80)
+script = ExtResource("3_q01pi")
