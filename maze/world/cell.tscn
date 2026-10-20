@@ -3,6 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://ricv54jsw2dp" path="res://cell.glb" id="1_4p4fn"]
 [ext_resource type="Script" uid="uid://oi7mdnj6i0x3" path="res://maze/world/cell.gd" id="2_wrk57"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5un7r"]
+cull_mode = 2
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6my4e"]
 cull_mode = 2
 
@@ -20,6 +23,7 @@ script = ExtResource("2_wrk57")
 
 [node name="Floor" parent="." index="0" unique_id=41155982]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_5un7r")
 
 [node name="Wall_E" parent="." index="1" unique_id=132556154]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4, 0, 1.7484555e-07)
