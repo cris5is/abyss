@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://tcixmbdqrk8k"]
 
-[ext_resource type="Script" uid="uid://suyxcqp51ys7" path="res://player/camera_3d.gd" id="1_g1dw6"]
+[ext_resource type="Script" uid="uid://suyxcqp51ys7" path="res://player/item_sway.gd" id="1_g1dw6"]
 [ext_resource type="Script" uid="uid://burpj0fxtryd0" path="res://player/player.gd" id="1_yw30f"]
 [ext_resource type="PackedScene" uid="uid://dlkt8bqgdree8" path="res://light.glb" id="3_qjkh3"]
 
@@ -13,11 +13,15 @@ fov = 80.0
 script = ExtResource("1_g1dw6")
 
 [node name="LeftHand" type="Node3D" parent="Camera3D" unique_id=1731882721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0065014362, 0)
+script = ExtResource("1_g1dw6")
 
 [node name="Light" parent="Camera3D/LeftHand" unique_id=214774037 instance=ExtResource("3_qjkh3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1502743, -1.0547873, -1.1033587)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.6233636, -0.5566, -0.604125)
 
 [node name="RightHand" type="Node3D" parent="Camera3D" unique_id=2102219656]
+script = ExtResource("1_g1dw6")
+is_left_hand = false
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Camera3D" unique_id=214980764]
 light_color = Color(0.9773143, 0.56907904, 0, 1)

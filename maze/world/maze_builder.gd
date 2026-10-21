@@ -3,7 +3,7 @@ class_name MazeBuilder
 extends Node3D
 
 @export var cell_scene: PackedScene = preload("res://maze/world/cell.tscn")
-@export var cell_size: float = 4.0
+@export var cell_size: float = GridUtils.CELL_SIZE
 
 @export var maze_width: int = 10
 @export var maze_height: int = 10

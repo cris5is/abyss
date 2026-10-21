@@ -8,9 +8,14 @@ const W = 8   # 1000 vest
 
 var width: int
 var height: int
-# cells stochează: Vector2i -> Dictionary (ex: { "walls": int, "has_ink": bool })
+# cells stochează: Vector2i -> Dictionary (ex: { "open": int, "has_ink": bool })
 var cells: Dictionary = {}
-
+const DIRECTION_DATA = [
+	{ "name": "Nord", "dir": Vector2i(0, -1), "bit": N, "opp":S},
+	{ "name": "Est",  "dir": Vector2i(1, 0),  "bit": E, "opp":W },
+	{ "name": "Sud",  "dir": Vector2i(0, 1),  "bit": S, "opp":N },
+	{ "name": "Vest", "dir": Vector2i(-1, 0), "bit": W, "opp":E }
+]
 func _init(p_width: int = 5, p_height: int = 5):
 	width = p_width
 	height = p_height
@@ -19,14 +24,14 @@ func _init(p_width: int = 5, p_height: int = 5):
 func can_move(from: Vector2i, dir: int) -> bool:
 	if not cells.has(from):
 		return false
-	return (cells[from]["walls"] & dir) != 0
+	return (cells[from]["open"] & dir) != 0
 
 func neighbors(cell: Vector2i) -> Array[Vector2i]:
 	var result: Array[Vector2i] = []
 	if not cells.has(cell):
 		return result
 	
-	var walls = cells[cell]["walls"]
+	var walls = cells[cell]["open"]
 	if (walls & N) != 0: result.append(cell + Vector2i(0, -1))
 	if (walls & E) != 0: result.append(cell + Vector2i(1, 0))
 	if (walls & S) != 0: result.append(cell + Vector2i(0, 1))
@@ -37,25 +42,21 @@ func neighbors(cell: Vector2i) -> Array[Vector2i]:
 static func make_test_maze() -> MazeData:
 	var maze = MazeData.new(3, 3)
 	
-	maze.cells[Vector2i(0, 0)] = { "walls": E | S, "has_ink": true }
-	maze.cells[Vector2i(1, 0)] = { "walls": W | E, "has_ink": false }
-	maze.cells[Vector2i(2, 0)] = { "walls": W | S, "has_ink": false }
+	maze.cells[Vector2i(0, 0)] = { "open": E | S, "has_ink": true }
+	maze.cells[Vector2i(1, 0)] = { "open": W | E, "has_ink": false }
+	maze.cells[Vector2i(2, 0)] = { "open": W | S, "has_ink": false }
 	
-	maze.cells[Vector2i(0, 1)] = { "walls": N | S, "has_ink": false }
-	maze.cells[Vector2i(1, 1)] = { "walls": N | E, "has_ink": true }
-	maze.cells[Vector2i(2, 1)] = { "walls": N | W, "has_ink": false }
+	maze.cells[Vector2i(0, 1)] = { "open": N | S, "has_ink": false }
+	maze.cells[Vector2i(1, 1)] = { "open": N | E, "has_ink": true }
+	maze.cells[Vector2i(2, 1)] = { "open": N | W, "has_ink": false }
 	
-	maze.cells[Vector2i(0, 2)] = { "walls": N | E, "has_ink": false }
-	maze.cells[Vector2i(1, 2)] = { "walls": W | E, "has_ink": false }
-	maze.cells[Vector2i(2, 2)] = { "walls": W, "has_ink": true }
-	print("=== VERIFICARE LABIRINT DE TEST ===")
+	maze.cells[Vector2i(0, 2)] = { "open": N | E, "has_ink": false }
+	maze.cells[Vector2i(1, 2)] = { "open": W | E, "has_ink": false }
+	maze.cells[Vector2i(2, 2)] = { "open": W, "has_ink": true }
 	maze.print_box_ascii()
 	return maze
 
 func print_box_ascii() -> void:
-	print("--- HARTA LABIRINTULUI (GRID CLAR) ---")
-	
-	# Linia de sus a întregului labirint
 	var top_line = "+"
 	for x in range(width):
 		top_line += "---+"
@@ -68,23 +69,20 @@ func print_box_ascii() -> void:
 		for x in range(width):
 			var cell = Vector2i(x, y)
 			
-			# Interiorul celulei (dacă are cerneală o marchem cu * , altfel spațiu gol)
 			if cells.has(cell) and cells[cell].get("has_ink", false):
-				cell_line += " . " # Punct pentru baltă de cerneală
+				cell_line += " . "
 			else:
-				cell_line += "   " # Celulă goală / spațiu de trecere
-			
-			# Peretele din dreapta (Est)
+				cell_line += "   "
 			if can_move(cell, E):
-				cell_line += " "  # Deschidere (făr' de perete)
+				cell_line += " "
 			else:
-				cell_line += "|"  # Perete vertical
+				cell_line += "|"
 			
-			# Peretele de jos (Sud)
+
 			if can_move(cell, S):
-				bottom_line += "   +" # Deschidere spre jos
+				bottom_line += "   +"
 			else:
-				bottom_line += "---+" # Perete orizontal jos
+				bottom_line += "---+"
 		
 		print(cell_line)
 		print(bottom_line)

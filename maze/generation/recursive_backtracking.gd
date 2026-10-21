@@ -7,7 +7,7 @@ static func generate(width: int, height: int) -> MazeData:
 	#  init celule fara intrari si fara cerneala
 	for y in range(height):
 		for x in range(width):
-			maze.cells[Vector2i(x, y)] = { "walls": 0, "has_ink": false }
+			maze.cells[Vector2i(x, y)] = { "open": 0, "has_ink": false }
 			
 	var visited: Dictionary = {}
 	var stack: Array[Vector2i] = []
@@ -15,13 +15,6 @@ static func generate(width: int, height: int) -> MazeData:
 	var start_pos = Vector2i(0, 0)
 	visited[start_pos] = true
 	stack.append(start_pos)
-
-	var directions = [
-		{ "pos": Vector2i(0, -1), "dir": MazeData.N, "opp": MazeData.S },
-		{ "pos": Vector2i(1, 0),  "dir": MazeData.E, "opp": MazeData.W },
-		{ "pos": Vector2i(0, 1),  "dir": MazeData.S, "opp": MazeData.N },
-		{ "pos": Vector2i(-1, 0), "dir": MazeData.W, "opp": MazeData.E }
-	]
 	
 # recursive backtracking
 	while not stack.is_empty():
@@ -29,8 +22,8 @@ static func generate(width: int, height: int) -> MazeData:
 		
 		# cautam vecinii nevizitati
 		var unvisited_neighbors = []
-		for d in directions:
-			var neighbor = current + d["pos"]
+		for d in maze.DIRECTION_DATA:
+			var neighbor = current + d["dir"]
 			if neighbor.x >= 0 and neighbor.x < width and neighbor.y >= 0 and neighbor.y < height:
 				if not visited.has(neighbor):
 					unvisited_neighbors.append(d)
@@ -39,11 +32,11 @@ static func generate(width: int, height: int) -> MazeData:
 			# alegem un vecin random
 			unvisited_neighbors.shuffle()
 			var chosen = unvisited_neighbors[0]
-			var next_cell = current + chosen["pos"]
+			var next_cell = current + chosen["dir"]
 			
 			#  scoatem peretii intre celul
-			maze.cells[current]["walls"] |= chosen["dir"]
-			maze.cells[next_cell]["walls"] |= chosen["opp"]
+			maze.cells[current]["open"] |= chosen["bit"]
+			maze.cells[next_cell]["open"] |= chosen["opp"]
 			
 			visited[next_cell] = true
 			stack.append(next_cell)
@@ -58,5 +51,5 @@ static func generate(width: int, height: int) -> MazeData:
 	all_keys.shuffle()
 	for i in range(min(ink_count, all_keys.size())):
 		maze.cells[all_keys[i]]["has_ink"] = true
-
+	LoopAdder.add_loops(maze, width)
 	return maze

@@ -5,16 +5,27 @@
 [ext_resource type="PackedScene" uid="uid://r25kty7sub3g" path="res://maze/maze_level.tscn" id="2_xtpaf"]
 [ext_resource type="PackedScene" uid="uid://baj8g26bmfty6" path="res://maze/world/cell.tscn" id="3_wjctj"]
 
-[sub_resource type="Sky" id="Sky_vop5m"]
-
 [sub_resource type="Environment" id="Environment_wod8f"]
 background_mode = 1
-background_color = Color(0.1888049, 0.18880963, 0.2086716, 1)
-sky = SubResource("Sky_vop5m")
+background_color = Color(0.09128516, 0.09128424, 0.10262153, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.3180198, 0.31801978, 0.31801975, 1)
+ambient_light_sky_contribution = 0.55
+ambient_light_energy = 0.5
+reflected_light_source = 2
 tonemap_mode = 2
 ssao_enabled = true
+ssao_power = 2.4367602
+ssao_horizon = 0.22
+ssao_light_affect = 0.13
+ssil_enabled = true
+ssil_radius = 16.0
+ssil_sharpness = 1.0
+fog_enabled = true
 fog_light_color = Color(0.039215688, 0.039215688, 0.047058824, 1)
-fog_density = 0.03
+volumetric_fog_density = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.195
 
 [node name="Main" type="Node3D" unique_id=959179555]
 script = ExtResource("1_oa506")
@@ -23,678 +34,678 @@ script = ExtResource("1_oa506")
 maze_width = 15
 maze_height = 15
 
-[node name="@Node3D@31188" parent="MazeLevel" unique_id=773700083 instance=ExtResource("3_wjctj")]
+[node name="cell" parent="MazeLevel" unique_id=773700083 instance=ExtResource("3_wjctj")]
 
-[node name="@Node3D@31189" parent="MazeLevel" unique_id=1845129798 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61957" parent="MazeLevel" unique_id=1320417213 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
 
-[node name="@Node3D@31190" parent="MazeLevel" unique_id=1264971224 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61958" parent="MazeLevel" unique_id=348544806 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
 
-[node name="@Node3D@31191" parent="MazeLevel" unique_id=406609039 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61959" parent="MazeLevel" unique_id=91942594 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
 
-[node name="@Node3D@31192" parent="MazeLevel" unique_id=1314673280 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61960" parent="MazeLevel" unique_id=769416385 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 0)
 
-[node name="@Node3D@31193" parent="MazeLevel" unique_id=1782729430 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61961" parent="MazeLevel" unique_id=1606402696 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
 
-[node name="@Node3D@31194" parent="MazeLevel" unique_id=1349328888 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61962" parent="MazeLevel" unique_id=1559318501 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 0)
 
-[node name="@Node3D@31195" parent="MazeLevel" unique_id=1154865889 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61963" parent="MazeLevel" unique_id=350324616 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 0)
 
-[node name="@Node3D@31196" parent="MazeLevel" unique_id=1252534823 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61964" parent="MazeLevel" unique_id=2077102960 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 0)
 
-[node name="@Node3D@31197" parent="MazeLevel" unique_id=1401582506 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61965" parent="MazeLevel" unique_id=1530343835 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 0)
 
-[node name="@Node3D@31198" parent="MazeLevel" unique_id=1828821888 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61966" parent="MazeLevel" unique_id=2046918805 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 0)
 
-[node name="@Node3D@31199" parent="MazeLevel" unique_id=832888405 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61967" parent="MazeLevel" unique_id=1387016859 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 0)
 
-[node name="@Node3D@31200" parent="MazeLevel" unique_id=67496198 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61968" parent="MazeLevel" unique_id=685904876 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 0)
 
-[node name="@Node3D@31201" parent="MazeLevel" unique_id=1027331007 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61969" parent="MazeLevel" unique_id=1685369971 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 0)
 
-[node name="@Node3D@31202" parent="MazeLevel" unique_id=929255659 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61970" parent="MazeLevel" unique_id=712215511 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 0)
 
-[node name="@Node3D@31203" parent="MazeLevel" unique_id=1339302116 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61971" parent="MazeLevel" unique_id=1354445352 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
 
-[node name="@Node3D@31204" parent="MazeLevel" unique_id=2014353128 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61972" parent="MazeLevel" unique_id=947304716 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 4)
 
-[node name="@Node3D@31205" parent="MazeLevel" unique_id=158413221 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61973" parent="MazeLevel" unique_id=907881310 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 4)
 
-[node name="@Node3D@31206" parent="MazeLevel" unique_id=974260077 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61974" parent="MazeLevel" unique_id=622194562 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 4)
 
-[node name="@Node3D@31207" parent="MazeLevel" unique_id=740541288 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61975" parent="MazeLevel" unique_id=458237593 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 4)
 
-[node name="@Node3D@31208" parent="MazeLevel" unique_id=2142967562 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61976" parent="MazeLevel" unique_id=1871469645 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 4)
 
-[node name="@Node3D@31209" parent="MazeLevel" unique_id=1636034095 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61977" parent="MazeLevel" unique_id=574811800 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 4)
 
-[node name="@Node3D@31210" parent="MazeLevel" unique_id=1394208267 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61978" parent="MazeLevel" unique_id=431223311 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 4)
 
-[node name="@Node3D@31211" parent="MazeLevel" unique_id=167617298 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61979" parent="MazeLevel" unique_id=387415970 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 4)
 
-[node name="@Node3D@31212" parent="MazeLevel" unique_id=426536650 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61980" parent="MazeLevel" unique_id=996496314 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 4)
 
-[node name="@Node3D@31213" parent="MazeLevel" unique_id=57823565 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61981" parent="MazeLevel" unique_id=377020800 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 4)
 
-[node name="@Node3D@31214" parent="MazeLevel" unique_id=232898848 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61982" parent="MazeLevel" unique_id=188854490 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 4)
 
-[node name="@Node3D@31215" parent="MazeLevel" unique_id=114730043 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61983" parent="MazeLevel" unique_id=1402851947 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 4)
 
-[node name="@Node3D@31216" parent="MazeLevel" unique_id=1431496292 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61984" parent="MazeLevel" unique_id=888489504 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 4)
 
-[node name="@Node3D@31217" parent="MazeLevel" unique_id=2029335354 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61985" parent="MazeLevel" unique_id=554062038 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 4)
 
-[node name="@Node3D@31218" parent="MazeLevel" unique_id=579621770 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61986" parent="MazeLevel" unique_id=2287986 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
 
-[node name="@Node3D@31219" parent="MazeLevel" unique_id=355061456 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61987" parent="MazeLevel" unique_id=676988646 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 8)
 
-[node name="@Node3D@31220" parent="MazeLevel" unique_id=280427120 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61988" parent="MazeLevel" unique_id=1893068611 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 8)
 
-[node name="@Node3D@31221" parent="MazeLevel" unique_id=1481455758 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61989" parent="MazeLevel" unique_id=1320094733 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 8)
 
-[node name="@Node3D@31222" parent="MazeLevel" unique_id=567247417 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61990" parent="MazeLevel" unique_id=1705476219 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 8)
 
-[node name="@Node3D@31223" parent="MazeLevel" unique_id=1621267528 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61991" parent="MazeLevel" unique_id=866169939 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 8)
 
-[node name="@Node3D@31224" parent="MazeLevel" unique_id=1731877913 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61992" parent="MazeLevel" unique_id=986617272 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 8)
 
-[node name="@Node3D@31225" parent="MazeLevel" unique_id=60886342 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61993" parent="MazeLevel" unique_id=477621602 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 8)
 
-[node name="@Node3D@31226" parent="MazeLevel" unique_id=433952836 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61994" parent="MazeLevel" unique_id=123082410 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 8)
 
-[node name="@Node3D@31227" parent="MazeLevel" unique_id=676767632 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61995" parent="MazeLevel" unique_id=1071883065 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 8)
 
-[node name="@Node3D@31228" parent="MazeLevel" unique_id=70121766 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61996" parent="MazeLevel" unique_id=1383695552 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 8)
 
-[node name="@Node3D@31229" parent="MazeLevel" unique_id=1495373497 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61997" parent="MazeLevel" unique_id=1424394866 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 8)
 
-[node name="@Node3D@31230" parent="MazeLevel" unique_id=1208000682 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61998" parent="MazeLevel" unique_id=601427888 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 8)
 
-[node name="@Node3D@31231" parent="MazeLevel" unique_id=981712567 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@61999" parent="MazeLevel" unique_id=1826377190 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 8)
 
-[node name="@Node3D@31232" parent="MazeLevel" unique_id=1840379744 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62000" parent="MazeLevel" unique_id=1642896814 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 8)
 
-[node name="@Node3D@31233" parent="MazeLevel" unique_id=513873851 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62001" parent="MazeLevel" unique_id=1493981339 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
 
-[node name="@Node3D@31234" parent="MazeLevel" unique_id=721403794 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62002" parent="MazeLevel" unique_id=1626635863 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 12)
 
-[node name="@Node3D@31235" parent="MazeLevel" unique_id=256535882 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62003" parent="MazeLevel" unique_id=190412684 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 12)
 
-[node name="@Node3D@31236" parent="MazeLevel" unique_id=1885313566 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62004" parent="MazeLevel" unique_id=1923940073 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 12)
 
-[node name="@Node3D@31237" parent="MazeLevel" unique_id=1422883605 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62005" parent="MazeLevel" unique_id=980697311 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 12)
 
-[node name="@Node3D@31238" parent="MazeLevel" unique_id=1232172699 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62006" parent="MazeLevel" unique_id=1757708802 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 12)
 
-[node name="@Node3D@31239" parent="MazeLevel" unique_id=1287629311 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62007" parent="MazeLevel" unique_id=953411670 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 12)
 
-[node name="@Node3D@31240" parent="MazeLevel" unique_id=848178401 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62008" parent="MazeLevel" unique_id=968722515 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 12)
 
-[node name="@Node3D@31241" parent="MazeLevel" unique_id=321938205 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62009" parent="MazeLevel" unique_id=1820836575 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 12)
 
-[node name="@Node3D@31242" parent="MazeLevel" unique_id=314059568 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62010" parent="MazeLevel" unique_id=896052461 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 12)
 
-[node name="@Node3D@31243" parent="MazeLevel" unique_id=585714470 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62011" parent="MazeLevel" unique_id=1877613204 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 12)
 
-[node name="@Node3D@31244" parent="MazeLevel" unique_id=1527116126 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62012" parent="MazeLevel" unique_id=460972235 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 12)
 
-[node name="@Node3D@31245" parent="MazeLevel" unique_id=886547165 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62013" parent="MazeLevel" unique_id=220537813 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 12)
 
-[node name="@Node3D@31246" parent="MazeLevel" unique_id=1238224717 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62014" parent="MazeLevel" unique_id=483854907 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 12)
 
-[node name="@Node3D@31247" parent="MazeLevel" unique_id=1858391648 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62015" parent="MazeLevel" unique_id=538242454 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 12)
 
-[node name="@Node3D@31248" parent="MazeLevel" unique_id=1898922503 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62016" parent="MazeLevel" unique_id=1823978896 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16)
 
-[node name="@Node3D@31249" parent="MazeLevel" unique_id=1843196746 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62017" parent="MazeLevel" unique_id=1248661839 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 16)
 
-[node name="@Node3D@31250" parent="MazeLevel" unique_id=63641902 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62018" parent="MazeLevel" unique_id=883273646 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 16)
 
-[node name="@Node3D@31251" parent="MazeLevel" unique_id=725750676 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62019" parent="MazeLevel" unique_id=1095133973 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 16)
 
-[node name="@Node3D@31252" parent="MazeLevel" unique_id=534495883 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62020" parent="MazeLevel" unique_id=213449371 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 16)
 
-[node name="@Node3D@31253" parent="MazeLevel" unique_id=1345674370 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62021" parent="MazeLevel" unique_id=1617020999 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 16)
 
-[node name="@Node3D@31254" parent="MazeLevel" unique_id=535449310 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62022" parent="MazeLevel" unique_id=1100273784 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 16)
 
-[node name="@Node3D@31255" parent="MazeLevel" unique_id=2031141123 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62023" parent="MazeLevel" unique_id=932017452 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 16)
 
-[node name="@Node3D@31256" parent="MazeLevel" unique_id=447565064 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62024" parent="MazeLevel" unique_id=1603604171 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 16)
 
-[node name="@Node3D@31257" parent="MazeLevel" unique_id=1480481256 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62025" parent="MazeLevel" unique_id=1515615468 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 16)
 
-[node name="@Node3D@31258" parent="MazeLevel" unique_id=141326542 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62026" parent="MazeLevel" unique_id=137758780 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 16)
 
-[node name="@Node3D@31259" parent="MazeLevel" unique_id=9918557 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62027" parent="MazeLevel" unique_id=1031216045 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 16)
 
-[node name="@Node3D@31260" parent="MazeLevel" unique_id=937113047 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62028" parent="MazeLevel" unique_id=313287576 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 16)
 
-[node name="@Node3D@31261" parent="MazeLevel" unique_id=538557908 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62029" parent="MazeLevel" unique_id=1565087269 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 16)
 
-[node name="@Node3D@31262" parent="MazeLevel" unique_id=1287893959 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62030" parent="MazeLevel" unique_id=139665813 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 16)
 
-[node name="@Node3D@31263" parent="MazeLevel" unique_id=938460508 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62031" parent="MazeLevel" unique_id=1353931767 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20)
 
-[node name="@Node3D@31264" parent="MazeLevel" unique_id=1521573462 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62032" parent="MazeLevel" unique_id=584044639 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 20)
 
-[node name="@Node3D@31265" parent="MazeLevel" unique_id=1012323755 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62033" parent="MazeLevel" unique_id=361438590 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 20)
 
-[node name="@Node3D@31266" parent="MazeLevel" unique_id=149999160 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62034" parent="MazeLevel" unique_id=573927559 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 20)
 
-[node name="@Node3D@31267" parent="MazeLevel" unique_id=1270663310 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62035" parent="MazeLevel" unique_id=874126521 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 20)
 
-[node name="@Node3D@31268" parent="MazeLevel" unique_id=1841063235 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62036" parent="MazeLevel" unique_id=1099516933 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 20)
 
-[node name="@Node3D@31269" parent="MazeLevel" unique_id=1061188323 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62037" parent="MazeLevel" unique_id=734962882 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 20)
 
-[node name="@Node3D@31270" parent="MazeLevel" unique_id=116074125 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62038" parent="MazeLevel" unique_id=946958796 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 20)
 
-[node name="@Node3D@31271" parent="MazeLevel" unique_id=312756013 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62039" parent="MazeLevel" unique_id=943534599 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 20)
 
-[node name="@Node3D@31272" parent="MazeLevel" unique_id=620895057 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62040" parent="MazeLevel" unique_id=1498232232 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 20)
 
-[node name="@Node3D@31273" parent="MazeLevel" unique_id=259457142 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62041" parent="MazeLevel" unique_id=1485897986 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 20)
 
-[node name="@Node3D@31274" parent="MazeLevel" unique_id=1027661838 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62042" parent="MazeLevel" unique_id=1555213206 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 20)
 
-[node name="@Node3D@31275" parent="MazeLevel" unique_id=937259645 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62043" parent="MazeLevel" unique_id=930987280 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 20)
 
-[node name="@Node3D@31276" parent="MazeLevel" unique_id=952168284 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62044" parent="MazeLevel" unique_id=1182720207 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 20)
 
-[node name="@Node3D@31277" parent="MazeLevel" unique_id=1390701226 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62045" parent="MazeLevel" unique_id=2007286759 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 20)
 
-[node name="@Node3D@31278" parent="MazeLevel" unique_id=414933420 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62046" parent="MazeLevel" unique_id=1569322498 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 24)
 
-[node name="@Node3D@31279" parent="MazeLevel" unique_id=214019057 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62047" parent="MazeLevel" unique_id=1745880785 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 24)
 
-[node name="@Node3D@31280" parent="MazeLevel" unique_id=1619727656 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62048" parent="MazeLevel" unique_id=633363805 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 24)
 
-[node name="@Node3D@31281" parent="MazeLevel" unique_id=713468514 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62049" parent="MazeLevel" unique_id=766112544 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 24)
 
-[node name="@Node3D@31282" parent="MazeLevel" unique_id=1727584003 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62050" parent="MazeLevel" unique_id=14678891 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 24)
 
-[node name="@Node3D@31283" parent="MazeLevel" unique_id=1121740845 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62051" parent="MazeLevel" unique_id=266793834 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 24)
 
-[node name="@Node3D@31284" parent="MazeLevel" unique_id=1590706027 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62052" parent="MazeLevel" unique_id=833247583 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 24)
 
-[node name="@Node3D@31285" parent="MazeLevel" unique_id=2089399471 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62053" parent="MazeLevel" unique_id=1703312221 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 24)
 
-[node name="@Node3D@31286" parent="MazeLevel" unique_id=1886170139 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62054" parent="MazeLevel" unique_id=866082397 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 24)
 
-[node name="@Node3D@31287" parent="MazeLevel" unique_id=2136221588 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62055" parent="MazeLevel" unique_id=1701831638 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 24)
 
-[node name="@Node3D@31288" parent="MazeLevel" unique_id=1971187664 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62056" parent="MazeLevel" unique_id=262737211 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 24)
 
-[node name="@Node3D@31289" parent="MazeLevel" unique_id=1481156839 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62057" parent="MazeLevel" unique_id=926701144 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 24)
 
-[node name="@Node3D@31290" parent="MazeLevel" unique_id=1306482695 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62058" parent="MazeLevel" unique_id=269764782 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 24)
 
-[node name="@Node3D@31291" parent="MazeLevel" unique_id=2105474703 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62059" parent="MazeLevel" unique_id=1445898969 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 24)
 
-[node name="@Node3D@31292" parent="MazeLevel" unique_id=447160931 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62060" parent="MazeLevel" unique_id=2000031694 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 24)
 
-[node name="@Node3D@31293" parent="MazeLevel" unique_id=2009333406 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62061" parent="MazeLevel" unique_id=309029087 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 28)
 
-[node name="@Node3D@31294" parent="MazeLevel" unique_id=784434348 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62062" parent="MazeLevel" unique_id=2136359488 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 28)
 
-[node name="@Node3D@31295" parent="MazeLevel" unique_id=1161287847 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62063" parent="MazeLevel" unique_id=448262460 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 28)
 
-[node name="@Node3D@31296" parent="MazeLevel" unique_id=312353014 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62064" parent="MazeLevel" unique_id=1475565312 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 28)
 
-[node name="@Node3D@31297" parent="MazeLevel" unique_id=2128335184 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62065" parent="MazeLevel" unique_id=2004692119 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 28)
 
-[node name="@Node3D@31298" parent="MazeLevel" unique_id=422608309 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62066" parent="MazeLevel" unique_id=1533225879 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 28)
 
-[node name="@Node3D@31299" parent="MazeLevel" unique_id=779256559 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62067" parent="MazeLevel" unique_id=1034892323 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 28)
 
-[node name="@Node3D@31300" parent="MazeLevel" unique_id=1434577407 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62068" parent="MazeLevel" unique_id=1219889367 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 28)
 
-[node name="@Node3D@31301" parent="MazeLevel" unique_id=1881857317 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62069" parent="MazeLevel" unique_id=368676882 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 28)
 
-[node name="@Node3D@31302" parent="MazeLevel" unique_id=257979417 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62070" parent="MazeLevel" unique_id=1441340707 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 28)
 
-[node name="@Node3D@31303" parent="MazeLevel" unique_id=551360366 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62071" parent="MazeLevel" unique_id=65596475 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 28)
 
-[node name="@Node3D@31304" parent="MazeLevel" unique_id=1830609879 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62072" parent="MazeLevel" unique_id=105851741 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 28)
 
-[node name="@Node3D@31305" parent="MazeLevel" unique_id=868298442 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62073" parent="MazeLevel" unique_id=1394613212 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 28)
 
-[node name="@Node3D@31306" parent="MazeLevel" unique_id=270825477 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62074" parent="MazeLevel" unique_id=1061269330 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 28)
 
-[node name="@Node3D@31307" parent="MazeLevel" unique_id=75330121 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62075" parent="MazeLevel" unique_id=1662643903 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 28)
 
-[node name="@Node3D@31308" parent="MazeLevel" unique_id=942924372 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62076" parent="MazeLevel" unique_id=1842368159 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 32)
 
-[node name="@Node3D@31309" parent="MazeLevel" unique_id=931903139 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62077" parent="MazeLevel" unique_id=1351074311 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 32)
 
-[node name="@Node3D@31310" parent="MazeLevel" unique_id=1643868765 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62078" parent="MazeLevel" unique_id=164049119 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 32)
 
-[node name="@Node3D@31311" parent="MazeLevel" unique_id=594488606 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62079" parent="MazeLevel" unique_id=1204106727 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 32)
 
-[node name="@Node3D@31312" parent="MazeLevel" unique_id=23826310 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62080" parent="MazeLevel" unique_id=1056277299 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 32)
 
-[node name="@Node3D@31313" parent="MazeLevel" unique_id=458410845 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62081" parent="MazeLevel" unique_id=1468295690 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 32)
 
-[node name="@Node3D@31314" parent="MazeLevel" unique_id=1025987318 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62082" parent="MazeLevel" unique_id=1566982958 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 32)
 
-[node name="@Node3D@31315" parent="MazeLevel" unique_id=1437022187 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62083" parent="MazeLevel" unique_id=277547117 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 32)
 
-[node name="@Node3D@31316" parent="MazeLevel" unique_id=1774937195 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62084" parent="MazeLevel" unique_id=463046568 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 32)
 
-[node name="@Node3D@31317" parent="MazeLevel" unique_id=249462897 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62085" parent="MazeLevel" unique_id=2112073175 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 32)
 
-[node name="@Node3D@31318" parent="MazeLevel" unique_id=1781519538 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62086" parent="MazeLevel" unique_id=20394919 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 32)
 
-[node name="@Node3D@31319" parent="MazeLevel" unique_id=553536975 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62087" parent="MazeLevel" unique_id=810483211 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 32)
 
-[node name="@Node3D@31320" parent="MazeLevel" unique_id=656036851 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62088" parent="MazeLevel" unique_id=1062756757 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 32)
 
-[node name="@Node3D@31321" parent="MazeLevel" unique_id=425524082 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62089" parent="MazeLevel" unique_id=1337680343 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 32)
 
-[node name="@Node3D@31322" parent="MazeLevel" unique_id=1733202016 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62090" parent="MazeLevel" unique_id=1484590671 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 32)
 
-[node name="@Node3D@31323" parent="MazeLevel" unique_id=866283553 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62091" parent="MazeLevel" unique_id=1216897728 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 36)
 
-[node name="@Node3D@31324" parent="MazeLevel" unique_id=1860196918 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62092" parent="MazeLevel" unique_id=109684761 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 36)
 
-[node name="@Node3D@31325" parent="MazeLevel" unique_id=675093324 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62093" parent="MazeLevel" unique_id=1622060987 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 36)
 
-[node name="@Node3D@31326" parent="MazeLevel" unique_id=187277071 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62094" parent="MazeLevel" unique_id=1013523284 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 36)
 
-[node name="@Node3D@31327" parent="MazeLevel" unique_id=326501588 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62095" parent="MazeLevel" unique_id=1236552028 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 36)
 
-[node name="@Node3D@31328" parent="MazeLevel" unique_id=1502625420 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62096" parent="MazeLevel" unique_id=880284208 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 36)
 
-[node name="@Node3D@31329" parent="MazeLevel" unique_id=293422296 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62097" parent="MazeLevel" unique_id=1433974288 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 36)
 
-[node name="@Node3D@31330" parent="MazeLevel" unique_id=757318627 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62098" parent="MazeLevel" unique_id=1451147494 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 36)
 
-[node name="@Node3D@31331" parent="MazeLevel" unique_id=348063771 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62099" parent="MazeLevel" unique_id=1157549997 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 36)
 
-[node name="@Node3D@31332" parent="MazeLevel" unique_id=1667844798 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62100" parent="MazeLevel" unique_id=248018231 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 36)
 
-[node name="@Node3D@31333" parent="MazeLevel" unique_id=1767649685 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62101" parent="MazeLevel" unique_id=242904255 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 36)
 
-[node name="@Node3D@31334" parent="MazeLevel" unique_id=1658075460 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62102" parent="MazeLevel" unique_id=1153818281 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 36)
 
-[node name="@Node3D@31335" parent="MazeLevel" unique_id=1305842855 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62103" parent="MazeLevel" unique_id=1824826120 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 36)
 
-[node name="@Node3D@31336" parent="MazeLevel" unique_id=1833835718 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62104" parent="MazeLevel" unique_id=387721906 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 36)
 
-[node name="@Node3D@31337" parent="MazeLevel" unique_id=318545154 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62105" parent="MazeLevel" unique_id=872147217 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 36)
 
-[node name="@Node3D@31338" parent="MazeLevel" unique_id=972436767 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62106" parent="MazeLevel" unique_id=1801166645 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 40)
 
-[node name="@Node3D@31339" parent="MazeLevel" unique_id=1449714248 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62107" parent="MazeLevel" unique_id=505713975 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 40)
 
-[node name="@Node3D@31340" parent="MazeLevel" unique_id=975640229 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62108" parent="MazeLevel" unique_id=1283865953 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 40)
 
-[node name="@Node3D@31341" parent="MazeLevel" unique_id=1715437457 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62109" parent="MazeLevel" unique_id=624029622 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 40)
 
-[node name="@Node3D@31342" parent="MazeLevel" unique_id=1860069524 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62110" parent="MazeLevel" unique_id=624714877 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 40)
 
-[node name="@Node3D@31343" parent="MazeLevel" unique_id=738656925 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62111" parent="MazeLevel" unique_id=697478587 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 40)
 
-[node name="@Node3D@31344" parent="MazeLevel" unique_id=1130394437 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62112" parent="MazeLevel" unique_id=1778417001 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 40)
 
-[node name="@Node3D@31345" parent="MazeLevel" unique_id=2073895291 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62113" parent="MazeLevel" unique_id=2055350321 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 40)
 
-[node name="@Node3D@31346" parent="MazeLevel" unique_id=109998114 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62114" parent="MazeLevel" unique_id=990703993 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 40)
 
-[node name="@Node3D@31347" parent="MazeLevel" unique_id=1489977091 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62115" parent="MazeLevel" unique_id=999432633 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 40)
 
-[node name="@Node3D@31348" parent="MazeLevel" unique_id=256235733 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62116" parent="MazeLevel" unique_id=247915614 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 40)
 
-[node name="@Node3D@31349" parent="MazeLevel" unique_id=1698074296 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62117" parent="MazeLevel" unique_id=877401725 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 40)
 
-[node name="@Node3D@31350" parent="MazeLevel" unique_id=128402935 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62118" parent="MazeLevel" unique_id=1550487541 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 40)
 
-[node name="@Node3D@31351" parent="MazeLevel" unique_id=955424712 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62119" parent="MazeLevel" unique_id=1648323892 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 40)
 
-[node name="@Node3D@31352" parent="MazeLevel" unique_id=1377384591 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62120" parent="MazeLevel" unique_id=1718145872 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 40)
 
-[node name="@Node3D@31353" parent="MazeLevel" unique_id=1026052943 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62121" parent="MazeLevel" unique_id=1309484402 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 44)
 
-[node name="@Node3D@31354" parent="MazeLevel" unique_id=168712055 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62122" parent="MazeLevel" unique_id=2069761602 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 44)
 
-[node name="@Node3D@31355" parent="MazeLevel" unique_id=1552112787 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62123" parent="MazeLevel" unique_id=1015691803 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 44)
 
-[node name="@Node3D@31356" parent="MazeLevel" unique_id=640310452 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62124" parent="MazeLevel" unique_id=886546914 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 44)
 
-[node name="@Node3D@31357" parent="MazeLevel" unique_id=1722301371 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62125" parent="MazeLevel" unique_id=495875493 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 44)
 
-[node name="@Node3D@31358" parent="MazeLevel" unique_id=1686340462 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62126" parent="MazeLevel" unique_id=332439174 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 44)
 
-[node name="@Node3D@31359" parent="MazeLevel" unique_id=76592396 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62127" parent="MazeLevel" unique_id=660374517 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 44)
 
-[node name="@Node3D@31360" parent="MazeLevel" unique_id=186586226 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62128" parent="MazeLevel" unique_id=201684499 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 44)
 
-[node name="@Node3D@31361" parent="MazeLevel" unique_id=130639335 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62129" parent="MazeLevel" unique_id=1894521253 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 44)
 
-[node name="@Node3D@31362" parent="MazeLevel" unique_id=2064955557 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62130" parent="MazeLevel" unique_id=1453382179 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 44)
 
-[node name="@Node3D@31363" parent="MazeLevel" unique_id=602020375 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62131" parent="MazeLevel" unique_id=1533549982 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 44)
 
-[node name="@Node3D@31364" parent="MazeLevel" unique_id=50487621 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62132" parent="MazeLevel" unique_id=1072198424 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 44)
 
-[node name="@Node3D@31365" parent="MazeLevel" unique_id=607513092 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62133" parent="MazeLevel" unique_id=1786922727 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 44)
 
-[node name="@Node3D@31366" parent="MazeLevel" unique_id=328500615 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62134" parent="MazeLevel" unique_id=544360336 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 44)
 
-[node name="@Node3D@31367" parent="MazeLevel" unique_id=342602250 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62135" parent="MazeLevel" unique_id=589161566 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 44)
 
-[node name="@Node3D@31368" parent="MazeLevel" unique_id=1167574777 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62136" parent="MazeLevel" unique_id=660380210 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 48)
 
-[node name="@Node3D@31369" parent="MazeLevel" unique_id=1660182167 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62137" parent="MazeLevel" unique_id=1672348743 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 48)
 
-[node name="@Node3D@31370" parent="MazeLevel" unique_id=605951841 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62138" parent="MazeLevel" unique_id=1934962429 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 48)
 
-[node name="@Node3D@31371" parent="MazeLevel" unique_id=541939276 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62139" parent="MazeLevel" unique_id=294436611 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 48)
 
-[node name="@Node3D@31372" parent="MazeLevel" unique_id=1698348620 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62140" parent="MazeLevel" unique_id=1486705607 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 48)
 
-[node name="@Node3D@31373" parent="MazeLevel" unique_id=2123578290 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62141" parent="MazeLevel" unique_id=740837016 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 48)
 
-[node name="@Node3D@31374" parent="MazeLevel" unique_id=909765124 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62142" parent="MazeLevel" unique_id=1538951418 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 48)
 
-[node name="@Node3D@31375" parent="MazeLevel" unique_id=2062283547 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62143" parent="MazeLevel" unique_id=30116930 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 48)
 
-[node name="@Node3D@31376" parent="MazeLevel" unique_id=2005200574 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62144" parent="MazeLevel" unique_id=1708166367 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 48)
 
-[node name="@Node3D@31377" parent="MazeLevel" unique_id=460515454 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62145" parent="MazeLevel" unique_id=1403224528 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 48)
 
-[node name="@Node3D@31378" parent="MazeLevel" unique_id=1064933156 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62146" parent="MazeLevel" unique_id=930023694 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 48)
 
-[node name="@Node3D@31379" parent="MazeLevel" unique_id=141027647 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62147" parent="MazeLevel" unique_id=444335259 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 48)
 
-[node name="@Node3D@31380" parent="MazeLevel" unique_id=2069286618 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62148" parent="MazeLevel" unique_id=781507663 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 48)
 
-[node name="@Node3D@31381" parent="MazeLevel" unique_id=48046169 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62149" parent="MazeLevel" unique_id=1776448313 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 48)
 
-[node name="@Node3D@31382" parent="MazeLevel" unique_id=556375252 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62150" parent="MazeLevel" unique_id=2082628781 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 48)
 
-[node name="@Node3D@31383" parent="MazeLevel" unique_id=1840632816 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62151" parent="MazeLevel" unique_id=570357800 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 52)
 
-[node name="@Node3D@31384" parent="MazeLevel" unique_id=1344816639 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62152" parent="MazeLevel" unique_id=1552966303 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 52)
 
-[node name="@Node3D@31385" parent="MazeLevel" unique_id=468761959 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62153" parent="MazeLevel" unique_id=1425726577 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 52)
 
-[node name="@Node3D@31386" parent="MazeLevel" unique_id=1041383814 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62154" parent="MazeLevel" unique_id=146979790 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 52)
 
-[node name="@Node3D@31387" parent="MazeLevel" unique_id=2133481848 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62155" parent="MazeLevel" unique_id=169903184 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 52)
 
-[node name="@Node3D@31388" parent="MazeLevel" unique_id=425749157 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62156" parent="MazeLevel" unique_id=213775786 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 52)
 
-[node name="@Node3D@31389" parent="MazeLevel" unique_id=1401996518 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62157" parent="MazeLevel" unique_id=1831631208 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 52)
 
-[node name="@Node3D@31390" parent="MazeLevel" unique_id=2139980225 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62158" parent="MazeLevel" unique_id=1167843259 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 52)
 
-[node name="@Node3D@31391" parent="MazeLevel" unique_id=1005034372 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62159" parent="MazeLevel" unique_id=290310338 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 52)
 
-[node name="@Node3D@31392" parent="MazeLevel" unique_id=1606234101 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62160" parent="MazeLevel" unique_id=1542707573 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 52)
 
-[node name="@Node3D@31393" parent="MazeLevel" unique_id=255762945 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62161" parent="MazeLevel" unique_id=1244577541 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 52)
 
-[node name="@Node3D@31394" parent="MazeLevel" unique_id=2103986823 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62162" parent="MazeLevel" unique_id=1330386053 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 52)
 
-[node name="@Node3D@31395" parent="MazeLevel" unique_id=575027111 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62163" parent="MazeLevel" unique_id=467792599 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 52)
 
-[node name="@Node3D@31396" parent="MazeLevel" unique_id=16650090 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62164" parent="MazeLevel" unique_id=1098025721 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 52)
 
-[node name="@Node3D@31397" parent="MazeLevel" unique_id=789630014 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62165" parent="MazeLevel" unique_id=146645108 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 52)
 
-[node name="@Node3D@31398" parent="MazeLevel" unique_id=950818272 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62166" parent="MazeLevel" unique_id=1012390595 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 56)
 
-[node name="@Node3D@31399" parent="MazeLevel" unique_id=709014760 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62167" parent="MazeLevel" unique_id=1505522639 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 56)
 
-[node name="@Node3D@31400" parent="MazeLevel" unique_id=145577264 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62168" parent="MazeLevel" unique_id=1921759736 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 56)
 
-[node name="@Node3D@31401" parent="MazeLevel" unique_id=1199788882 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62169" parent="MazeLevel" unique_id=1606601362 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 56)
 
-[node name="@Node3D@31402" parent="MazeLevel" unique_id=297638910 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62170" parent="MazeLevel" unique_id=1480483569 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 56)
 
-[node name="@Node3D@31403" parent="MazeLevel" unique_id=1172368949 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62171" parent="MazeLevel" unique_id=1491946207 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 56)
 
-[node name="@Node3D@31404" parent="MazeLevel" unique_id=1386848082 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62172" parent="MazeLevel" unique_id=1907139483 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 56)
 
-[node name="@Node3D@31405" parent="MazeLevel" unique_id=433469811 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62173" parent="MazeLevel" unique_id=1221148290 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 56)
 
-[node name="@Node3D@31406" parent="MazeLevel" unique_id=1817409165 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62174" parent="MazeLevel" unique_id=345167794 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 56)
 
-[node name="@Node3D@31407" parent="MazeLevel" unique_id=55266612 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62175" parent="MazeLevel" unique_id=415468175 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 56)
 
-[node name="@Node3D@31408" parent="MazeLevel" unique_id=116714014 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62176" parent="MazeLevel" unique_id=148775713 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 56)
 
-[node name="@Node3D@31409" parent="MazeLevel" unique_id=269496049 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62177" parent="MazeLevel" unique_id=1221045748 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 56)
 
-[node name="@Node3D@31410" parent="MazeLevel" unique_id=883997266 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62178" parent="MazeLevel" unique_id=272121281 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 56)
 
-[node name="@Node3D@31411" parent="MazeLevel" unique_id=678565111 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62179" parent="MazeLevel" unique_id=1545789230 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 56)
 
-[node name="@Node3D@31412" parent="MazeLevel" unique_id=1135273833 instance=ExtResource("3_wjctj")]
+[node name="@Node3D@62180" parent="MazeLevel" unique_id=283364679 instance=ExtResource("3_wjctj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 56)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1667157263]
