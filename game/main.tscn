@@ -713,3 +713,5 @@ environment = SubResource("Environment_wod8f")
 
 [node name="Player" parent="." unique_id=633808273 instance=ExtResource("2_5un7r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.7459822)
+move_duration = null
+rotation_duration = null

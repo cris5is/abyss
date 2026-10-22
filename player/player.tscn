@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://suyxcqp51ys7" path="res://player/item_sway.gd" id="1_g1dw6"]
 [ext_resource type="Script" uid="uid://burpj0fxtryd0" path="res://player/player.gd" id="1_yw30f"]
-[ext_resource type="PackedScene" uid="uid://dlkt8bqgdree8" path="res://light.glb" id="3_qjkh3"]
+[ext_resource type="PackedScene" uid="uid://dlkt8bqgdree8" path="res://art/placeholder/light.glb" id="3_qjkh3"]
 
 [node name="Player" type="Node3D" unique_id=633808273]
 script = ExtResource("1_yw30f")
@@ -10,18 +10,21 @@ script = ExtResource("1_yw30f")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1527277051]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
 fov = 80.0
-script = ExtResource("1_g1dw6")
 
-[node name="LeftHand" type="Node3D" parent="Camera3D" unique_id=1731882721]
+[node name="LeftHand" type="Node3D" parent="Camera3D" unique_id=8919632]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0065014362, 0)
 script = ExtResource("1_g1dw6")
+metadata/_custom_type_script = "uid://suyxcqp51ys7"
 
 [node name="Light" parent="Camera3D/LeftHand" unique_id=214774037 instance=ExtResource("3_qjkh3")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.6233636, -0.5566, -0.604125)
 
-[node name="RightHand" type="Node3D" parent="Camera3D" unique_id=2102219656]
+[node name="RightHand" type="Node3D" parent="Camera3D" unique_id=112543955]
 script = ExtResource("1_g1dw6")
-is_left_hand = false
+metadata/_custom_type_script = "uid://suyxcqp51ys7"
+
+[node name="Light" parent="Camera3D/RightHand" unique_id=139556844 instance=ExtResource("3_qjkh3")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.5456568, -0.5515835, -0.604125)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Camera3D" unique_id=214980764]
 light_color = Color(0.9773143, 0.56907904, 0, 1)
