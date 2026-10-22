@@ -18,6 +18,13 @@ metadata/_custom_type_script = "uid://bbmqnc3p7y0vm"
 script = ExtResource("1_g1dw6")
 metadata/_custom_type_script = "uid://suyxcqp51ys7"
 
+[node name="OmniLight3D" type="OmniLight3D" parent="Camera3D/LeftHand" unique_id=214980764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6114668, -0.13850927, -0.5898465)
+light_color = Color(1, 0.7490196, 0.2784314, 1)
+light_energy = 0.36
+light_indirect_energy = 3.216
+light_volumetric_fog_energy = 0.979
+
 [node name="light" parent="Camera3D/LeftHand" unique_id=139556844 instance=ExtResource("4_yw30f")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.6080173, -0.6039591, -0.5878947)
 
@@ -27,13 +34,6 @@ metadata/_custom_type_script = "uid://suyxcqp51ys7"
 
 [node name="light" parent="Camera3D/RightHand" unique_id=1524513605 instance=ExtResource("4_yw30f")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.46312106, -0.6039591, -0.5878947)
-
-[node name="OmniLight3D" type="OmniLight3D" parent="Camera3D" unique_id=214980764]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6114668, -0.13850927, -0.5898465)
-light_color = Color(0.9773143, 0.56907904, 0, 1)
-light_energy = 0.36
-light_indirect_energy = 3.216
-light_volumetric_fog_energy = 0.979
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1818873271]
 
