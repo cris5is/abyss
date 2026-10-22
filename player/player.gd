@@ -1,12 +1,11 @@
 extends Node3D
 @onready var debug_label:Label= $CanvasLayer/Label
-@onready var camera_3d: Camera3D = $Camera3D
+@onready var camera_3d: CameraLook = $Camera3D
 @onready var left_hand :ItemSway=$Camera3D/LeftHand
 @onready var right_hand :ItemSway= $Camera3D/RightHand
 
 @export var move_duration: float = 0.7*log(GridUtils.CELL_SIZE)/log(4)
 @export var rotation_duration: float = 0.3
-
 
 var current_grid_pos: Vector2i=Vector2i(0,0)
 var is_busy: bool = false
@@ -21,6 +20,8 @@ func setup(maze: MazeData, start: Vector2i) -> void:
 	global_position = GridUtils.cell_to_world(start, global_position.y)
 	
 func _ready() -> void:
+	left_hand.is_left_hand=1
+	right_hand.is_left_hand=0
 	global_position = GridUtils.cell_to_world(current_grid_pos, global_position.y)
 	
 func _process(delta: float) -> void:
@@ -51,26 +52,24 @@ func try_move_forward() -> void:
 		return
 
 	is_busy = true
-	current_grid_pos = target_grid_pos
 	
-	var target_world_pos = GridUtils.cell_to_world(current_grid_pos, global_position.y)
 	
+	var target_world_pos = GridUtils.cell_to_world(target_grid_pos, global_position.y)
+	left_hand.play_bob(move_duration)
 	right_hand.play_bob(move_duration)
 
 	if camera_3d:
-		var orig_rot_x = camera_3d.rotation.x
 		var forward_tilt = deg_to_rad(7)
-		
 		var t_cam = create_tween()
-		t_cam.tween_property(camera_3d, "rotation:x", orig_rot_x - forward_tilt, move_duration * 0.4)\
+		t_cam.tween_property(camera_3d, "tilt_offset", -forward_tilt, move_duration * 0.4)\
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-		t_cam.tween_property(camera_3d, "rotation:x", orig_rot_x, move_duration * 0.6)\
+		t_cam.tween_property(camera_3d, "tilt_offset", 0.0, move_duration * 0.6)\
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	var tween = create_tween()
 	tween.tween_property(self, "global_position", target_world_pos, move_duration)\
 		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	await tween.finished
-	
+	current_grid_pos = target_grid_pos
 	is_busy = false
 
 func rotate_player(delta_index: int) -> void:

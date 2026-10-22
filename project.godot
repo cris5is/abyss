@@ -20,11 +20,13 @@ boot_splash/use_filter=false
 
 EventBus="*uid://bndpcefxmm8my"
 AudioManager="*uid://c5qlikpvo3x8q"
+GameManager="*uid://c5oqcyffblt2j"
 
 [display]
 
 window/size/viewport_width=1366
 window/size/viewport_height=768
+window/subwindows/embed_subwindows=false
 window/stretch/mode="canvas_items"
 
 [input]
