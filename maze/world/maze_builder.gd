@@ -3,6 +3,7 @@ class_name MazeBuilder
 extends Node3D
 
 @export var cell_scene: PackedScene = preload("res://maze/world/cell.tscn")
+@export var exit_scene: PackedScene = preload("res://maze/world/exit.tscn")
 @export var cell_size: float = GridUtils.CELL_SIZE
 
 @export var maze_width: int = 10
@@ -15,25 +16,19 @@ extends Node3D
 			generate_in_editor()
 
 func generate_in_editor() -> void:
-	var maze = RecursiveBacktracker.generate(maze_width,maze_height)
+	var maze = RecursiveBacktracker.generate(maze_width, maze_height)
 	LoopAdder.add_loops(maze, maze_width)
 	maze.print_box_ascii()
-	build_3d_maze(maze)
+	build_3d_maze(maze,int(maze_width/2))
 
-func build_3d_maze(maze: MazeData) -> void:
+func build_3d_maze(maze: MazeData, exit_x: int) -> void:
 	for child in get_children():
 		child.queue_free()
-
-	# Generăm celulele noi pe axele X și Z din Godot
 	for z in range(maze.height):
 		for x in range(maze.width):
 			var cell_coord = Vector2i(x, z)
 			var cell_instance: Cell = cell_scene.instantiate() as Cell
 			add_child(cell_instance)
-			
-			if Engine.is_editor_hint():
-				cell_instance.owner = get_tree().edited_scene_root
-			
 			cell_instance.position = Vector3(x * cell_size, 0, z * cell_size)
 			
 			cell_instance.setup_walls(
@@ -42,3 +37,9 @@ func build_3d_maze(maze: MazeData) -> void:
 				maze.can_move(cell_coord, MazeData.W),
 				maze.can_move(cell_coord, MazeData.E)
 			)
+
+	if exit_scene:
+		var exit_instance = exit_scene.instantiate()
+		var exit_coord=Vector2i(exit_x,0)
+		add_child(exit_instance)
+		exit_instance.position = Vector3(exit_coord.x * cell_size, 0, exit_coord.y * cell_size)

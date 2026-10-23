@@ -21,22 +21,22 @@ cull_mode = 2
 [node name="cell" unique_id=773700083 instance=ExtResource("1_4p4fn")]
 script = ExtResource("2_wrk57")
 
-[node name="Floor" parent="." index="0" unique_id=41155982]
+[node name="Floor" parent="." index="0" unique_id=181971197]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_5un7r")
 
-[node name="Wall_E" parent="." index="1" unique_id=132556154]
+[node name="Wall_E" parent="." index="1" unique_id=1283630477]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4, 0, 1.7484555e-07)
 material_override = SubResource("StandardMaterial3D_6my4e")
 
-[node name="Wall_N" parent="." index="2" unique_id=138490688]
+[node name="Wall_N" parent="." index="2" unique_id=1857204772]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.7484555e-07, 0, -3.9999998)
 material_override = SubResource("StandardMaterial3D_52emh")
 
-[node name="Wall_S" parent="." index="3" unique_id=1277288587]
+[node name="Wall_S" parent="." index="3" unique_id=2084288777]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 4)
 material_override = SubResource("StandardMaterial3D_22qoe")
 
-[node name="Wall_W" parent="." index="4" unique_id=1711155890]
+[node name="Wall_W" parent="." index="4" unique_id=1773385706]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4, 0, -1.7484555e-07)
 material_override = SubResource("StandardMaterial3D_q01pi")

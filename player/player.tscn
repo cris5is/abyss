@@ -5,11 +5,19 @@
 [ext_resource type="Script" uid="uid://bbmqnc3p7y0vm" path="res://player/camera_3d.gd" id="2_yw30f"]
 [ext_resource type="PackedScene" uid="uid://c6fnolgrarsug" path="res://art/placeholder/light.tscn" id="4_yw30f"]
 
-[node name="Player" type="Node3D" unique_id=633808273]
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(1, 2.3045654, 1)
+
+[node name="Player" type="CharacterBody3D" unique_id=416589987 groups=["Player"]]
 script = ExtResource("1_yw30f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1429702979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2045035, 0)
+shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1734469712]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+current = true
 fov = 80.0
 script = ExtResource("2_yw30f")
 metadata/_custom_type_script = "uid://bbmqnc3p7y0vm"
