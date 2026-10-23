@@ -6,10 +6,10 @@ extends Node3D
 
 @export var move_duration: float = 0.7*log(GridUtils.CELL_SIZE)/log(4)
 @export var rotation_duration: float = 0.3
-
+var rng = RandomNumberGenerator.new()
 var current_grid_pos: Vector2i=Vector2i(0,0)
 var is_busy: bool = false
-var facing_index: int = 0 
+var facing_index: int = rng.randi() % 4 
 
 var maze_data_ref: MazeData = null
 var accumulated_rotation_y: float = 0.0
