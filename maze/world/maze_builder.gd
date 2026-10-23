@@ -19,9 +19,9 @@ func generate_in_editor() -> void:
 	var maze = RecursiveBacktracker.generate(maze_width, maze_height)
 	LoopAdder.add_loops(maze, maze_width)
 	maze.print_box_ascii()
-	build_3d_maze(maze,int(maze_width/2))
+	build_3d_maze(maze)
 
-func build_3d_maze(maze: MazeData, exit_x: int) -> void:
+func build_3d_maze(maze: MazeData) -> void:
 	for child in get_children():
 		child.queue_free()
 	for z in range(maze.height):
@@ -40,6 +40,6 @@ func build_3d_maze(maze: MazeData, exit_x: int) -> void:
 
 	if exit_scene:
 		var exit_instance = exit_scene.instantiate()
-		var exit_coord=Vector2i(exit_x,0)
+		var exit_coord=Vector2i(int(maze.width/2),0)
 		add_child(exit_instance)
 		exit_instance.position = Vector3(exit_coord.x * cell_size, 0, exit_coord.y * cell_size)
