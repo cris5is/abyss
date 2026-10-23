@@ -9,7 +9,7 @@ extends Node3D
 var rng = RandomNumberGenerator.new()
 var current_grid_pos: Vector2i=Vector2i(0,0)
 var is_busy: bool = false
-var facing_index: int = rng.randi() % 4 
+var facing_index: int = 0 
 
 var maze_data_ref: MazeData = null
 var accumulated_rotation_y: float = 0.0
@@ -23,6 +23,8 @@ func _ready() -> void:
 	left_hand.is_left_hand=1
 	right_hand.is_left_hand=0
 	global_position = GridUtils.cell_to_world(current_grid_pos, global_position.y)
+	facing_index = randi_range(0, 3)
+	rotation.y = -facing_index * (PI / 2.0)
 	
 func _process(delta: float) -> void:
 	update_debug_hud()
