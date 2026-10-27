@@ -4,7 +4,7 @@ extends Node3D
 @onready var left_hand :ItemSway=$Camera3D/LeftHand
 @onready var right_hand :ItemSway= $Camera3D/RightHand
 
-@export var move_duration: float = 0.7*log(GridUtils.CELL_SIZE)/log(4)
+@export var move_duration: float = 0.85*log(GridUtils.CELL_SIZE)/log(4)
 @export var rotation_duration: float = 0.3
 var rng = RandomNumberGenerator.new()
 var current_grid_pos: Vector2i=Vector2i(0,0)
@@ -20,6 +20,7 @@ func setup(maze: MazeData, start: Vector2i) -> void:
 	global_position = GridUtils.cell_to_world(start, global_position.y)
 	
 func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	left_hand.is_left_hand=1
 	right_hand.is_left_hand=0
 	global_position = GridUtils.cell_to_world(current_grid_pos, global_position.y)
@@ -61,12 +62,14 @@ func try_move_forward() -> void:
 	right_hand.play_bob(move_duration)
 
 	if camera_3d:
-		var forward_tilt = deg_to_rad(7)
+		var forward_tilt = deg_to_rad(10)
 		var t_cam = create_tween()
+		t_cam.tween_property(camera_3d, "tilt_offset", deg_to_rad(2), move_duration * 0.2)\
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		t_cam.tween_property(camera_3d, "tilt_offset", -forward_tilt, move_duration * 0.4)\
-			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-		t_cam.tween_property(camera_3d, "tilt_offset", 0.0, move_duration * 0.6)\
-			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+		t_cam.tween_property(camera_3d, "tilt_offset", 0.0, move_duration * 0.4)\
+			.set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN_OUT)
 	var tween = create_tween()
 	tween.tween_property(self, "global_position", target_world_pos, move_duration)\
 		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)

@@ -2,41 +2,66 @@
 
 [ext_resource type="PackedScene" uid="uid://ricv54jsw2dp" path="res://art/placeholder/cell.glb" id="1_4p4fn"]
 [ext_resource type="Script" uid="uid://oi7mdnj6i0x3" path="res://maze/world/cell.gd" id="2_wrk57"]
+[ext_resource type="Material" uid="uid://bf4v4km8vsqv6" path="res://art/materials/floor.tres" id="3_j2vio"]
+[ext_resource type="Material" uid="uid://weivb0n5g0cf" path="res://art/materials/ceiling.tres" id="3_ye321"]
+[ext_resource type="Material" uid="uid://dg7xoshilat3x" path="res://art/materials/wall.tres" id="4_ye321"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5un7r"]
-cull_mode = 2
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rnqp7"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6my4e"]
-cull_mode = 2
+[sub_resource type="ArrayMesh" id="ArrayMesh_srjij"]
+_surfaces = [{
+"aabb": AABB(-2, 0, -2, 4, 1e-05, 4),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(0, 0, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}]
+blend_shape_mode = 0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_52emh"]
-cull_mode = 2
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_22qoe"]
-cull_mode = 2
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q01pi"]
-cull_mode = 2
+[sub_resource type="ArrayMesh" id="ArrayMesh_2ilrc"]
+resource_name = "cell_Plane"
+_surfaces = [{
+"aabb": AABB(-2, 0, -2, 4, 1e-05, 4),
+"attribute_data": PackedByteArray(0, 0, 255, 255, 255, 255, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0),
+"material": SubResource("StandardMaterial3D_rnqp7"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(0, 0, 0, 0, 255, 255, 255, 191, 255, 255, 0, 0, 0, 0, 255, 191, 255, 255, 0, 0, 255, 255, 255, 191, 0, 0, 0, 0, 0, 0, 255, 191, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127)
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_srjij")
 
 [node name="cell" unique_id=773700083 instance=ExtResource("1_4p4fn")]
 script = ExtResource("2_wrk57")
 
-[node name="Floor" parent="." index="0" unique_id=181971197]
+[node name="Floor" parent="." index="0" unique_id=178455347]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
-material_override = SubResource("StandardMaterial3D_5un7r")
+material_override = ExtResource("3_j2vio")
 
-[node name="Wall_E" parent="." index="1" unique_id=1283630477]
+[node name="Wall_E" parent="." index="1" unique_id=321817141]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4, 0, 1.7484555e-07)
-material_override = SubResource("StandardMaterial3D_6my4e")
+material_override = ExtResource("4_ye321")
 
-[node name="Wall_N" parent="." index="2" unique_id=1857204772]
+[node name="Wall_N" parent="." index="2" unique_id=1471897676]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.7484555e-07, 0, -3.9999998)
-material_override = SubResource("StandardMaterial3D_52emh")
+material_override = ExtResource("4_ye321")
 
-[node name="Wall_S" parent="." index="3" unique_id=2084288777]
+[node name="Wall_S" parent="." index="3" unique_id=2101502176]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 4)
-material_override = SubResource("StandardMaterial3D_22qoe")
+material_override = ExtResource("4_ye321")
 
-[node name="Wall_W" parent="." index="4" unique_id=1773385706]
+[node name="Wall_W" parent="." index="4" unique_id=1872666501]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4, 0, -1.7484555e-07)
-material_override = SubResource("StandardMaterial3D_q01pi")
+material_override = ExtResource("4_ye321")
+
+[node name="Celling" type="MeshInstance3D" parent="." index="5" unique_id=2124211097]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 3, 0)
+material_override = ExtResource("3_ye321")
+mesh = SubResource("ArrayMesh_2ilrc")
