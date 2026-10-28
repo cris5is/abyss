@@ -8,7 +8,7 @@ const W = 8   # 1000 vest
 
 var width: int
 var height: int
-# cells stochează: Vector2i -> Dictionary (ex: { "open": int, "has_ink": bool })
+# cells stochează: Vector2i -> Dictionary (ex: { "open": int, "has_ink": bool , "closet_dir":int})
 var cells: Dictionary = {}
 const DIRECTION_DATA = [
 	{ "name": "Nord", "dir": Vector2i(0, -1), "bit": N, "opp":S},
@@ -42,17 +42,17 @@ func neighbors(cell: Vector2i) -> Array[Vector2i]:
 static func make_test_maze() -> MazeData:
 	var maze = MazeData.new(3, 3)
 	
-	maze.cells[Vector2i(0, 0)] = { "open": E | S, "has_ink": true }
-	maze.cells[Vector2i(1, 0)] = { "open": W | E, "has_ink": false }
-	maze.cells[Vector2i(2, 0)] = { "open": W | S, "has_ink": false }
+	maze.cells[Vector2i(0, 0)] = { "open": E | S, "has_ink": true , "closet_dir":0}
+	maze.cells[Vector2i(1, 0)] = { "open": W | E, "has_ink": false, "closet_dir":0 }
+	maze.cells[Vector2i(2, 0)] = { "open": W | S, "has_ink": false , "closet_dir":0}
 	
-	maze.cells[Vector2i(0, 1)] = { "open": N | S, "has_ink": false }
-	maze.cells[Vector2i(1, 1)] = { "open": N | E, "has_ink": true }
-	maze.cells[Vector2i(2, 1)] = { "open": N | W, "has_ink": false }
+	maze.cells[Vector2i(0, 1)] = { "open": N | S, "has_ink": false , "closet_dir":1}
+	maze.cells[Vector2i(1, 1)] = { "open": N | E, "has_ink": true , "closet_dir":0}
+	maze.cells[Vector2i(2, 1)] = { "open": N | W, "has_ink": false , "closet_dir":0}
 	
-	maze.cells[Vector2i(0, 2)] = { "open": N | E, "has_ink": false }
-	maze.cells[Vector2i(1, 2)] = { "open": W | E, "has_ink": false }
-	maze.cells[Vector2i(2, 2)] = { "open": W, "has_ink": true }
+	maze.cells[Vector2i(0, 2)] = { "open": N | E, "has_ink": false , "closet_dir":0}
+	maze.cells[Vector2i(1, 2)] = { "open": W | E, "has_ink": false , "closet_dir":0}
+	maze.cells[Vector2i(2, 2)] = { "open": W, "has_ink": true, "closet_dir":0 }
 	maze.print_box_ascii()
 	return maze
 
@@ -71,6 +71,8 @@ func print_box_ascii() -> void:
 			
 			if cells.has(cell) and cells[cell].get("has_ink", false):
 				cell_line += " . "
+			elif cells.has(cell) and cells[cell].get("closet_dir", 0) != 0:
+				cell_line += " C "
 			else:
 				cell_line += "   "
 			if can_move(cell, E):

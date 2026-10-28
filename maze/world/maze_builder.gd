@@ -2,7 +2,8 @@
 class_name MazeBuilder
 extends Node3D
 
-@export var cell_scene: PackedScene = preload("res://maze/world/cell.tscn")
+#@export var cell_scene: PackedScene = preload("res://maze/world/cell.tscn")
+@export var cell_scene: PackedScene = preload("res://art/placeholder/new_cell.tscn")
 @export var exit_scene: PackedScene = preload("res://maze/world/exit.tscn")
 @export var cell_size: float = GridUtils.CELL_SIZE
 
@@ -27,7 +28,8 @@ func build_3d_maze(maze: MazeData) -> void:
 	for z in range(maze.height):
 		for x in range(maze.width):
 			var cell_coord = Vector2i(x, z)
-			var cell_instance: Cell = cell_scene.instantiate() as Cell
+			var cell_instance: NewCell = cell_scene.instantiate() as NewCell
+			#var cell_instance: Cell = cell_scene.instantiate() as Cell
 			add_child(cell_instance)
 			cell_instance.position = Vector3(x * cell_size, 0, z * cell_size)
 			

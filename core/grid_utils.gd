@@ -2,7 +2,7 @@ class_name GridUtils
 extends RefCounted
 
 # dimensiunea unei celule din BLENDER(metri)
-const CELL_SIZE: float = 4.0
+const CELL_SIZE: float = 8
 
 # celula: din 2d array -> 3d pozitie pe scena
 static func cell_to_world(cell: Vector2i, y_offset: float = 0.0) -> Vector3:

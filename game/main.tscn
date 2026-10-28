@@ -2,48 +2,15 @@
 
 [ext_resource type="Script" uid="uid://qnir5mjmjwud" path="res://game/main.gd" id="1_oa506"]
 [ext_resource type="PackedScene" uid="uid://tcixmbdqrk8k" path="res://player/player.tscn" id="2_5un7r"]
+[ext_resource type="PackedScene" uid="uid://cn7caltu6utdt" path="res://art/world_environment.tscn" id="2_vop5m"]
 [ext_resource type="PackedScene" uid="uid://r25kty7sub3g" path="res://maze/maze_level.tscn" id="2_xtpaf"]
-
-[sub_resource type="Environment" id="Environment_wod8f"]
-background_mode = 1
-background_color = Color(0.09128516, 0.09128424, 0.10262153, 1)
-ambient_light_source = 2
-ambient_light_color = Color(0.10980392, 0.0627451, 0.003921569, 1)
-reflected_light_source = 1
-tonemap_mode = 2
-ssao_enabled = true
-ssao_intensity = 16.0
-ssao_sharpness = 0.08
-ssil_radius = 4.34
-ssil_intensity = 4.34
-sdfgi_enabled = true
-sdfgi_use_occlusion = true
-sdfgi_read_sky_light = false
-fog_enabled = true
-fog_light_color = Color(0, 0, 0, 1)
-volumetric_fog_enabled = true
-volumetric_fog_density = 0.36
-volumetric_fog_albedo = Color(0, 0, 0, 1)
-volumetric_fog_emission_energy = 0.0
-volumetric_fog_length = 232.12
-volumetric_fog_detail_spread = 1.6076608
-adjustment_enabled = true
-adjustment_contrast = 1.11
-adjustment_saturation = 1.1
-
-[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_yw30f"]
-dof_blur_far_enabled = true
-dof_blur_far_distance = 5.0
-dof_blur_amount = 0.07
 
 [node name="Main" type="Node3D" unique_id=959179555]
 script = ExtResource("1_oa506")
 
-[node name="MazeLevel" parent="." unique_id=90842764 instance=ExtResource("2_xtpaf")]
+[node name="WorldEnvironment" parent="." unique_id=2029472678 instance=ExtResource("2_vop5m")]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1667157263]
-environment = SubResource("Environment_wod8f")
-camera_attributes = SubResource("CameraAttributesPractical_yw30f")
+[node name="MazeLevel" parent="." unique_id=90842764 instance=ExtResource("2_xtpaf")]
 
 [node name="Player" parent="." unique_id=633808273 instance=ExtResource("2_5un7r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5594726, 0, 1.7459822)

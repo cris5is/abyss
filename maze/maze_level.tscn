@@ -4,5 +4,3 @@
 
 [node name="MazeLevel" type="Node3D" unique_id=90842764]
 script = ExtResource("1_wysob")
-maze_width = 5
-maze_height = 5

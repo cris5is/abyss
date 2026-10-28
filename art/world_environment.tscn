@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cn7caltu6utdt"]
+
+[sub_resource type="Environment" id="Environment_wod8f"]
+background_mode = 1
+background_color = Color(0.09128516, 0.09128424, 0.10262153, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.10980392, 0.0627451, 0.003921569, 1)
+reflected_light_source = 1
+tonemap_mode = 2
+ssao_enabled = true
+ssao_intensity = 16.0
+ssao_sharpness = 0.08
+ssil_radius = 4.34
+ssil_intensity = 4.34
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+sdfgi_read_sky_light = false
+fog_enabled = true
+fog_light_color = Color(0, 0, 0, 1)
+fog_density = 0.15
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.2156
+volumetric_fog_albedo = Color(0, 0, 0, 1)
+volumetric_fog_emission_energy = 0.0
+volumetric_fog_length = 232.12
+volumetric_fog_detail_spread = 1.6076608
+adjustment_enabled = true
+adjustment_brightness = 1.13
+adjustment_contrast = 1.1
+adjustment_saturation = 1.16
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_yw30f"]
+dof_blur_far_distance = 5.0
+dof_blur_amount = 0.07
+
+[node name="WorldEnvironment" type="WorldEnvironment" unique_id=2029472678]
+environment = SubResource("Environment_wod8f")
+camera_attributes = SubResource("CameraAttributesPractical_yw30f")

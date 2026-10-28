@@ -37,8 +37,7 @@ func play_sway(delta_index: int, duration: float) -> void:
 
 func play_bob(duration: float) -> void:
 	
-	var dir_multiplier = -0.7*swap if is_left_hand else 0.4*swap
-	swap*=-1
+	var dir_multiplier = -0.7 if is_left_hand else -0.4
 	var target_y = original_pos_y + (bob_amplitude*dir_multiplier)
 	
 	var t_bob = create_tween()
