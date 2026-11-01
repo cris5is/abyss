@@ -10,18 +10,23 @@
 script = ExtResource("2_fhdr5")
 
 [node name="ceiling" parent="." index="0" unique_id=25306241]
+visible = false
 material_override = ExtResource("3_fhdr5")
 
 [node name="ceiling_E" parent="." index="1" unique_id=2132590404]
+visible = false
 material_override = ExtResource("3_fhdr5")
 
 [node name="ceiling_N" parent="." index="2" unique_id=303697897]
+visible = false
 material_override = ExtResource("3_fhdr5")
 
 [node name="ceiling_S" parent="." index="3" unique_id=539882822]
+visible = false
 material_override = ExtResource("3_fhdr5")
 
 [node name="ceiling_W" parent="." index="4" unique_id=520774917]
+visible = false
 material_override = ExtResource("3_fhdr5")
 
 [node name="cell_floor" parent="." index="5" unique_id=706049855]

@@ -54,6 +54,8 @@ transform = Transform3D(0.0032945566, -0.0044199866, 0.019225234, 0.016035512, 0
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1818873271]
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=604883888]
-offset_right = 359.0
-offset_bottom = 123.0
+offset_left = 19.0
+offset_top = 21.0
+offset_right = 378.0
+offset_bottom = 288.0
 text = "debug info"

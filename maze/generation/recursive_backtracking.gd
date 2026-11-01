@@ -7,7 +7,7 @@ static func generate(width: int, height: int) -> MazeData:
 	#  init celule fara intrari si fara cerneala
 	for y in range(height):
 		for x in range(width):
-			maze.cells[Vector2i(x, y)] = { "open": 0, "has_ink": false }
+			maze.cells[Vector2i(x, y)] = { "open": 0, "has_ink": false ,"closet_dir":0}
 			
 	var visited: Dictionary = {}
 	var stack: Array[Vector2i] = []

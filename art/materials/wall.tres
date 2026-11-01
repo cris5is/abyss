@@ -1,10 +1,14 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://dg7xoshilat3x"]
 
 [ext_resource type="Texture2D" uid="uid://d3e37djdtc8g2" path="res://art/tiles/Wall.png" id="1_r06d2"]
+[ext_resource type="Texture2D" uid="uid://dtjogsrb0xgok" path="res://art/tiles/wall_normal_map.png" id="2_q08np"]
 
 [resource]
 cull_mode = 2
 albedo_texture = ExtResource("1_r06d2")
+normal_enabled = true
+normal_scale = 0.3
+normal_texture = ExtResource("2_q08np")
 ao_enabled = true
 uv1_scale = Vector3(0.5, 0.5, 0.5)
 uv1_triplanar = true

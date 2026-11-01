@@ -42,16 +42,16 @@ func neighbors(cell: Vector2i) -> Array[Vector2i]:
 static func make_test_maze() -> MazeData:
 	var maze = MazeData.new(3, 3)
 	
-	maze.cells[Vector2i(0, 0)] = { "open": E | S, "has_ink": true , "closet_dir":0}
-	maze.cells[Vector2i(1, 0)] = { "open": W | E, "has_ink": false, "closet_dir":0 }
+	maze.cells[Vector2i(0, 0)] = { "open": E | S, "has_ink": true , "closet_dir":2}
+	maze.cells[Vector2i(1, 0)] = { "open": W | E, "has_ink": false, "closet_dir":1 }
 	maze.cells[Vector2i(2, 0)] = { "open": W | S, "has_ink": false , "closet_dir":0}
 	
 	maze.cells[Vector2i(0, 1)] = { "open": N | S, "has_ink": false , "closet_dir":1}
 	maze.cells[Vector2i(1, 1)] = { "open": N | E, "has_ink": true , "closet_dir":0}
-	maze.cells[Vector2i(2, 1)] = { "open": N | W, "has_ink": false , "closet_dir":0}
+	maze.cells[Vector2i(2, 1)] = { "open": N | W, "has_ink": false , "closet_dir":4}
 	
 	maze.cells[Vector2i(0, 2)] = { "open": N | E, "has_ink": false , "closet_dir":0}
-	maze.cells[Vector2i(1, 2)] = { "open": W | E, "has_ink": false , "closet_dir":0}
+	maze.cells[Vector2i(1, 2)] = { "open": W | E, "has_ink": false , "closet_dir":8}
 	maze.cells[Vector2i(2, 2)] = { "open": W, "has_ink": true, "closet_dir":0 }
 	maze.print_box_ascii()
 	return maze
@@ -69,10 +69,17 @@ func print_box_ascii() -> void:
 		for x in range(width):
 			var cell = Vector2i(x, y)
 			
-			if cells.has(cell) and cells[cell].get("has_ink", false):
+			if cells.has(cell) and cells[cell].get("has_ink", false) and cells[cell].get("closet_dir", 0) == 0 :
 				cell_line += " . "
 			elif cells.has(cell) and cells[cell].get("closet_dir", 0) != 0:
-				cell_line += " C "
+				match cells[cell].get("closet_dir", 0):
+					1:
+						cell_line += " C "
+					2:
+						cell_line += "  C"
+					4:
+						cell_line += " Q "
+					8: cell_line += "C  "
 			else:
 				cell_line += "   "
 			if can_move(cell, E):

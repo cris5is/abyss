@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://d06jg74g8ahj6"]
 
-[ext_resource type="Script" uid="uid://ya5f3we3vd0c" path="res://maze/world/area_3d.gd" id="1_tovij"]
+[ext_resource type="Script" uid="uid://ya5f3we3vd0c" path="res://maze/world/exit_hitbox.gd" id="1_tovij"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o4him"]
 cull_mode = 2

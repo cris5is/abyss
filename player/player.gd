@@ -1,4 +1,6 @@
+class_name Player
 extends Node3D
+
 @onready var debug_label:Label= $CanvasLayer/Label
 @onready var camera_3d: CameraLook = $Camera3D
 @onready var left_hand :ItemSway=$Camera3D/LeftHand
@@ -10,6 +12,7 @@ var rng = RandomNumberGenerator.new()
 var current_grid_pos: Vector2i=Vector2i(0,0)
 var is_busy: bool = false
 var facing_index: int = 0 
+var is_hiding:bool=false
 
 var maze_data_ref: MazeData = null
 var accumulated_rotation_y: float = 0.0
