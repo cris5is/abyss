@@ -46,10 +46,20 @@ static func generate(width: int, height: int) -> MazeData:
 			
 	# generarea de cerneala
 	var total_cells = width * height
-	var ink_count = max(1, total_cells / 10) # ~10% din celule au cerneala
+	var ink_count = max(1, total_cells / 10)
 	var all_keys = maze.cells.keys()
 	all_keys.shuffle()
 	for i in range(min(ink_count, all_keys.size())):
 		maze.cells[all_keys[i]]["has_ink"] = true
 	LoopAdder.add_loops(maze, width)
+	for cell in all_keys:
+		var valid_walls: Array[int] = []
+		for d_data in maze.DIRECTION_DATA:
+			var dir_bit = d_data["bit"]
+			if not maze.can_move(cell, dir_bit):
+				valid_walls.append(dir_bit)
+		var closet_dir = 0
+		if not valid_walls.is_empty() and randf() < 0.3:
+			closet_dir = valid_walls.pick_random()
+		maze.cells[cell]["closet_dir"] = closet_dir
 	return maze

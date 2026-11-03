@@ -55,7 +55,12 @@ static func make_test_maze() -> MazeData:
 	maze.cells[Vector2i(2, 2)] = { "open": W, "has_ink": true, "closet_dir":0 }
 	maze.print_box_ascii()
 	return maze
-
+	
+func get_closet_dir(cell: Vector2i) -> int:
+	if cells.has(cell) and cells[cell].has("closet_dir"):
+		return cells[cell]["closet_dir"]
+	return 0
+	
 func print_box_ascii() -> void:
 	var top_line = "+"
 	for x in range(width):

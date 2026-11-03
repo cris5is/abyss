@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://2n38hm5utby"]
+
+[ext_resource type="PackedScene" uid="uid://bjyigebk0ljp1" path="res://art/models/closet.glb" id="1_83n2q"]
+[ext_resource type="Script" uid="uid://c1xu7466ky1lb" path="res://maze/world/closet.gd" id="2_r62wq"]
+[ext_resource type="Material" uid="uid://csw1pjc5wp1qs" path="res://art/materials/closet_body.tres" id="2_rigbm"]
+[ext_resource type="Texture2D" uid="uid://dcunuws7ygxn6" path="res://art/tiles/chain.png" id="3_r62wq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j6i5x"]
+blend_mode = 1
+cull_mode = 2
+depth_draw_mode = 1
+albedo_texture = ExtResource("3_r62wq")
+uv1_scale = Vector3(2.175, 2.175, 2.175)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 1.148698
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u3m75"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_roi4m"]
+_surfaces = [{
+"aabb": AABB(-0.42967016, 1.5885464, -1.5208564, 0.8404578, 0.5779551, 1e-05),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 0, 0, 0, 0)
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_gggrc"]
+resource_name = "closet_Cube_003"
+_surfaces = [{
+"aabb": AABB(-0.42967016, 1.5885464, -1.5208564, 0.8404578, 0.5779551, 1e-05),
+"attribute_data": PackedByteArray(0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 255, 255),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0),
+"material": SubResource("StandardMaterial3D_u3m75"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(0, 0, 0, 0, 0, 0, 254, 127, 255, 255, 255, 255, 0, 0, 254, 127, 255, 255, 0, 0, 0, 0, 254, 127, 0, 0, 255, 255, 0, 0, 254, 127, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255)
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_roi4m")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hytyd"]
+albedo_color = Color(0.13206416, 0.13481823, 0.0738708, 1)
+metallic_specular = 0.0
+
+[node name="closet" unique_id=1086134130 instance=ExtResource("1_83n2q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+script = ExtResource("2_r62wq")
+
+[node name="Cube" parent="." index="0" unique_id=910773199]
+material_override = ExtResource("2_rigbm")
+
+[node name="Cube_001" parent="." index="1" unique_id=1958590654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49889338, 1.5842572, -1.5776201)
+material_override = ExtResource("2_rigbm")
+
+[node name="Cube_003" type="MeshInstance3D" parent="Cube_001" index="0" unique_id=1228520259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.503, -1.584, 1.5940988)
+material_override = SubResource("StandardMaterial3D_j6i5x")
+mesh = SubResource("ArrayMesh_gggrc")
+
+[node name="Cube_002" parent="Cube_001" index="1" unique_id=1167383486]
+material_override = SubResource("StandardMaterial3D_hytyd")

@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://csw1pjc5wp1qs"]
+
+[ext_resource type="Texture2D" uid="uid://c78pvu7150ulb" path="res://art/tiles/closet.png" id="1_jsn85"]
+
+[resource]
+cull_mode = 2
+albedo_texture = ExtResource("1_jsn85")
+metallic_specular = 0.0
+ao_enabled = true
+ao_light_affect = 0.49
+refraction_enabled = true
+uv1_triplanar = true
+texture_filter = 0

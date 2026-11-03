@@ -11,6 +11,7 @@ func _ready() -> void:
 	enemy.setup(maze,Vector2i(maze_size/2,0) , player)
 	if maze_level:
 		maze_level.build_3d_maze(maze)
+		maze.print_box_ascii()
 		print("o mars")
 	else:
 		printerr("patare nu merge")
@@ -21,7 +22,7 @@ func _process(delta: float) -> void:
 	
 	var state_names = ["ROAMING", "DETECTING", "HUNTING", "SEARCHING"]
 	enemy_debug.text = """[DEBUG INAMIC]
-Stare: %s
-Pozitie: %s
-Vede jucatorul: %s
-""" % [state_names[enemy.state], enemy.cell, enemy._sees_player]
+							Stare: %s
+							Pozitie: %s
+							Vede jucatorul: %s
+							""" % [state_names[enemy.state], enemy.cell, enemy._sees_player]

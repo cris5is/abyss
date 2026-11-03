@@ -25,8 +25,7 @@ static func has_line_of_sight(start: Vector2i, target: Vector2i, maze: MazeData)
 		if e2 < dx:
 			err += dx
 			move_dir.y = sy
-		
-		# Verificăm mișcarea ortogonală folosind direct can_move din MazeData
+
 		if move_dir.x != 0 and move_dir.y != 0:
 			var inter = Vector2i(current.x + move_dir.x, current.y)
 			var bit_x = MazeData.E if move_dir.x > 0 else MazeData.W

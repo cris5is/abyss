@@ -1,9 +1,10 @@
 @tool
 class_name MazeBuilder
 extends Node3D
-
+const CLOSET_SCENE = preload("res://maze/world/closet.tscn")
 #@export var cell_scene: PackedScene = preload("res://maze/world/cell.tscn")
 @export var cell_scene: PackedScene = preload("res://art/placeholder/new_cell.tscn")
+
 @export var exit_scene: PackedScene = preload("res://maze/world/exit.tscn")
 @export var cell_size: float = GridUtils.CELL_SIZE
 
@@ -25,11 +26,13 @@ func generate_in_editor() -> void:
 func build_3d_maze(maze: MazeData) -> void:
 	for child in get_children():
 		child.queue_free()
+		
 	for z in range(maze.height):
 		for x in range(maze.width):
 			var cell_coord = Vector2i(x, z)
+			
+			# 1. Instanțiem și configurăm celula labirintului
 			var cell_instance: NewCell = cell_scene.instantiate() as NewCell
-			#var cell_instance: Cell = cell_scene.instantiate() as Cell
 			add_child(cell_instance)
 			cell_instance.position = Vector3(x * cell_size, 0, z * cell_size)
 			
@@ -39,9 +42,23 @@ func build_3d_maze(maze: MazeData) -> void:
 				maze.can_move(cell_coord, MazeData.W),
 				maze.can_move(cell_coord, MazeData.E)
 			)
+			
+			# 2. Citim din MazeData dacă celula are un dulap (closet_dir != 0) și îl instanțiem
+			var closet_dir = maze.get_closet_dir(cell_coord)
+			if closet_dir != 0:
+				var closet = CLOSET_SCENE.instantiate()
+				add_child(closet)
+				closet.add_to_group("closets")
+				
+				closet.global_position = GridUtils.cell_to_world(cell_coord, 0.0)
+				if "grid_pos" in closet:
+					closet.grid_pos = cell_coord
+				closet.setup_wall_alignment(closet_dir)
 
+	# 4. Spawnul pentru ieșire (Exit)
 	if exit_scene:
 		var exit_instance = exit_scene.instantiate()
-		var exit_coord=Vector2i(int(maze.width/2),0)
+		@warning_ignore("integer_division")
+		var exit_coord = Vector2i(int(maze.width / 2), 0)
 		add_child(exit_instance)
 		exit_instance.position = Vector3(exit_coord.x * cell_size, 0, exit_coord.y * cell_size)

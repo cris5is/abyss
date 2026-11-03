@@ -28,7 +28,7 @@ script = ExtResource("1_g1dw6")
 metadata/_custom_type_script = "uid://suyxcqp51ys7"
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Camera3D/LeftHand" unique_id=214980764]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64307445, -0.07940388, -0.50847054)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63374656, -0.07940388, -0.5784309)
 light_color = Color(0.9789801, 0.70905817, 1.6942024e-05, 1)
 light_indirect_energy = 3.028
 light_volumetric_fog_energy = 5.282

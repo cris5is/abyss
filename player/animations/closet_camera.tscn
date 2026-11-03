@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bfut87ruvg62f"]
+
+[ext_resource type="PackedScene" uid="uid://3dvmcx2a2amt" path="res://player/animations/closet_camera.glb" id="1_fqvfd"]
+
+[node name="closet_camera" unique_id=1952665415 instance=ExtResource("1_fqvfd")]
+
+[node name="Camera" parent="." index="0" unique_id=1041833071]
+transform = Transform3D(1, 0, 0, 0, 1, -1.6858739e-07, 0, 1.6858739e-07, 1, 0, 1.8, 0)
