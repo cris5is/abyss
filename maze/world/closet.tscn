@@ -6,10 +6,12 @@
 [ext_resource type="Texture2D" uid="uid://dcunuws7ygxn6" path="res://art/tiles/chain.png" id="3_r62wq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rigbm"]
+transparency = 1
 albedo_color = Color(0, 0, 0, 1)
 metallic_specular = 0.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r62wq"]
+blend_mode = 1
 cull_mode = 2
 albedo_texture = ExtResource("3_r62wq")
 uv1_scale = Vector3(1.615, 1.615, 1.615)
@@ -51,14 +53,15 @@ shadow_mesh = SubResource("ArrayMesh_roi4m")
 [node name="closet" unique_id=1956334744 instance=ExtResource("1_83n2q")]
 script = ExtResource("2_r62wq")
 
-[node name="Cube" parent="." index="0" unique_id=1364408336]
+[node name="Cube" parent="." index="0" unique_id=582240443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012042046, 0)
 material_override = ExtResource("2_rigbm")
 
-[node name="Cube_001" parent="." index="1" unique_id=1976984429]
+[node name="Cube_001" parent="." index="1" unique_id=1464826530]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49883687, 1.5842572, -1.5776201)
 material_override = ExtResource("2_rigbm")
 
-[node name="Cube_002" parent="Cube_001" index="0" unique_id=1911858243]
+[node name="Cube_002" parent="Cube_001" index="0" unique_id=317742903]
 material_override = SubResource("StandardMaterial3D_rigbm")
 
 [node name="Cube_003" type="MeshInstance3D" parent="Cube_001" index="1" unique_id=1387072203]
