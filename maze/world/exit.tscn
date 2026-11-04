@@ -1,56 +1,18 @@
-[gd_scene format=4 uid="uid://d06jg74g8ahj6"]
+[gd_scene format=3 uid="uid://d06jg74g8ahj6"]
 
+[ext_resource type="PackedScene" uid="uid://c7l7vn578c3py" path="res://art/models/exit_model.tscn" id="1_66qk8"]
 [ext_resource type="Script" uid="uid://ya5f3we3vd0c" path="res://maze/world/exit_hitbox.gd" id="1_tovij"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o4him"]
-cull_mode = 2
-albedo_color = Color(0, 0, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cs7ts"]
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_yym11"]
-_surfaces = [{
-"aabb": AABB(2, 0, -2, 1e-05, 3, 4),
-"format": 34359742465,
-"index_count": 6,
-"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 4,
-"vertex_data": PackedByteArray("AAAAQAAAAAAAAADAAAAAQAAAQEAAAABAAAAAQAAAAAAAAABAAAAAQAAAQEAAAADA")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_tovij"]
-resource_name = "cell_Plane_004"
-_surfaces = [{
-"aabb": AABB(2, 0, -2, 1e-05, 3, 4),
-"attribute_data": PackedByteArray("AACAPwAAAAAAAIA/AACAPwAAgD8AAIA/AACAPwAAAAA="),
-"format": 34359742487,
-"index_count": 6,
-"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
-"material": SubResource("StandardMaterial3D_cs7ts"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 4,
-"vertex_data": PackedByteArray("AAAAQAAAAAAAAADAAAAAQAAAQEAAAABAAAAAQAAAAAAAAABAAAAAQAAAQEAAAADAAAD/f////78AAP9/////vwAA/3////+/AAD/f////78=")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_yym11")
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
-size = Vector3(3.8652344, 2.7832031, 3.2529297)
+size = Vector3(3.8652344, 2.7832031, 3.7130127)
 
 [node name="Exit" type="Node3D" unique_id=52580117]
 
-[node name="Wall_N" type="MeshInstance3D" parent="." unique_id=1727116069]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.004517142, -0.012236834, -3.994568)
-material_override = SubResource("StandardMaterial3D_o4him")
-mesh = SubResource("ArrayMesh_tovij")
+[node name="exit2" parent="." unique_id=1093724779 instance=ExtResource("1_66qk8")]
 
 [node name="Area3D" type="Area3D" parent="." unique_id=537517962]
 script = ExtResource("1_tovij")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=285563982]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5205988, -0.3341751)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5205988, -0.29883575)
 shape = SubResource("BoxShape3D_g4v7s")

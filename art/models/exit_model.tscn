@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c7l7vn578c3py"]
+
+[ext_resource type="PackedScene" uid="uid://dpd7pbhaixin5" path="res://art/models/exit.glb" id="1_irldp"]
+[ext_resource type="Material" uid="uid://weivb0n5g0cf" path="res://art/materials/ceiling.tres" id="2_fyimy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_77rnr"]
+cull_mode = 2
+albedo_color = Color(0, 0, 0, 1)
+metallic_specular = 0.0
+
+[node name="exit2" unique_id=1093724779 instance=ExtResource("1_irldp")]
+
+[node name="exit" parent="." index="0" unique_id=1771418639]
+material_override = SubResource("StandardMaterial3D_77rnr")
+
+[node name="vignette" parent="." index="1" unique_id=1097297754]
+material_override = ExtResource("2_fyimy")

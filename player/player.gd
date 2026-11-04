@@ -149,29 +149,32 @@ func toggle_closet_interaction() -> void:
 			
 			# Calculăm noua direcție la 180 de grade
 			facing_index = (facing_index + 2) % 4
-			var target_rot_y = rotation.y + PI
-			
-			# Pregătim mâinile jos, le afișăm, apoi le urcăm la loc
+			rotation.y = wrapf(rotation.y + PI, -PI, PI)   # instant; blend-ul din CameraLook mascheaza saltul
+
+			# Camera main primește poziția finală direct; CameraLook face tranziția lină
+			if camera_3d:
+				camera_3d.position = default_cam_pos
+				camera_3d.rotation = Vector3.ZERO
+				camera_3d.make_current()
+
+			if active_anim_instance:
+				active_anim_instance.queue_free()
+				active_anim_instance = null
+
+			# Mâinile: jos, apoi urcă la loc
 			left_hand.position.y = left_hand_default_pos.y - 0.4
 			right_hand.position.y = right_hand_default_pos.y - 0.4
 			left_hand.show()
 			right_hand.show()
-			
-			if camera_3d:
-				var tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-				tween.tween_property(camera_3d, "position", default_cam_pos, 0.2)
-				tween.tween_property(camera_3d, "rotation", Vector3.ZERO, 0.2)
-				tween.tween_property(self, "rotation:y", target_rot_y, 0.2)
-				tween.tween_property(left_hand, "position:y", left_hand_default_pos.y, 0.2)
-				tween.tween_property(right_hand, "position:y", right_hand_default_pos.y, 0.2)
-				
-				# Când totul s-a terminat, eliberăm jucătorul
-				tween.chain().finished.connect(func():
-					rotation.y = wrapf(rotation.y, -PI, PI)
-					is_hiding = false
-					is_busy = false
-					active_closet = null
-				)
+
+			var tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+			tween.tween_property(left_hand, "position:y", left_hand_default_pos.y, 0.3)
+			tween.tween_property(right_hand, "position:y", right_hand_default_pos.y, 0.3)
+			await tween.finished
+
+			is_hiding = false
+			is_busy = false
+			active_closet = null
 
 func try_move_forward() -> void:
 	if not maze_data_ref:

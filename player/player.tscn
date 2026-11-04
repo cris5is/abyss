@@ -21,6 +21,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
 current = true
 fov = 80.0
 script = ExtResource("2_yw30f")
+max_pitch_deg = 13.0
 metadata/_custom_type_script = "uid://bbmqnc3p7y0vm"
 
 [node name="LeftHand" type="Node3D" parent="Camera3D" unique_id=8919632]
@@ -54,8 +55,9 @@ transform = Transform3D(0.0032945566, -0.0044199866, 0.019225234, 0.016035512, 0
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1818873271]
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=604883888]
-offset_left = 19.0
+offset_left = 997.0
 offset_top = 21.0
-offset_right = 378.0
+offset_right = 1356.0
 offset_bottom = 288.0
 text = "debug info"
+horizontal_alignment = 2
