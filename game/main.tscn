@@ -2,9 +2,10 @@
 
 [ext_resource type="Script" uid="uid://qnir5mjmjwud" path="res://game/main.gd" id="1_oa506"]
 [ext_resource type="PackedScene" uid="uid://tcixmbdqrk8k" path="res://player/player.tscn" id="2_5un7r"]
-[ext_resource type="PackedScene" uid="uid://cn7caltu6utdt" path="res://art/world_environment.tscn" id="2_dgpao"]
 [ext_resource type="PackedScene" uid="uid://r25kty7sub3g" path="res://maze/maze_level.tscn" id="2_xtpaf"]
 [ext_resource type="PackedScene" uid="uid://s36p8t7h3rfv" path="res://enemy/enemy.tscn" id="4_vop5m"]
+[ext_resource type="PackedScene" uid="uid://b6gsjvpq705ut" path="res://game/book/minimap.tscn" id="5_5un7r"]
+[ext_resource type="PackedScene" uid="uid://cn7caltu6utdt" path="res://art/world_environment.tscn" id="5_dgpao"]
 
 [node name="Main" type="Node3D" unique_id=959179555]
 script = ExtResource("1_oa506")
@@ -19,10 +20,29 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5594726, 0, 1.7459822)
 [node name="Enemy" parent="." unique_id=1753545627 instance=ExtResource("4_vop5m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.642797, 0, 0)
 
+[node name="WorldEnvironment" parent="." unique_id=2029472678 instance=ExtResource("5_dgpao")]
+
 [node name="enemy_debug" type="Label" parent="." unique_id=625979395]
+visible = false
 offset_left = 5.0
 offset_top = 547.0
 offset_right = 370.0
 offset_bottom = 744.0
 
-[node name="WorldEnvironment" parent="." unique_id=2029472678 instance=ExtResource("2_dgpao")]
+[node name="UI" type="Control" parent="." unique_id=529951052]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1366.0
+offset_right = -980.0
+offset_bottom = 369.0
+grow_horizontal = 0
+
+[node name="Minimap" parent="UI" unique_id=1763951883 instance=ExtResource("5_5un7r")]
+layout_mode = 0
+offset_right = 768.0
+offset_bottom = 768.0
+area_size = Vector2(300, 300)
+integer_scale_up = false
+save_debug_png = false

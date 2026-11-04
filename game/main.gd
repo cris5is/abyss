@@ -3,11 +3,12 @@ extends Node3D
 @onready var enemy=$Enemy
 @onready var enemy_debug=$enemy_debug
 @onready var maze_level: MazeBuilder = $MazeLevel
-
+@onready var minimap: Minimap = $UI/Minimap 
 func _ready() -> void:
 	var maze = RecursiveBacktracker.generate(GameManager.maze_size,GameManager.maze_size)
 	player.setup(maze,Vector2i(GameManager.maze_size/2,GameManager.maze_size/2))
 	enemy.setup(maze,Vector2i(GameManager.maze_size/2,0) , player)
+	minimap.setup(maze, player, player.camera_3d, enemy)
 	if maze_level:
 		maze_level.build_3d_maze(maze)
 		maze.print_box_ascii()
@@ -18,7 +19,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not enemy:
 		return
-	
 	var state_names = ["ROAMING", "DETECTING", "HUNTING", "SEARCHING"]
 	enemy_debug.text = """[DEBUG INAMIC]
 							Stare: %s

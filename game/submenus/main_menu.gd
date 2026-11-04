@@ -4,27 +4,25 @@ extends Control
 @export var play_submenu: Control
 @export var credits_submenu: Control
 @export var tutorial_submenu: Control
+@export var scene_fader: Node # Drag your full-screen ColorRect node (with SceneFader.gd) here
 
 @onready var size_slider: HSlider = $PlaySubmenu/HSlider
 @onready var value_label: Label = $PlaySubmenu/Index
 @onready var credits_desc_label: Label = $CreditsSubmenu/DescriptionLabel
+@onready var credits_name_label: Label = $CreditsSubmenu/NameLabel
 @onready var tutorial_text_label: Label = $TutorialSubmenu/TextLabel
 
 var is_transitioning: bool = false
 var current_active_panel: Control = null
 
 var credits_data = [
-	{"name": "Cula Cristian", "desc": "Programare, Algoritmi de Labirint & Shader Analog Horror."},
-	{"name": "Ciobanu Ion", "desc": "Design 3D, Environment & Prop Assets."},
-	{"name": "Cojocaru Alexandru", "desc": "Design 3D, Environment & Prop Assets."}
+	{"name": "Cula Cristian", "desc": "Ideea de joc, Design, Vibe Coder.\n\nDacă cinstit, eu am vrut să mă las, și să facem pe baza altei propuneri din grup.
+	 Da mama nu mi-o dat voie din păcate."},
+	{"name": "Ciobanu Ion", "desc": "Raport și documentarea proiectului, Testing, Polishing."},
+	{"name": "Cojocaru Alexandru", "desc": "Prezentarea proiectului, Testing"}
 ]
 var current_credit_index = 0
 
-var tutorial_pages = [
-	"Pagina 1: Folosește tastele W, A, S, D pentru a naviga prin coridoarele întunecate.",
-	"Pagina 2: Ferește-te de anomalii. Când ecranul pâpie, caută un adăpost.",
-	"Pagina 3: Găsește ieșirea înainte ca timerul să expire."
-]
 var current_tutorial_index = 0
 
 func _ready() -> void:
@@ -38,7 +36,7 @@ func _ready() -> void:
 	_setup_panel_materials(tutorial_submenu)
 
 	if size_slider and value_label:
-		value_label.text = str(int(size_slider.value))
+		value_label.text = str(int(size_slider.value))+"x"+str(int(size_slider.value))
 		if not size_slider.value_changed.is_connected(_on_size_slider_value_changed):
 			size_slider.value_changed.connect(_on_size_slider_value_changed)
 
@@ -46,16 +44,14 @@ func _ready() -> void:
 	_connect_button_safe("MainButtons/Play", _on_play_button_pressed)
 	_connect_button_safe("MainButtons/Credits", _on_credits_button_pressed)
 	_connect_button_safe("MainButtons/Tutorial", _on_tutorial_button_pressed)
+	_connect_button_safe("MainButtons/Exit", _on_exit_button_pressed)
 	
 	_connect_button_safe("PlaySubmenu/Back", func(): switch_to_panel(main_panel))
-	_connect_button_safe("CreditsSubmenu/BackButton", func(): switch_to_panel(main_panel))
-	_connect_button_safe("TutorialSubmenu/BackButton", func(): switch_to_panel(main_panel))
+	_connect_button_safe("CreditsSubmenu/Back", func(): switch_to_panel(main_panel))
+	_connect_button_safe("TutorialSubmenu/Back", func(): switch_to_panel(main_panel))
 	
 	_connect_button_safe("CreditsSubmenu/NextButton", _on_credits_next_pressed)
 	_connect_button_safe("CreditsSubmenu/PrevButton", _on_credits_prev_pressed)
-	
-	_connect_button_safe("TutorialSubmenu/NextButton", _on_tutorial_next_pressed)
-	_connect_button_safe("TutorialSubmenu/PrevButton", _on_tutorial_prev_pressed)
 	
 	_connect_button_safe("PlaySubmenu/Start", _on_start_labyrinth_pressed)
 
@@ -113,7 +109,7 @@ func switch_to_panel(new_panel: Control) -> void:
 		return
 	is_transitioning = true
 	
-	# 1. Dissolve out current active panel (0.0 -> 1.0)
+	# 1. Dissolve out current active panel (0.4 -> 1.0)
 	var tween_out = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween_out.tween_method(
 		func(val): set_panel_shader_threshold(current_active_panel, val),
@@ -123,7 +119,7 @@ func switch_to_panel(new_panel: Control) -> void:
 	
 	current_active_panel.visible = false
 	
-	# 2. Prepare and dissolve in new panel (1.0 -> 0.0)
+	# 2. Prepare and dissolve in new panel (1.0 -> 0.4)
 	new_panel.visible = true
 	set_panel_shader_threshold(new_panel, 1.0)
 	
@@ -147,12 +143,12 @@ func _on_credits_button_pressed() -> void:
 
 func _on_tutorial_button_pressed() -> void:
 	switch_to_panel(tutorial_submenu)
-	update_tutorial_display()
-
+func _on_exit_button_pressed() -> void:
+	get_tree().quit()
 # --- Play Submenu & Start ---
 func _on_size_slider_value_changed(value: float) -> void:
 	if value_label:
-		value_label.text = str(int(value))
+		value_label.text = str(int(value))+"x"+str(int(value))
 
 func _on_start_labyrinth_pressed() -> void:
 	if is_transitioning:
@@ -168,7 +164,10 @@ func _on_start_labyrinth_pressed() -> void:
 		func(val): set_panel_shader_threshold(current_active_panel, val),
 		0.4, 1.0, 0.6
 	)
-	await tween.finished
+	
+	# Trigger the separate fader script to fade to black before changing scenes
+	if scene_fader and scene_fader.has_method("fade_to_black"):
+		await scene_fader.fade_to_black(2)
 		
 	var scene_path = "res://game/main.tscn"
 	ResourceLoader.load_threaded_request(scene_path)
@@ -195,21 +194,10 @@ func _on_credits_prev_pressed() -> void:
 	update_credits_display()
 
 func update_credits_display() -> void:
+	if credits_name_label and credits_data.size() > 0:
+		credits_name_label.text = credits_data[current_credit_index]["name"]
 	if credits_desc_label and credits_data.size() > 0:
 		credits_desc_label.text = credits_data[current_credit_index]["desc"]
-
-func _on_tutorial_next_pressed() -> void:
-	current_tutorial_index = min(current_tutorial_index + 1, tutorial_pages.size() - 1)
-	update_tutorial_display()
-
-func _on_tutorial_prev_pressed() -> void:
-	current_tutorial_index = max(current_tutorial_index - 1, 0)
-	update_tutorial_display()
-
-func update_tutorial_display() -> void:
-	if tutorial_text_label and tutorial_pages.size() > 0:
-		tutorial_text_label.text = tutorial_pages[current_tutorial_index]
-
 func _connect_button_safe(path: String, callable: Callable) -> void:
 	var btn = get_node_or_null(path)
 	if btn and btn is Button:

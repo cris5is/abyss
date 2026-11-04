@@ -1,0 +1,318 @@
+[gd_scene format=3 uid="uid://mo1evyhrb4kg"]
+
+[ext_resource type="Script" uid="uid://duvlouhxrdmpw" path="res://game/submenus/main_menu.gd" id="1_0ab5v"]
+[ext_resource type="Shader" uid="uid://356cvqbw18xu" path="res://art/shaders/film_grain.gdshader" id="2_a8r2b"]
+[ext_resource type="Texture2D" uid="uid://n8bfd5kna5gh" path="res://art/img/book menu.png" id="3_jjust"]
+[ext_resource type="Material" uid="uid://bekhy6tay86i2" path="res://art/shaders/text_ink.tres" id="4_xxb0p"]
+[ext_resource type="Theme" uid="uid://bho2pbxger581" path="res://art/fonts/text_font1.tres" id="5_w81vr"]
+[ext_resource type="Script" uid="uid://bkeaqpojjttpn" path="res://game/submenus/play_submenu.gd" id="6_7hltw"]
+[ext_resource type="Script" uid="uid://g1dvpn70qh7c" path="res://game/submenus/fade.gd" id="7_5ff6h"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p1oja"]
+shader = ExtResource("2_a8r2b")
+shader_parameter/grain_amount = 0.026000001235
+shader_parameter/speed = 8.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wo36y"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t606k"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g4v7s"]
+
+[node name="MainMenu" type="Node2D" unique_id=1004562367]
+
+[node name="Main_Menu" type="Control" parent="." unique_id=1908764302 node_paths=PackedStringArray("main_panel", "play_submenu", "credits_submenu", "tutorial_submenu", "scene_fader")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_0ab5v")
+main_panel = NodePath("MainButtons")
+play_submenu = NodePath("PlaySubmenu")
+credits_submenu = NodePath("CreditsSubmenu")
+tutorial_submenu = NodePath("TutorialSubmenu")
+scene_fader = NodePath("Fade")
+
+[node name="Backdrop" type="ColorRect" parent="Main_Menu" unique_id=1373434578]
+layout_mode = 0
+offset_right = 1366.0
+offset_bottom = 768.0
+color = Color(0, 0, 0, 1)
+
+[node name="BookOverlay" type="TextureRect" parent="Main_Menu" unique_id=715099385]
+material = SubResource("ShaderMaterial_p1oja")
+layout_mode = 0
+offset_right = 1366.0
+offset_bottom = 768.0
+texture = ExtResource("3_jjust")
+
+[node name="MainButtons" type="VBoxContainer" parent="Main_Menu" unique_id=20701696]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 250.0
+offset_top = 280.0
+offset_right = 392.0
+offset_bottom = 440.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Play" type="Button" parent="Main_Menu/MainButtons" unique_id=1310495619]
+material = ExtResource("4_xxb0p")
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme = ExtResource("5_w81vr")
+theme_type_variation = &"FlatButton"
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_wo36y")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_t606k")
+text = "Joacă"
+alignment = 0
+
+[node name="Tutorial" type="Button" parent="Main_Menu/MainButtons" unique_id=639894808]
+material = ExtResource("4_xxb0p")
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme = ExtResource("5_w81vr")
+theme_type_variation = &"FlatButton"
+text = "Tutorial"
+flat = true
+alignment = 0
+
+[node name="Credits" type="Button" parent="Main_Menu/MainButtons" unique_id=940649014]
+material = ExtResource("4_xxb0p")
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme = ExtResource("5_w81vr")
+theme_type_variation = &"FlatButton"
+text = "Autori"
+flat = true
+alignment = 0
+
+[node name="Exit" type="Button" parent="Main_Menu/MainButtons" unique_id=1966323082]
+material = ExtResource("4_xxb0p")
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme = ExtResource("5_w81vr")
+theme_type_variation = &"FlatButton"
+text = "Ieșire"
+flat = true
+alignment = 0
+
+[node name="PlaySubmenu" type="Control" parent="Main_Menu" unique_id=445579910]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 260.0
+offset_top = 200.0
+offset_right = 616.00037
+offset_bottom = 522.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_7hltw")
+
+[node name="Index" type="Label" parent="Main_Menu/PlaySubmenu" unique_id=14859270]
+material = ExtResource("4_xxb0p")
+layout_mode = 0
+offset_left = 20.0
+offset_top = 118.0
+offset_right = 341.0
+offset_bottom = 173.0
+theme = ExtResource("5_w81vr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_g4v7s")
+text = "10x10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="Main_Menu/PlaySubmenu" unique_id=637945526]
+material = ExtResource("4_xxb0p")
+layout_mode = 0
+offset_left = 37.0
+offset_top = 84.0
+offset_right = 316.0
+offset_bottom = 103.0
+mouse_default_cursor_shape = 2
+min_value = 3.0
+max_value = 17.0
+step = 2.0
+value = 11.0
+rounded = true
+
+[node name="Back" type="Button" parent="Main_Menu/PlaySubmenu" unique_id=1520181589]
+material = ExtResource("4_xxb0p")
+layout_mode = 0
+offset_left = 110.0
+offset_top = 250.0
+offset_right = 248.0
+offset_bottom = 297.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("5_w81vr")
+theme_type_variation = &"FlatButton"
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_wo36y")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_t606k")
+text = "Înapoi"
+
+[node name="Start" type="Button" parent="Main_Menu/PlaySubmenu" unique_id=562114922]
+material = ExtResource("4_xxb0p")
+layout_mode = 0
+offset_left = 123.0
+offset_top = 199.0
+offset_right = 236.0
+offset_bottom = 246.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("5_w81vr")
+theme_type_variation = &"FlatButton"
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_wo36y")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_t606k")
+text = "Start
+"
+
+[node name="Choose" type="Label" parent="Main_Menu/PlaySubmenu" unique_id=551202750]
+material = ExtResource("4_xxb0p")
+layout_mode = 0
+offset_left = -38.0
+offset_top = 34.0
+offset_right = 389.0
+offset_bottom = 89.0
+theme = ExtResource("5_w81vr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_g4v7s")
+text = "Alege mărimea labirintului:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Fade" type="ColorRect" parent="Main_Menu" unique_id=617850608]
+visible = false
+layout_mode = 0
+offset_right = 1366.0
+offset_bottom = 768.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("7_5ff6h")
+
+[node name="CreditsSubmenu" type="Control" parent="Main_Menu" unique_id=1155967907]
+visible = false
+anchors_preset = 0
+offset_left = 215.0
+offset_top = 70.0
+offset_right = 645.0
+offset_bottom = 670.0
+
+[node name="NextButton" type="Button" parent="Main_Menu/CreditsSubmenu" unique_id=1578089680]
+material = ExtResource("4_xxb0p")
+layout_mode = 0
+offset_left = 230.13
+offset_top = 428.005
+offset_right = 274.13
+offset_bottom = 515.005
+mouse_default_cursor_shape = 2
+theme = ExtResource("5_w81vr")
+theme_type_variation = &"FlatButton"
+theme_override_font_sizes/font_size = 78
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_wo36y")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_t606k")
+text = ">
+"
+
+[node name="PrevButton" type="Button" parent="Main_Menu/CreditsSubmenu" unique_id=979651576]
+material = ExtResource("4_xxb0p")
+layout_mode = 0
+offset_left = 173.0
+offset_top = 428.0
+offset_right = 220.0
+offset_bottom = 515.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("5_w81vr")
+theme_type_variation = &"FlatButton"
+theme_override_font_sizes/font_size = 78
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_wo36y")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_t606k")
+text = "<
+
+"
+
+[node name="NameLabel" type="Label" parent="Main_Menu/CreditsSubmenu" unique_id=1145426619]
+material = ExtResource("4_xxb0p")
+custom_maximum_size = Vector2(441.64, 647.695)
+layout_mode = 0
+offset_left = 1.0
+offset_right = 442.0
+offset_bottom = 217.0
+theme = ExtResource("5_w81vr")
+theme_override_font_sizes/font_size = 35
+text = "ceva interesant"
+horizontal_alignment = 1
+autowrap_mode = 2
+autowrap_trim_flags = 0
+
+[node name="Back" type="Button" parent="Main_Menu/CreditsSubmenu" unique_id=678384749]
+material = ExtResource("4_xxb0p")
+layout_mode = 0
+offset_left = 158.0
+offset_top = 530.0
+offset_right = 296.0
+offset_bottom = 577.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("5_w81vr")
+theme_type_variation = &"FlatButton"
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_wo36y")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_t606k")
+text = "Înapoi
+"
+
+[node name="DescriptionLabel" type="Label" parent="Main_Menu/CreditsSubmenu" unique_id=905054519]
+material = ExtResource("4_xxb0p")
+custom_maximum_size = Vector2(441.64, 647.695)
+layout_mode = 0
+offset_top = 59.0
+offset_right = 441.0
+offset_bottom = 164.0
+theme = ExtResource("5_w81vr")
+theme_override_font_sizes/font_size = 29
+text = "ceva interesant"
+autowrap_mode = 2
+autowrap_trim_flags = 0
+
+[node name="TutorialSubmenu" type="Control" parent="Main_Menu" unique_id=131914583]
+anchors_preset = 0
+offset_left = 215.0
+offset_top = 70.0
+offset_right = 645.0
+offset_bottom = 710.0
+
+[node name="Back" type="Button" parent="Main_Menu/TutorialSubmenu" unique_id=1696236603]
+material = ExtResource("4_xxb0p")
+layout_mode = 0
+offset_left = 155.0
+offset_top = 530.0
+offset_right = 293.0
+offset_bottom = 577.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("5_w81vr")
+theme_type_variation = &"FlatButton"
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_wo36y")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_t606k")
+text = "Înapoi
+
+"
+
+[node name="TextLabel" type="Label" parent="Main_Menu/TutorialSubmenu" unique_id=1677510577]
+material = ExtResource("4_xxb0p")
+custom_maximum_size = Vector2(441.64, 647.695)
+layout_mode = 0
+offset_left = 1.0
+offset_top = 17.0
+offset_right = 442.0
+offset_bottom = 447.0
+theme = ExtResource("5_w81vr")
+theme_override_font_sizes/font_size = 24
+text = "Deplasare și Interacțiune cu dulapurile: W
+Rotire Stânga / Dreapta: A / D
+Interacțiune cu Sticlele de Cernală: Mouse
+
+Ești pierdut într-un labirint. Scopul tău este să evadezi. Folosește dulapurile în caz de pericol. Încearcă să te ferești de cel care te caută. Cartea te va ajuta. Hrănește cu cerneală ecoul nevăzut, lăsând duhul să-ți lumineze pașii printre zidurile labirintului."
+autowrap_mode = 2
+autowrap_trim_flags = 0
+clip_text = true

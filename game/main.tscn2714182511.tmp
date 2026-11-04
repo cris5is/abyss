@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dm76w4mfltavq"]
+
+[ext_resource type="Script" uid="uid://qnir5mjmjwud" path="res://game/main.gd" id="1_oa506"]
+[ext_resource type="PackedScene" uid="uid://tcixmbdqrk8k" path="res://player/player.tscn" id="2_5un7r"]
+[ext_resource type="PackedScene" uid="uid://r25kty7sub3g" path="res://maze/maze_level.tscn" id="2_xtpaf"]
+[ext_resource type="PackedScene" uid="uid://s36p8t7h3rfv" path="res://enemy/enemy.tscn" id="4_vop5m"]
+[ext_resource type="PackedScene" uid="uid://dywdgicx6npvm" path="res://game/book/MapLayout.tscn" id="5_5un7r"]
+
+[node name="Main" type="Node3D" unique_id=959179555]
+script = ExtResource("1_oa506")
+
+[node name="MazeLevel" parent="." unique_id=90842764 instance=ExtResource("2_xtpaf")]
+maze_width = 5
+maze_height = 5
+
+[node name="Player" parent="." unique_id=633808273 instance=ExtResource("2_5un7r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5594726, 0, 1.7459822)
+
+[node name="Enemy" parent="." unique_id=1753545627 instance=ExtResource("4_vop5m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.642797, 0, 0)
+
+[node name="enemy_debug" type="Label" parent="." unique_id=625979395]
+offset_left = 5.0
+offset_top = 547.0
+offset_right = 370.0
+offset_bottom = 744.0
+
+[node name="UI" type="Control" parent="." unique_id=529951052]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 683.0
+offset_top = 200.0
+offset_right = 683.0
+offset_bottom = 200.0
+scale = Vector2(0.345, 0.345)
+
+[node name="MapLayout" parent="UI" unique_id=1349790618 instance=ExtResource("5_5un7r")]
+custom_minimum_size = Vector2(768, 768)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

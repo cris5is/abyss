@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://2n38hm5utby"]
 
-[ext_resource type="PackedScene" uid="uid://bjyigebk0ljp1" path="res://art/models/closet.glb" id="1_83n2q"]
 [ext_resource type="Script" uid="uid://c1xu7466ky1lb" path="res://maze/world/closet.gd" id="2_r62wq"]
 [ext_resource type="Material" uid="uid://csw1pjc5wp1qs" path="res://art/materials/closet_body.tres" id="2_rigbm"]
 [ext_resource type="Texture2D" uid="uid://dcunuws7ygxn6" path="res://art/tiles/chain.png" id="3_r62wq"]
@@ -48,18 +47,14 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_roi4m")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hytyd"]
-albedo_color = Color(0.13206416, 0.13481823, 0.0738708, 1)
-metallic_specular = 0.0
-
-[node name="closet" unique_id=1086134130 instance=ExtResource("1_83n2q")]
+[node name="closet" unique_id=1086134130]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 script = ExtResource("2_r62wq")
 
-[node name="Cube" parent="." index="0" unique_id=910773199]
+[node name="Cube" parent="." index="0" unique_id=2126784962]
 material_override = ExtResource("2_rigbm")
 
-[node name="Cube_001" parent="." index="1" unique_id=1958590654]
+[node name="Cube_001" parent="." index="1" unique_id=891217640]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49889338, 1.5842572, -1.5776201)
 material_override = ExtResource("2_rigbm")
 
@@ -67,6 +62,3 @@ material_override = ExtResource("2_rigbm")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.503, -1.584, 1.5940988)
 material_override = SubResource("StandardMaterial3D_j6i5x")
 mesh = SubResource("ArrayMesh_gggrc")
-
-[node name="Cube_002" parent="Cube_001" index="1" unique_id=1167383486]
-material_override = SubResource("StandardMaterial3D_hytyd")

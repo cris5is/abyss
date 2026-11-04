@@ -1,8 +1,8 @@
 class_name CameraLook
 extends Camera3D
 
-@export var max_yaw_deg: float = 5.0
-@export var max_pitch_deg: float = 3.0
+@export var max_yaw_deg: float = 15.0
+@export var max_pitch_deg: float = 17.0
 @export var dead_zone: float = 0.1
 @export var smoothing: float = 8.0
 @export var enabled: bool = true
