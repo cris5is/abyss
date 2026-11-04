@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://suyxcqp51ys7" path="res://player/item_sway.gd" id="1_g1dw6"]
 [ext_resource type="Script" uid="uid://burpj0fxtryd0" path="res://player/player.gd" id="1_yw30f"]
 [ext_resource type="Script" uid="uid://bbmqnc3p7y0vm" path="res://player/camera_3d.gd" id="2_yw30f"]
-[ext_resource type="PackedScene" uid="uid://dxhvvp5smewjg" path="res://art/placeholder/medieval_candle.glb" id="4_qjkh3"]
+[ext_resource type="PackedScene" uid="uid://6jwwyc1yk1v8" path="res://art/models/candle/candle.glb" id="4_qjkh3"]
 [ext_resource type="PackedScene" uid="uid://bfubdgjdsg5k7" path="res://art/placeholder/book_open.glb" id="5_g6k8r"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
@@ -24,12 +24,7 @@ script = ExtResource("2_yw30f")
 max_pitch_deg = 13.0
 metadata/_custom_type_script = "uid://bbmqnc3p7y0vm"
 
-[node name="LeftHand" type="Node3D" parent="Camera3D" unique_id=8919632]
-script = ExtResource("1_g1dw6")
-metadata/_custom_type_script = "uid://suyxcqp51ys7"
-
-[node name="OmniLight3D" type="OmniLight3D" parent="Camera3D/LeftHand" unique_id=214980764]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63374656, -0.07940388, -0.5784309)
+[node name="OmniLight3D" type="OmniLight3D" parent="Camera3D" unique_id=214980764]
 light_color = Color(0.9789801, 0.70905817, 1.6942024e-05, 1)
 light_indirect_energy = 3.028
 light_volumetric_fog_energy = 5.282
@@ -42,8 +37,12 @@ distance_fade_enabled = true
 omni_range = 30.0
 omni_attenuation = 0.7
 
-[node name="Sketchfab_Scene" parent="Camera3D/LeftHand" unique_id=1480447780 instance=ExtResource("4_qjkh3")]
-transform = Transform3D(0.215, 0, 0, 0, 0.215, 0, 0, 0, 0.215, -0.63706565, -0.33154488, -0.5496149)
+[node name="LeftHand" type="Node3D" parent="Camera3D" unique_id=8919632]
+script = ExtResource("1_g1dw6")
+metadata/_custom_type_script = "uid://suyxcqp51ys7"
+
+[node name="candle" parent="Camera3D/LeftHand" unique_id=1767585396 instance=ExtResource("4_qjkh3")]
+transform = Transform3D(-0.13516462, 0, -0.42922083, 0, 0.45, 0, 0.42922083, 0, -0.13516462, -0.6254257, -0.52739215, -0.5392916)
 
 [node name="RightHand" type="Node3D" parent="Camera3D" unique_id=112543955]
 script = ExtResource("1_g1dw6")
