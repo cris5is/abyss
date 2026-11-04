@@ -3,7 +3,7 @@ class_name MazeBuilder
 extends Node3D
 const CLOSET_SCENE = preload("res://maze/world/closet.tscn")
 #@export var cell_scene: PackedScene = preload("res://maze/world/cell.tscn")
-@export var cell_scene: PackedScene = preload("res://art/placeholder/new_cell.tscn")
+@export var cell_scene: PackedScene = preload("res://maze/world/new_cell.tscn")
 
 @export var exit_scene: PackedScene = preload("res://maze/world/exit.tscn")
 @export var cell_size: float = GridUtils.CELL_SIZE

@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://bqpbvpk75y8at"]
+
+[ext_resource type="PackedScene" uid="uid://bw5l2lbrs6e2x" path="res://maze/world/new_cell.glb" id="1_0bnhu"]
+[ext_resource type="Script" uid="uid://m78vjk6tgdgm" path="res://maze/world/new_cell.gd" id="2_fhdr5"]
+[ext_resource type="Material" uid="uid://weivb0n5g0cf" path="res://art/materials/ceiling.tres" id="3_fhdr5"]
+[ext_resource type="Material" uid="uid://bf4v4km8vsqv6" path="res://art/materials/floor.tres" id="3_t3u3b"]
+[ext_resource type="Material" uid="uid://dg7xoshilat3x" path="res://art/materials/wall.tres" id="4_fhdr5"]
+
+[node name="new_cell" unique_id=2099454809 instance=ExtResource("1_0bnhu")]
+script = ExtResource("2_fhdr5")
+
+[node name="ceiling" parent="." index="0" unique_id=1511390055]
+visible = false
+material_override = ExtResource("3_fhdr5")
+
+[node name="ceiling_E" parent="." index="1" unique_id=1282964848]
+visible = false
+material_override = ExtResource("3_fhdr5")
+
+[node name="ceiling_N" parent="." index="2" unique_id=2123731900]
+visible = false
+material_override = ExtResource("3_fhdr5")
+
+[node name="ceiling_S" parent="." index="3" unique_id=281312342]
+visible = false
+material_override = ExtResource("3_fhdr5")
+
+[node name="ceiling_W" parent="." index="4" unique_id=811531866]
+visible = false
+material_override = ExtResource("3_fhdr5")
+
+[node name="cell_floor" parent="." index="5" unique_id=1090747174]
+material_override = ExtResource("3_t3u3b")
+
+[node name="cell_floor_E" parent="." index="6" unique_id=79475586]
+material_override = ExtResource("3_t3u3b")
+
+[node name="cell_floor_N" parent="." index="7" unique_id=1358325369]
+material_override = ExtResource("3_t3u3b")
+
+[node name="cell_floor_S" parent="." index="8" unique_id=1186894084]
+material_override = ExtResource("3_t3u3b")
+
+[node name="cell_floor_W" parent="." index="9" unique_id=1171918223]
+material_override = ExtResource("3_t3u3b")
+
+[node name="open_E" parent="." index="10" unique_id=1714529071]
+material_override = ExtResource("4_fhdr5")
+
+[node name="open_N" parent="." index="11" unique_id=1904034322]
+material_override = ExtResource("4_fhdr5")
+
+[node name="open_S" parent="." index="12" unique_id=320965676]
+material_override = ExtResource("4_fhdr5")
+
+[node name="open_W" parent="." index="13" unique_id=1286532311]
+material_override = ExtResource("4_fhdr5")
+
+[node name="wall_E" parent="." index="14" unique_id=275667891]
+material_override = ExtResource("4_fhdr5")
+
+[node name="wall_N" parent="." index="15" unique_id=1855213964]
+material_override = ExtResource("4_fhdr5")
+
+[node name="wall_S" parent="." index="16" unique_id=1025868310]
+material_override = ExtResource("4_fhdr5")
+
+[node name="wall_W" parent="." index="17" unique_id=1088225328]
+material_override = ExtResource("4_fhdr5")

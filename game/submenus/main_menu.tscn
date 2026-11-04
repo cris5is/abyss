@@ -67,7 +67,7 @@ theme = ExtResource("5_w81vr")
 theme_type_variation = &"FlatButton"
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_wo36y")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_t606k")
-text = "Joacă"
+text = "Play"
 alignment = 0
 
 [node name="Tutorial" type="Button" parent="Main_Menu/MainButtons" unique_id=639894808]
@@ -86,7 +86,7 @@ layout_mode = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("5_w81vr")
 theme_type_variation = &"FlatButton"
-text = "Autori"
+text = "Credits"
 flat = true
 alignment = 0
 
@@ -96,12 +96,11 @@ layout_mode = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("5_w81vr")
 theme_type_variation = &"FlatButton"
-text = "Ieșire"
+text = "Exit"
 flat = true
 alignment = 0
 
 [node name="PlaySubmenu" type="Control" parent="Main_Menu" unique_id=445579910]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -153,7 +152,7 @@ theme = ExtResource("5_w81vr")
 theme_type_variation = &"FlatButton"
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_wo36y")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_t606k")
-text = "Înapoi"
+text = "Back"
 
 [node name="Start" type="Button" parent="Main_Menu/PlaySubmenu" unique_id=562114922]
 material = ExtResource("4_xxb0p")
@@ -179,7 +178,7 @@ offset_right = 389.0
 offset_bottom = 89.0
 theme = ExtResource("5_w81vr")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_g4v7s")
-text = "Alege mărimea labirintului:"
+text = "Choose maze size:"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -259,8 +258,7 @@ theme = ExtResource("5_w81vr")
 theme_type_variation = &"FlatButton"
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_wo36y")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_t606k")
-text = "Înapoi
-"
+text = "Back"
 
 [node name="DescriptionLabel" type="Label" parent="Main_Menu/CreditsSubmenu" unique_id=905054519]
 material = ExtResource("4_xxb0p")
@@ -276,6 +274,7 @@ autowrap_mode = 2
 autowrap_trim_flags = 0
 
 [node name="TutorialSubmenu" type="Control" parent="Main_Menu" unique_id=131914583]
+visible = false
 anchors_preset = 0
 offset_left = 215.0
 offset_top = 70.0
@@ -294,7 +293,7 @@ theme = ExtResource("5_w81vr")
 theme_type_variation = &"FlatButton"
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_wo36y")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_t606k")
-text = "Înapoi
+text = "Back
 
 "
 

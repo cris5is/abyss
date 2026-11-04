@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bw5l2lbrs6e2x"
-path="res://.godot/imported/new_cell.glb-c721ad046d2f56134aa673bfa8073503.scn"
+path="res://.godot/imported/new_cell.glb-020a38aaccc8af30f4f3a2c610a9659f.scn"
 
 [deps]
 
-source_file="res://art/placeholder/new_cell.glb"
-dest_files=["res://.godot/imported/new_cell.glb-c721ad046d2f56134aa673bfa8073503.scn"]
+source_file="res://maze/world/new_cell.glb"
+dest_files=["res://.godot/imported/new_cell.glb-020a38aaccc8af30f4f3a2c610a9659f.scn"]
 
 [params]
 
