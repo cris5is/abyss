@@ -1,5 +1,5 @@
 extends Node
-
+var maze_size:int=10
 func _input(event: InputEvent) -> void:
 	# Verificăm dacă tasta apăsată este F11
 	if event is InputEventKey and event.pressed and not event.echo:

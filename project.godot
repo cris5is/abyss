@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="abyss"
-run/main_scene="uid://dm76w4mfltavq"
+run/main_scene="uid://mo1evyhrb4kg"
 config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/show_image=false
 boot_splash/use_filter=false
@@ -21,6 +21,7 @@ boot_splash/use_filter=false
 EventBus="*uid://bndpcefxmm8my"
 AudioManager="*uid://c5qlikpvo3x8q"
 GameManager="*uid://c5oqcyffblt2j"
+ButtonManager="*uid://bvex8fnc18rso"
 
 [display]
 

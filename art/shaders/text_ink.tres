@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bekhy6tay86i2"]
+
+[ext_resource type="Shader" uid="uid://cx0f8i87f6v43" path="res://art/shaders/ink_text.gdshader" id="1_8ehhw"]
+
+[resource]
+shader = ExtResource("1_8ehhw")
+shader_parameter/speed = 1.0
+shader_parameter/scale = 75.0
+shader_parameter/hole_threshold = 0.4010000190475
+shader_parameter/outline_color = Color(0.98566, 0.84572834, 0.57553095, 1)
+shader_parameter/is_hovered = false
+shader_parameter/outline_thickness = 3.8710001363725
