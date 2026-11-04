@@ -1,18 +1,19 @@
 [gd_scene format=3 uid="uid://2n38hm5utby"]
 
+[ext_resource type="PackedScene" uid="uid://bjyigebk0ljp1" path="res://art/models/closet.glb" id="1_83n2q"]
 [ext_resource type="Script" uid="uid://c1xu7466ky1lb" path="res://maze/world/closet.gd" id="2_r62wq"]
 [ext_resource type="Material" uid="uid://csw1pjc5wp1qs" path="res://art/materials/closet_body.tres" id="2_rigbm"]
 [ext_resource type="Texture2D" uid="uid://dcunuws7ygxn6" path="res://art/tiles/chain.png" id="3_r62wq"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j6i5x"]
-blend_mode = 1
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rigbm"]
+albedo_color = Color(0, 0, 0, 1)
+metallic_specular = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r62wq"]
 cull_mode = 2
-depth_draw_mode = 1
 albedo_texture = ExtResource("3_r62wq")
-uv1_scale = Vector3(2.175, 2.175, 2.175)
+uv1_scale = Vector3(1.615, 1.615, 1.615)
 uv1_triplanar = true
-uv1_triplanar_sharpness = 1.148698
-uv1_world_triplanar = true
 texture_filter = 0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u3m75"]
@@ -47,18 +48,20 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_roi4m")
 
-[node name="closet" unique_id=1086134130]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+[node name="closet" unique_id=1956334744 instance=ExtResource("1_83n2q")]
 script = ExtResource("2_r62wq")
 
-[node name="Cube" parent="." index="0" unique_id=2126784962]
+[node name="Cube" parent="." index="0" unique_id=1364408336]
 material_override = ExtResource("2_rigbm")
 
-[node name="Cube_001" parent="." index="1" unique_id=891217640]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49889338, 1.5842572, -1.5776201)
+[node name="Cube_001" parent="." index="1" unique_id=1976984429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49883687, 1.5842572, -1.5776201)
 material_override = ExtResource("2_rigbm")
 
-[node name="Cube_003" type="MeshInstance3D" parent="Cube_001" index="0" unique_id=1228520259]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.503, -1.584, 1.5940988)
-material_override = SubResource("StandardMaterial3D_j6i5x")
+[node name="Cube_002" parent="Cube_001" index="0" unique_id=1911858243]
+material_override = SubResource("StandardMaterial3D_rigbm")
+
+[node name="Cube_003" type="MeshInstance3D" parent="Cube_001" index="1" unique_id=1387072203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5032629, -1.5842572, 1.5959004)
+material_override = SubResource("StandardMaterial3D_r62wq")
 mesh = SubResource("ArrayMesh_gggrc")
