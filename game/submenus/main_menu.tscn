@@ -7,12 +7,12 @@
 [ext_resource type="Script" uid="uid://bkeaqpojjttpn" path="res://game/submenus/play_submenu.gd" id="6_7hltw"]
 [ext_resource type="Script" uid="uid://g1dvpn70qh7c" path="res://game/submenus/fade.gd" id="7_5ff6h"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_p1oja"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qvrwf"]
 shader = ExtResource("2_a8r2b")
-shader_parameter/grain_amount = 0.0150000007125
-shader_parameter/speed = 13.770000654075
-shader_parameter/warp_intensity = 0.002000000095
-shader_parameter/warp_speed = 1.0000000475
+shader_parameter/grain_amount = 0.030000001425
+shader_parameter/speed = 8.0
+shader_parameter/warp_intensity = 0.0010000000475
+shader_parameter/warp_speed = 3.0
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qvrwf"]
 load_path = "res://.godot/imported/book_menu.png-e2b759663a72b56aa005ef6174f5c76c.ctex"
@@ -44,7 +44,7 @@ offset_bottom = 768.0
 color = Color(0, 0, 0, 1)
 
 [node name="BookOverlay" type="TextureRect" parent="Main_Menu" unique_id=715099385]
-material = SubResource("ShaderMaterial_p1oja")
+material = SubResource("ShaderMaterial_qvrwf")
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0

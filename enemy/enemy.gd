@@ -9,10 +9,10 @@ enum State { ROAMING, DETECTING, HUNTING, SEARCHING }
 const REL_NAMES: Array[String] = ["forward", "right", "back", "left"]
 @export_group("Durate (fallback când lipsește animația)")
 @export var step_duration: float = 1.75
-@export var hunt_step_duration: float = 1.24
-@export var hunt_step_cooldown: float = 0.35
-@export var turn_duration: float = 0.35
-@export var detect_time: float = 1.2
+@export var hunt_step_duration: float = 1.25
+@export var hunt_step_cooldown: float = 0.8
+@export var turn_duration: float = 0.1
+@export var detect_time: float = 0.4
 
 @export_group("Viziune")
 @export var light_reaches_neighbors: bool = true
@@ -157,10 +157,6 @@ func _hunt_loop(id: int) -> void:
 
 		if not p.is_empty() and p[0] == cell:
 			p.pop_front()
-		
-		if p.is_empty():
-			await get_tree().process_frame  
-			continue
 			
 		await _step_to(p[0], "run", hunt_step_duration)
 		if id != _run_id:
