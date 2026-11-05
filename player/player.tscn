@@ -93,7 +93,7 @@ script = ExtResource("1_g1dw6")
 metadata/_custom_type_script = "uid://suyxcqp51ys7"
 
 [node name="book" parent="Camera3D/RightHand" unique_id=1701248502 instance=ExtResource("6_g6k8r")]
-transform = Transform3D(-0.031102085, -0.08591855, -0.26995492, -0.26798216, 0.09700817, 0, 0.091887146, 0.2538354, -0.09137471, 0.5816544, -0.36904252, -0.48386258)
+transform = Transform3D(-0.031102084, -0.08591855, -0.26995492, -0.26798216, 0.09700817, -1.7514232e-09, 0.091887146, 0.2538354, -0.09137471, 0.5816544, -0.36904252, -0.48386258)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1818873271]
 

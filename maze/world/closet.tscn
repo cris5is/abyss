@@ -68,3 +68,9 @@ material_override = SubResource("StandardMaterial3D_rigbm")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5100468, -1.5636133, 1.6037443)
 material_override = SubResource("StandardMaterial3D_r62wq")
 mesh = SubResource("ArrayMesh_gggrc")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." index="3" unique_id=2098335195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9092848, -1.8737702)
+light_color = Color(1, 0.6509804, 0, 1)
+omni_range = 0.652
+omni_attenuation = -0.127

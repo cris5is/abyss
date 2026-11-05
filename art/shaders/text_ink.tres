@@ -9,4 +9,4 @@ shader_parameter/scale = 100.0
 shader_parameter/hole_threshold = 0.38800001843
 shader_parameter/outline_color = Color(0.98566, 0.84572834, 0.57553095, 1)
 shader_parameter/is_hovered = true
-shader_parameter/outline_thickness = 3.8710001363725
+shader_parameter/outline_thickness = 2.0750000985625

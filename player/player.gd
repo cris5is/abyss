@@ -6,7 +6,6 @@ extends Node3D
 @onready var left_hand : ItemSway = $Camera3D/LeftHand
 @onready var right_hand : ItemSway = $Camera3D/RightHand
 
-# Încărcăm direct prin cod scena din folder
 const CLOSET_ANIM_SCENE = preload("res://player/animations/closet_animation.tscn")
 
 @export var move_duration: float = 0.75 * log(GridUtils.CELL_SIZE) / log(4)
@@ -39,7 +38,6 @@ func _ready() -> void:
 	if camera_3d:
 		default_cam_pos = camera_3d.position
 		
-	# Salvăm pozițiile originale ale mâinilor
 	left_hand_default_pos = left_hand.position
 	right_hand_default_pos = right_hand.position
 	
@@ -51,18 +49,14 @@ func _process(_delta: float) -> void:
 	update_debug_hud()
 
 func _unhandled_input(event: InputEvent) -> void:
-	# 1. Dacă jocul este ocupat (rulează o animație/tween), ignorăm ORICE apăsare.
 	if is_busy:
 		return
 
-	# 2. Dacă suntem ascunși în dulap, blocăm absolut orice acțiune 
-	# în afară de tasta de mers înainte (W), care ne va scoate afară.
 	if is_hiding:
 		if event.is_action_pressed("move_forward"):
 			toggle_closet_interaction()
 		return
 
-	# 3. Comportamentul normal când explorăm labirintul:
 	if event.is_action_pressed("move_forward"):
 		if _is_looking_at_valid_closet():
 			toggle_closet_interaction()
@@ -73,25 +67,21 @@ func _unhandled_input(event: InputEvent) -> void:
 		rotate_player(-1)
 	elif event.is_action_pressed("turn_right"):
 		rotate_player(1)
+	elif event.is_action_pressed("turn_around"):
+		rotate_player(-2)
 
 func toggle_closet_interaction() -> void:
 	if not is_hiding:
-		# ==========================
-		# --- 1. ÎNTRAM ÎN DULAP ---
-		# ==========================
 		active_closet = _get_target_closet_node()
 		if active_closet:
 			is_hiding = true
-			is_busy = true # Jucătorul devine ocupat imediat
-			
-			# Mâinile coboară cu tween
+			is_busy = true
 			var tween_hands = create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-			tween_hands.tween_property(left_hand, "position:y", left_hand_default_pos.y - 0.4, 0.3)
-			tween_hands.tween_property(right_hand, "position:y", right_hand_default_pos.y - 0.4, 0.3)
-			await tween_hands.finished
-			
-			left_hand.hide()
-			right_hand.hide()
+			tween_hands.tween_property(left_hand, "position:y", left_hand_default_pos.y - 0.7, 0.3)
+			tween_hands.tween_property(right_hand, "position:y", right_hand_default_pos.y - 0.7, 0.3)
+			tween_hands.finished.connect(func():
+				left_hand.hide()
+				right_hand.hide())
 			
 			active_closet.play_interact_animation()
 			
@@ -113,7 +103,7 @@ func toggle_closet_interaction() -> void:
 				if anim_player and anim_player.has_animation("Enter"):
 					anim_player.play("Enter")
 					await anim_player.animation_finished
-					is_busy = false # Jucătorul poate acum să apese W ca să iasă
+					is_busy = false
 				else:
 					printerr("Nu s-a găsit animația 'Enter'!")
 			else:
@@ -121,11 +111,8 @@ func toggle_closet_interaction() -> void:
 				is_hiding = false
 				is_busy = false
 	else:
-		# ==========================
-		# --- 2. IEȘIM DIN DULAP ---
-		# ==========================
 		if active_closet:
-			is_busy = true # Setăm is_busy = true din prima secundă a ieșirii
+			is_busy = true
 			active_closet.play_interact_animation()
 			
 			if active_anim_instance:
@@ -136,7 +123,7 @@ func toggle_closet_interaction() -> void:
 				
 				if anim_player and anim_player.has_animation("Exit"):
 					anim_player.play("Exit")
-					await anim_player.animation_finished # Așteptăm să se termine animația de ieșire
+					await anim_player.animation_finished
 				else:
 					printerr("Nu s-a găsit animația 'Exit'!")
 				
@@ -147,11 +134,8 @@ func toggle_closet_interaction() -> void:
 				active_anim_instance.queue_free()
 				active_anim_instance = null
 			
-			# Calculăm noua direcție la 180 de grade
 			facing_index = (facing_index + 2) % 4
-			rotation.y = wrapf(rotation.y + PI, -PI, PI)   # instant; blend-ul din CameraLook mascheaza saltul
-
-			# Camera main primește poziția finală direct; CameraLook face tranziția lină
+			rotation.y = wrapf(rotation.y + PI, -PI, PI)
 			if camera_3d:
 				camera_3d.position = default_cam_pos
 				camera_3d.rotation = Vector3.ZERO
@@ -161,9 +145,8 @@ func toggle_closet_interaction() -> void:
 				active_anim_instance.queue_free()
 				active_anim_instance = null
 
-			# Mâinile: jos, apoi urcă la loc
-			left_hand.position.y = left_hand_default_pos.y - 0.4
-			right_hand.position.y = right_hand_default_pos.y - 0.4
+			left_hand.position.y = left_hand_default_pos.y - 0.7
+			right_hand.position.y = right_hand_default_pos.y - 0.7
 			left_hand.show()
 			right_hand.show()
 
@@ -262,8 +245,8 @@ func update_debug_hud() -> void:
 
 	text += "ce ii inainte: %s\n" % wall_status
 	text += "Te uiți la dulap: %s\n" % looking_at_closet
-	text += "Is Hiding: %s" % ("DA" if is_hiding else "NU")
-	
+	text += "Is Hiding: %s\n" % ("DA" if is_hiding else "NU")
+	text += "Ink Counter: %s" % str(GameManager.ink)
 	debug_label.text = text
 
 func _is_looking_at_valid_closet() -> bool:

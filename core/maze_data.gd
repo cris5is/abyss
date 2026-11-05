@@ -8,7 +8,6 @@ const W = 8   # 1000 vest
 
 var width: int
 var height: int
-# cells stochează: Vector2i -> Dictionary (ex: { "open": int, "has_ink": bool , "closet_dir":int})
 var cells: Dictionary = {}
 const DIRECTION_DATA = [
 	{ "name": "Nord", "dir": Vector2i(0, -1), "bit": N, "opp":S},
@@ -20,7 +19,6 @@ func _init(p_width: int = 5, p_height: int = 5):
 	width = p_width
 	height = p_height
 
-# check daca nui perete in directia dir
 func can_move(from: Vector2i, dir: int) -> bool:
 	if not cells.has(from):
 		return false

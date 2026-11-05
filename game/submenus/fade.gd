@@ -1,7 +1,6 @@
 extends ColorRect
 
 func _ready() -> void:
-	# Start fully black and fade out to reveal the menu on launch
 	modulate.a = 1.0
 	visible = true
 	
@@ -10,7 +9,6 @@ func _ready() -> void:
 	await tween.finished
 	visible = false
 
-# Called by MenuManager when starting the game
 func fade_to_black(duration: float = 0.6) -> void:
 	visible = true
 	modulate.a = 0.0

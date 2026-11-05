@@ -4,8 +4,7 @@ extends Control
 @export var play_submenu: Control
 @export var credits_submenu: Control
 @export var tutorial_submenu: Control
-@export var scene_fader: Node # Drag your full-screen ColorRect node (with SceneFader.gd) here
-
+@export var scene_fader: Node
 @onready var size_slider: HSlider = $PlaySubmenu/HSlider
 @onready var value_label: Label = $PlaySubmenu/Index
 @onready var credits_desc_label: Label = $CreditsSubmenu/DescriptionLabel
@@ -29,7 +28,6 @@ func _ready() -> void:
 	current_active_panel = main_panel
 	show_only_panel(main_panel)
 	
-	# Initialize shader materials
 	_setup_panel_materials(main_panel)
 	_setup_panel_materials(play_submenu)
 	_setup_panel_materials(credits_submenu)
@@ -40,7 +38,6 @@ func _ready() -> void:
 		if not size_slider.value_changed.is_connected(_on_size_slider_value_changed):
 			size_slider.value_changed.connect(_on_size_slider_value_changed)
 
-	# Connect buttons safely
 	_connect_button_safe("MainButtons/Play", _on_play_button_pressed)
 	_connect_button_safe("MainButtons/Credits", _on_credits_button_pressed)
 	_connect_button_safe("MainButtons/Tutorial", _on_tutorial_button_pressed)
@@ -59,7 +56,6 @@ func _process(_delta: float) -> void:
 	if not current_active_panel or is_transitioning:
 		return
 		
-	# Dynamically handle button hover outline_thickness when not transitioning
 	for child in current_active_panel.find_children("*", "Control", true, true):
 		if child.material and child.material is ShaderMaterial:
 			var outline_thickness = 0.0
@@ -76,7 +72,6 @@ func show_only_panel(panel_to_show: Control) -> void:
 	if credits_submenu: credits_submenu.visible = (credits_submenu == panel_to_show)
 	if tutorial_submenu: tutorial_submenu.visible = (tutorial_submenu == panel_to_show)
 
-# Ensures every panel and its children have a unique duplicated material instance
 func _setup_panel_materials(panel: Control) -> void:
 	if not panel:
 		return
@@ -91,7 +86,6 @@ func _setup_panel_materials(panel: Control) -> void:
 			child.material.set_shader_parameter("hole_threshold", 0.4)
 			child.material.set_shader_parameter("outline_thickness", 0.0)
 
-# Sets hole_threshold on the panel and all its child controls directly and zeros out outline_thickness during transitions
 func set_panel_shader_threshold(panel: Control, value: float) -> void:
 	if not panel:
 		return
@@ -109,7 +103,6 @@ func switch_to_panel(new_panel: Control) -> void:
 		return
 	is_transitioning = true
 	
-	# 1. Dissolve out current active panel (0.4 -> 1.0)
 	var tween_out = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween_out.tween_method(
 		func(val): set_panel_shader_threshold(current_active_panel, val),
@@ -119,7 +112,6 @@ func switch_to_panel(new_panel: Control) -> void:
 	
 	current_active_panel.visible = false
 	
-	# 2. Prepare and dissolve in new panel (1.0 -> 0.4)
 	new_panel.visible = true
 	set_panel_shader_threshold(new_panel, 1.0)
 	
@@ -133,7 +125,6 @@ func switch_to_panel(new_panel: Control) -> void:
 	current_active_panel = new_panel
 	is_transitioning = false
 
-# --- Main Menu Events ---
 func _on_play_button_pressed() -> void:
 	switch_to_panel(play_submenu)
 
@@ -145,7 +136,6 @@ func _on_tutorial_button_pressed() -> void:
 	switch_to_panel(tutorial_submenu)
 func _on_exit_button_pressed() -> void:
 	get_tree().quit()
-# --- Play Submenu & Start ---
 func _on_size_slider_value_changed(value: float) -> void:
 	if value_label:
 		value_label.text = str(int(value))+"x"+str(int(value))
@@ -157,7 +147,7 @@ func _on_start_labyrinth_pressed() -> void:
 	
 	var labyrinth_size = int(size_slider.value) if size_slider else 10
 	GameManager.maze_size = labyrinth_size
-	print("Dimensiune labirint salvată: ", GameManager.maze_size)
+	print("Dimensiune labirint : ", GameManager.maze_size)
 	
 	var tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_method(
@@ -165,7 +155,6 @@ func _on_start_labyrinth_pressed() -> void:
 		0.4, 1.0, 0.6
 	)
 	
-	# Trigger the separate fader script to fade to black before changing scenes
 	if scene_fader and scene_fader.has_method("fade_to_black"):
 		await scene_fader.fade_to_black(2)
 		
@@ -184,7 +173,6 @@ func _on_start_labyrinth_pressed() -> void:
 			break
 		await get_tree().process_frame
 
-# --- Credits & Tutorial Navigation ---
 func _on_credits_next_pressed() -> void:
 	current_credit_index = (current_credit_index + 1) % credits_data.size()
 	update_credits_display()

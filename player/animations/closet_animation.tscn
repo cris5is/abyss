@@ -11,18 +11,4 @@
 fov = 80.0
 script = ExtResource("2_xbva8")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="closet_camera" unique_id=1472699768]
-transform = Transform3D(-1, -2.0287622e-14, 1.509958e-07, -1.0587912e-22, 1, 1.3435884e-07, -1.509958e-07, 1.3435884e-07, -1, -0.00875214, 1.7210001, -0.04238677)
-light_color = Color(0.9789801, 0.70905817, 1.6942024e-05, 1)
-light_indirect_energy = 3.028
-light_volumetric_fog_energy = 5.282
-light_size = 0.01
-light_specular = 0.1
-shadow_bias = 1.368
-shadow_normal_bias = 1.282
-shadow_transmittance_bias = 2.304
-distance_fade_enabled = true
-omni_range = 30.0
-omni_attenuation = 0.7
-
 [editable path="closet_camera"]

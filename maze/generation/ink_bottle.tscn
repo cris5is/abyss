@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cmgrdxrw0vb86"]
+
+[ext_resource type="PackedScene" uid="uid://6jwwyc1yk1v8" path="res://art/models/candle/candle.glb" id="1_2pwwc"]
+[ext_resource type="Script" uid="uid://c484jj8vxyqsu" path="res://maze/generation/ink_bottle.gd" id="1_yvnq4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+
+[node name="InkBottle" type="Area3D" unique_id=1803649197]
+script = ExtResource("1_yvnq4")
+
+[node name="candle" parent="." unique_id=1767585396 instance=ExtResource("1_2pwwc")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=977635781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45187867, 0)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1471277168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72365767, 0)
+omni_range = 4.672
+omni_attenuation = 4.755

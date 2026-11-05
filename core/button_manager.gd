@@ -1,10 +1,8 @@
 extends Node
 
 func _ready() -> void:
-	# 1. Procesăm toate butoanele care există deja în scenă la pornire
 	_process_existing_nodes(get_tree().root)
 	
-	# 2. Ascultăm și pentru butoanele adăugate ulterior în timpul jocului
 	get_tree().node_added.connect(_on_node_added)
 
 func _process_existing_nodes(root_node: Node) -> void:
@@ -22,20 +20,16 @@ func _setup_button(btn: Button) -> void:
 		return
 	btn.set_meta("analog_configured", true)
 	
-	# 1. Eliminăm complet orice stil, pătrat sau mișcare la apăsare/hover
 	btn.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
 	btn.add_theme_stylebox_override("hover", StyleBoxEmpty.new())
 	btn.add_theme_stylebox_override("pressed", StyleBoxEmpty.new())
 	btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	
-	# Dezactivăm focusul nativ ca să nu miște textul sau să facă "salturi" la click
 	btn.focus_mode = Control.FOCUS_NONE 
 	
-	# 2. Duplicăm materialul shaderului ca să fie independent pentru fiecare buton în parte
 	if btn.material and btn.material is ShaderMaterial:
 		btn.material = btn.material.duplicate()
 		
-	# 3. Conectăm automat semnalele de mouse pentru hover
 	if not btn.mouse_entered.is_connected(_set_hover.bind(btn, true)):
 		btn.mouse_entered.connect(_set_hover.bind(btn, true))
 	if not btn.mouse_exited.is_connected(_set_hover.bind(btn, false)):

@@ -23,7 +23,6 @@ static func find_path(start: Vector2i, target: Vector2i, maze: MazeData) -> Arra
 		
 		open_set.erase(current)
 		
-		# Folosim direct funcția existentă din MazeData! Fără biți suplimentari.
 		for neighbor in maze.neighbors(current):
 			var tentative_g = g_score.get(current, INF) + 1
 			
