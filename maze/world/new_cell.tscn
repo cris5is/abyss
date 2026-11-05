@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bqpbvpk75y8at"]
+[gd_scene format=3 uid="uid://cyx5nys3mi365"]
 
 [ext_resource type="PackedScene" uid="uid://bw5l2lbrs6e2x" path="res://maze/world/new_cell.glb" id="1_0bnhu"]
 [ext_resource type="Script" uid="uid://m78vjk6tgdgm" path="res://maze/world/new_cell.gd" id="2_fhdr5"]
@@ -6,59 +6,59 @@
 [ext_resource type="Material" uid="uid://bf4v4km8vsqv6" path="res://art/materials/floor.tres" id="3_t3u3b"]
 [ext_resource type="Material" uid="uid://dg7xoshilat3x" path="res://art/materials/wall.tres" id="4_fhdr5"]
 
-[node name="new_cell" unique_id=2099454809 instance=ExtResource("1_0bnhu")]
+[node name="new_cell" unique_id=1361026751 instance=ExtResource("1_0bnhu")]
 script = ExtResource("2_fhdr5")
 
-[node name="ceiling" parent="." index="0" unique_id=38138791]
+[node name="ceiling" parent="." index="0" unique_id=1921401387]
 material_override = ExtResource("3_fhdr5")
 
-[node name="ceiling_E" parent="." index="1" unique_id=817917619]
+[node name="ceiling_E" parent="." index="1" unique_id=953066440]
 material_override = ExtResource("3_fhdr5")
 
-[node name="ceiling_N" parent="." index="2" unique_id=1595740652]
+[node name="ceiling_N" parent="." index="2" unique_id=1103129851]
 material_override = ExtResource("3_fhdr5")
 
-[node name="ceiling_S" parent="." index="3" unique_id=1921780423]
+[node name="ceiling_S" parent="." index="3" unique_id=1914462178]
 material_override = ExtResource("3_fhdr5")
 
-[node name="ceiling_W" parent="." index="4" unique_id=332391984]
+[node name="ceiling_W" parent="." index="4" unique_id=592545131]
 material_override = ExtResource("3_fhdr5")
 
-[node name="cell_floor" parent="." index="5" unique_id=79172501]
+[node name="cell_floor" parent="." index="5" unique_id=118823964]
 material_override = ExtResource("3_t3u3b")
 
-[node name="cell_floor_E" parent="." index="6" unique_id=1768076990]
+[node name="cell_floor_E" parent="." index="6" unique_id=1141067894]
 material_override = ExtResource("3_t3u3b")
 
-[node name="cell_floor_N" parent="." index="7" unique_id=223076431]
+[node name="cell_floor_N" parent="." index="7" unique_id=688709965]
 material_override = ExtResource("3_t3u3b")
 
-[node name="cell_floor_S" parent="." index="8" unique_id=1062113131]
+[node name="cell_floor_S" parent="." index="8" unique_id=342816159]
 material_override = ExtResource("3_t3u3b")
 
-[node name="cell_floor_W" parent="." index="9" unique_id=270061623]
+[node name="cell_floor_W" parent="." index="9" unique_id=1190125261]
 material_override = ExtResource("3_t3u3b")
 
-[node name="open_E" parent="." index="10" unique_id=724291526]
+[node name="open_E" parent="." index="10" unique_id=2016699839]
 material_override = ExtResource("4_fhdr5")
 
-[node name="open_N" parent="." index="11" unique_id=406564330]
+[node name="open_N" parent="." index="11" unique_id=2044208017]
 material_override = ExtResource("4_fhdr5")
 
-[node name="open_S" parent="." index="12" unique_id=1132960436]
+[node name="open_S" parent="." index="12" unique_id=277223243]
 material_override = ExtResource("4_fhdr5")
 
-[node name="open_W" parent="." index="13" unique_id=2074455639]
+[node name="open_W" parent="." index="13" unique_id=1367785232]
 material_override = ExtResource("4_fhdr5")
 
-[node name="wall_E" parent="." index="14" unique_id=526150367]
+[node name="wall_E" parent="." index="14" unique_id=1784028845]
 material_override = ExtResource("4_fhdr5")
 
-[node name="wall_N" parent="." index="15" unique_id=2103160458]
+[node name="wall_N" parent="." index="15" unique_id=1989129935]
 material_override = ExtResource("4_fhdr5")
 
-[node name="wall_S" parent="." index="16" unique_id=1803406274]
+[node name="wall_S" parent="." index="16" unique_id=504578425]
 material_override = ExtResource("4_fhdr5")
 
-[node name="wall_W" parent="." index="17" unique_id=766378669]
+[node name="wall_W" parent="." index="17" unique_id=517676428]
 material_override = ExtResource("4_fhdr5")

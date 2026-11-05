@@ -7,15 +7,19 @@ extends Control
 @export var player_icon: Texture2D
 @export var enemy_icon: Texture2D
 @export var exit_texture: Texture2D
+
 @export_group("Size")
-@export var area_size: Vector2 = Vector2(450, 450)
+@export var area_size: Vector2 = Vector2(768, 768)
 @export var integer_scale_up: bool = false
-@export var icon_scale_multiplier: float = 1.0
+
 @export_group("Shader")
 @export var map_material: Material
+
 @export_group("Orientation")
 @export var player_icon_forward_deg: float = 0.0
+
 @export_group("Behaviour")
+@export var show_player: bool = true
 @export var show_enemy: bool = true
 @export var connect_exit: bool = true
 @export var save_debug_png: bool = false
@@ -53,7 +57,7 @@ func _ready() -> void:
 	_exit_sprite = Sprite2D.new()
 	_exit_sprite.centered = false
 	_exit_sprite.visible = false
-	_exit_sprite.material=map_material
+	_exit_sprite.material = map_material
 	_content.add_child(_exit_sprite)
 
 	_enemy_marker = _make_marker(enemy_icon)
@@ -73,6 +77,7 @@ func setup(maze: MazeData, player: Node3D, camera: Camera3D, enemy: Node3D = nul
 	var exit_cell := Vector2i(int(maze.width / 2.0), 0)
 	layout = MazeLayoutImage.generate(maze, cell_texture, corridor_texture, exit_texture, exit_cell, connect_exit)
 	if save_debug_png:
+		layout.image.save_png("user://maze_layout.png")
 		print("Maze layout saved to: ", ProjectSettings.globalize_path("user://maze_layout.png"))
 
 	var image_size := Vector2(layout.image.get_size())
@@ -83,8 +88,8 @@ func setup(maze: MazeData, player: Node3D, camera: Camera3D, enemy: Node3D = nul
 		_exit_sprite.texture = exit_texture
 		_exit_sprite.position = Vector2(layout.exit_pos)
 	_fit_to_area(image_size)
-	_player_marker.visible = player_icon != null
-	_enemy_marker.visible = enemy_icon != null and _enemy != null and show_enemy
+
+	_apply_marker_visibility()
 	set_process(true)
 
 func get_map_size() -> Vector2:
@@ -99,8 +104,9 @@ func _fit_to_area(image_size: Vector2) -> void:
 	custom_minimum_size = area_size
 	size = area_size
 
-
 func _process(_delta: float) -> void:
+	_apply_marker_visibility()
+
 	if is_instance_valid(_player):
 		_player_marker.position = _world_to_map(_player.global_position)
 
@@ -113,10 +119,32 @@ func _process(_delta: float) -> void:
 
 	if is_instance_valid(_enemy):
 		_enemy_marker.position = _world_to_map(_enemy.global_position)
-		_enemy_marker.visible = enemy_icon != null and show_enemy
+
+func _apply_marker_visibility() -> void:
+	_player_marker.visible = player_icon != null and show_player and _player != null
+	_enemy_marker.visible = enemy_icon != null and show_enemy and _enemy != null
+
+func reveal_player(duration: float) -> void:
+	show_player = true
+	_fade_marker(_player_marker, duration, func(): show_player = false)
+
+func reveal_enemy(duration: float) -> void:
+	show_enemy = true
+	_fade_marker(_enemy_marker, duration, func(): show_enemy = false)
+
+
+func _fade_marker(marker: Sprite2D, duration: float, on_done: Callable) -> void:
+	marker.modulate.a = 0.0
+	var t := create_tween()
+	t.tween_property(marker, "modulate:a", 1.0, 0.3)
+	t.tween_interval(maxf(duration - 0.8, 0.0))
+	t.tween_property(marker, "modulate:a", 0.0, 0.5)
+	t.tween_callback(on_done)
+
 
 func _world_to_map(world: Vector3) -> Vector2:
 	return layout.cell_to_pixel(Vector2(world.x, world.z) / GridUtils.CELL_SIZE)
+
 
 func _make_marker(tex: Texture2D) -> Sprite2D:
 	var s := Sprite2D.new()

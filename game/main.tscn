@@ -10,26 +10,17 @@
 [node name="Main" type="Node3D" unique_id=959179555]
 script = ExtResource("1_oa506")
 
+[node name="Player" parent="." unique_id=633808273 instance=ExtResource("2_5un7r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5594726, 0, 1.7459822)
+
 [node name="MazeLevel" parent="." unique_id=90842764 instance=ExtResource("2_xtpaf")]
 maze_width = 5
 maze_height = 5
-
-[node name="Player" parent="." unique_id=633808273 instance=ExtResource("2_5un7r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5594726, 0, 1.7459822)
 
 [node name="Enemy" parent="." unique_id=1753545627 instance=ExtResource("4_vop5m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.642797, 0, 0)
 
 [node name="WorldEnvironment" parent="." unique_id=2029472678 instance=ExtResource("5_dgpao")]
-
-[node name="enemy_debug" type="Label" parent="." unique_id=625979395]
-visible = false
-offset_left = 991.0
-offset_top = 553.0
-offset_right = 1356.0
-offset_bottom = 750.0
-text = "debug la enemy"
-horizontal_alignment = 2
 
 [node name="UI" type="Control" parent="." unique_id=529951052]
 layout_mode = 3
@@ -40,6 +31,15 @@ offset_left = -1366.0
 offset_right = -980.0
 offset_bottom = 369.0
 grow_horizontal = 0
+
+[node name="enemy_debug" type="Label" parent="UI" unique_id=625979395]
+layout_mode = 0
+offset_left = 991.0
+offset_top = 553.0
+offset_right = 1356.0
+offset_bottom = 750.0
+text = "debug la enemy"
+horizontal_alignment = 2
 
 [node name="Minimap" parent="UI" unique_id=1763951883 instance=ExtResource("5_5un7r")]
 layout_mode = 0

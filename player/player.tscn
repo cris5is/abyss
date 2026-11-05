@@ -10,13 +10,13 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(1, 2.3045654, 1)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_rgyib"]
-atlas = ExtResource("5_boad6")
-region = Rect2(0, 0, 32, 54)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_hg6s5"]
 atlas = ExtResource("5_boad6")
 region = Rect2(32, 0, 32, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rgyib"]
+atlas = ExtResource("5_boad6")
+region = Rect2(0, 0, 32, 54)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8t03j"]
 atlas = ExtResource("5_boad6")
@@ -30,10 +30,10 @@ region = Rect2(96, 0, 32, 54)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_rgyib")
+"texture": SubResource("AtlasTexture_hg6s5")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_hg6s5")
+"texture": SubResource("AtlasTexture_rgyib")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8t03j")
@@ -63,15 +63,15 @@ metadata/_custom_type_script = "uid://bbmqnc3p7y0vm"
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Camera3D" unique_id=214980764]
 light_color = Color(0.9789801, 0.70905817, 1.6942024e-05, 1)
-light_indirect_energy = 1.616
-light_volumetric_fog_energy = 5.282
+light_indirect_energy = 2.651
+light_volumetric_fog_energy = 5.123
 light_size = 0.01
 light_specular = 0.1
 shadow_bias = 1.368
 shadow_normal_bias = 1.282
 shadow_transmittance_bias = 2.304
 distance_fade_enabled = true
-omni_range = 30.0
+omni_range = 29.0
 omni_attenuation = 0.7
 
 [node name="LeftHand" type="Node3D" parent="Camera3D" unique_id=8919632]
@@ -86,7 +86,8 @@ transform = Transform3D(0.39742497, 0, -0.04531449, 0, 0.39999998, 0, 0.04531449
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
-frame_progress = 0.007044521
+frame_progress = 0.650307
+speed_scale = 1.435
 
 [node name="RightHand" type="Node3D" parent="Camera3D" unique_id=112543955]
 script = ExtResource("1_g1dw6")
@@ -95,10 +96,9 @@ metadata/_custom_type_script = "uid://suyxcqp51ys7"
 [node name="book" parent="Camera3D/RightHand" unique_id=1701248502 instance=ExtResource("6_g6k8r")]
 transform = Transform3D(5.445454e-16, -1.2457746e-08, -0.285, -0.28500003, -1.2457746e-08, 0, -1.2457747e-08, 0.285, -1.2457746e-08, 0.5816544, -0.36904252, -0.48386258)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1818873271]
-visible = false
+[node name="Effects" type="CanvasLayer" parent="." unique_id=1818873271]
 
-[node name="Label" type="Label" parent="CanvasLayer" unique_id=604883888]
+[node name="Label" type="Label" parent="Effects" unique_id=604883888]
 offset_left = 997.0
 offset_top = 21.0
 offset_right = 1356.0

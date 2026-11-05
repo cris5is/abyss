@@ -39,7 +39,7 @@ static func generate(width: int, height: int) -> MazeData:
 			stack.pop_back()
 			
 	var total_cells = width * height
-	var ink_count = max(1, total_cells / 10)
+	var ink_count = max(1, total_cells)
 	var all_keys = maze.cells.keys()
 	all_keys.shuffle()
 	for i in range(min(ink_count, all_keys.size())):

@@ -65,7 +65,7 @@ material_override = ExtResource("2_rigbm")
 material_override = SubResource("StandardMaterial3D_rigbm")
 
 [node name="Cube_003" type="MeshInstance3D" parent="Cube_001" index="1" unique_id=1387072203]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5100468, -1.5636133, 1.6037443)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.505, -1.584, 1.604)
 material_override = SubResource("StandardMaterial3D_r62wq")
 mesh = SubResource("ArrayMesh_gggrc")
 

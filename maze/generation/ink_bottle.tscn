@@ -1,20 +1,31 @@
 [gd_scene format=3 uid="uid://cmgrdxrw0vb86"]
 
-[ext_resource type="PackedScene" uid="uid://6jwwyc1yk1v8" path="res://art/models/candle/candle.glb" id="1_2pwwc"]
 [ext_resource type="Script" uid="uid://c484jj8vxyqsu" path="res://maze/generation/ink_bottle.gd" id="1_yvnq4"]
+[ext_resource type="PackedScene" uid="uid://bw4ha52in45td" path="res://art/models/ink_bottle/ink_bottle.glb" id="2_tbwdf"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(0.48390198, 0.85272217, 0.4938469)
 
 [node name="InkBottle" type="Area3D" unique_id=1803649197]
 script = ExtResource("1_yvnq4")
 
-[node name="candle" parent="." unique_id=1767585396 instance=ExtResource("1_2pwwc")]
+[node name="ink_bottle" parent="." unique_id=1405744984 instance=ExtResource("2_tbwdf")]
+transform = Transform3D(0.19, 0, 0, 0, 0.19, 0, 0, 0, 0.19, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=977635781]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45187867, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0064315796, 0.42218506, 0.004671097)
 shape = SubResource("BoxShape3D_g4v7s")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1471277168]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72365767, 0)
-omni_range = 4.672
-omni_attenuation = 4.755
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1391817147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9620942, 0)
+light_color = Color(0.9789801, 0.70905817, 1.6942024e-05, 1)
+light_indirect_energy = 1.139
+light_volumetric_fog_energy = 1.223
+light_size = 0.01
+light_specular = 0.1
+shadow_bias = 1.368
+shadow_normal_bias = 1.282
+shadow_transmittance_bias = 2.304
+distance_fade_enabled = true
+omni_range = 1.049
+omni_attenuation = -0.935

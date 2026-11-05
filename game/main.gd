@@ -1,7 +1,7 @@
 extends Node3D
 @onready var player = $Player
 @onready var enemy=$Enemy
-@onready var enemy_debug=$enemy_debug
+@onready var enemy_debug=$UI/enemy_debug
 @onready var maze_level: MazeBuilder = $MazeLevel
 @onready var minimap: Minimap = $UI/Minimap 
 func _ready() -> void:

@@ -1,7 +1,7 @@
 class_name Player
 extends Node3D
 
-@onready var debug_label: Label = $CanvasLayer/Label
+@onready var debug_label: Label = $Effects/Label
 @onready var camera_3d: CameraLook = $Camera3D
 @onready var left_hand : ItemSway = $Camera3D/LeftHand
 @onready var right_hand : ItemSway = $Camera3D/RightHand
@@ -76,10 +76,8 @@ func toggle_closet_interaction() -> void:
 		if active_closet:
 			is_hiding = true
 			is_busy = true
-			var tween_hands = create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-			tween_hands.tween_property(left_hand, "position:y", left_hand_default_pos.y - 0.7, 0.3)
-			tween_hands.tween_property(right_hand, "position:y", right_hand_default_pos.y - 0.7, 0.3)
-			tween_hands.finished.connect(func():
+			left_hand.tween_hide(0.3)
+			right_hand.tween_hide(0.3).finished.connect(func():
 				left_hand.hide()
 				right_hand.hide())
 			
@@ -145,15 +143,13 @@ func toggle_closet_interaction() -> void:
 				active_anim_instance.queue_free()
 				active_anim_instance = null
 
-			left_hand.position.y = left_hand_default_pos.y - 0.7
-			right_hand.position.y = right_hand_default_pos.y - 0.7
+			left_hand.set_hidden_instant()
+			right_hand.set_hidden_instant()
 			left_hand.show()
 			right_hand.show()
 
-			var tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-			tween.tween_property(left_hand, "position:y", left_hand_default_pos.y, 0.3)
-			tween.tween_property(right_hand, "position:y", right_hand_default_pos.y, 0.3)
-			await tween.finished
+			left_hand.tween_show(0.3)
+			await right_hand.tween_show(0.3).finished
 
 			is_hiding = false
 			is_busy = false
@@ -191,7 +187,7 @@ func try_move_forward() -> void:
 			
 	var tween = create_tween()
 	tween.tween_property(self, "global_position", target_world_pos, move_duration)\
-		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	await tween.finished
 	current_grid_pos = target_grid_pos
 	is_busy = false
