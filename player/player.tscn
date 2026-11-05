@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://bbmqnc3p7y0vm" path="res://player/camera_3d.gd" id="2_yw30f"]
 [ext_resource type="PackedScene" uid="uid://6jwwyc1yk1v8" path="res://art/models/candle/candle.glb" id="4_qjkh3"]
 [ext_resource type="Texture2D" uid="uid://cqny2syr7iypv" path="res://art/models/candle/candle_light.png" id="5_boad6"]
-[ext_resource type="PackedScene" uid="uid://bfubdgjdsg5k7" path="res://art/placeholder/book_open.glb" id="5_g6k8r"]
+[ext_resource type="PackedScene" uid="uid://ck13mtt1nxu7l" path="res://art/models/book/book.glb" id="6_g6k8r"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(1, 2.3045654, 1)
@@ -63,7 +63,7 @@ metadata/_custom_type_script = "uid://bbmqnc3p7y0vm"
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Camera3D" unique_id=214980764]
 light_color = Color(0.9789801, 0.70905817, 1.6942024e-05, 1)
-light_indirect_energy = 3.028
+light_indirect_energy = 1.616
 light_volumetric_fog_energy = 5.282
 light_size = 0.01
 light_specular = 0.1
@@ -92,8 +92,8 @@ frame_progress = 0.007044521
 script = ExtResource("1_g1dw6")
 metadata/_custom_type_script = "uid://suyxcqp51ys7"
 
-[node name="Sketchfab_Scene" parent="Camera3D/RightHand" unique_id=2001652984 instance=ExtResource("5_g6k8r")]
-transform = Transform3D(0.0032945566, -0.0044199866, 0.019225234, 0.016035512, 0.011952503, 0, -0.011489483, 0.015414324, 0.0055127474, 0.6333677, -0.48425972, -0.6957637)
+[node name="book" parent="Camera3D/RightHand" unique_id=1701248502 instance=ExtResource("6_g6k8r")]
+transform = Transform3D(-0.031102085, -0.08591855, -0.26995492, -0.26798216, 0.09700817, 0, 0.091887146, 0.2538354, -0.09137471, 0.5816544, -0.36904252, -0.48386258)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1818873271]
 
