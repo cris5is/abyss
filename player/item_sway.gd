@@ -4,7 +4,6 @@ class_name ItemSway
 @export var bob_amplitude: float = 0.03
 @export var look_rotation_deg: float = 1.0
 @export var look_smoothing: float = 5.0
-
 var _base_rot: Vector3
 var _look: Vector2 = Vector2.ZERO
 var _look_target: Vector2 = Vector2.ZERO

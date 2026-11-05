@@ -6,7 +6,7 @@ const OUTLINE_THICKNESS := 0.3
 
 const OUTLINE_SHADER_CODE := """
 shader_type spatial;
-render_mode unshaded, cull_front;
+render_mode unshaded, cull_back;
 
 uniform vec4 outline_color : source_color = vec4(0.85, 0.65, 0.2, 1.0);
 uniform float thickness = 0.01;

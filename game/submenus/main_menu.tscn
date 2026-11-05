@@ -9,10 +9,10 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_p1oja"]
 shader = ExtResource("2_a8r2b")
-shader_parameter/grain_amount = 0.0090000004275
+shader_parameter/grain_amount = 0.0150000007125
 shader_parameter/speed = 13.770000654075
-shader_parameter/warp_intensity = 0.0010000000475
-shader_parameter/warp_speed = 0.7050000334875
+shader_parameter/warp_intensity = 0.002000000095
+shader_parameter/warp_speed = 1.0000000475
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qvrwf"]
 load_path = "res://.godot/imported/book_menu.png-e2b759663a72b56aa005ef6174f5c76c.ctex"

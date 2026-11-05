@@ -23,6 +23,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.642797, 0, 0)
 [node name="WorldEnvironment" parent="." unique_id=2029472678 instance=ExtResource("5_dgpao")]
 
 [node name="enemy_debug" type="Label" parent="." unique_id=625979395]
+visible = false
 offset_left = 991.0
 offset_top = 553.0
 offset_right = 1356.0

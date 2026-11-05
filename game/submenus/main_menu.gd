@@ -15,10 +15,9 @@ var is_transitioning: bool = false
 var current_active_panel: Control = null
 
 var credits_data = [
-	{"name": "Cula Cristian", "desc": "Ideea de joc, Design, Vibe Coder.\n\nDacă cinstit, eu am vrut să mă las, și să facem pe baza altei propuneri din grup.
-	 Da mama nu mi-o dat voie din păcate."},
-	{"name": "Ciobanu Ion", "desc": "Raport și documentarea proiectului, Testing, Polishing."},
-	{"name": "Cojocaru Alexandru", "desc": "Prezentarea proiectului, Testing"}
+	{"name": "Cula Cristian", "desc": "Ideea de joc, Design, Vibe Coder.\n\nCeva citat de la mine."},
+	{"name": "Ciobanu Ion", "desc": "Raport și documentarea proiectului, Testing, Polishing.\n\nCeva citat de la mine."},
+	{"name": "Cojocaru Alexandru", "desc": "Prezentarea proiectului, Testing\n\nCeva citat de la mine."}
 ]
 var current_credit_index = 0
 

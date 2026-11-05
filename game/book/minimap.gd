@@ -73,7 +73,6 @@ func setup(maze: MazeData, player: Node3D, camera: Camera3D, enemy: Node3D = nul
 	var exit_cell := Vector2i(int(maze.width / 2.0), 0)
 	layout = MazeLayoutImage.generate(maze, cell_texture, corridor_texture, exit_texture, exit_cell, connect_exit)
 	if save_debug_png:
-		layout.image.save_png("user://maze_layout.png")
 		print("Maze layout saved to: ", ProjectSettings.globalize_path("user://maze_layout.png"))
 
 	var image_size := Vector2(layout.image.get_size())

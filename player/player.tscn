@@ -82,7 +82,7 @@ metadata/_custom_type_script = "uid://suyxcqp51ys7"
 transform = Transform3D(-0.13516462, 0, -0.42922083, 0, 0.45, 0, 0.42922083, 0, -0.13516462, -0.6254257, -0.52739215, -0.5392916)
 
 [node name="light" type="AnimatedSprite3D" parent="Camera3D/LeftHand/candle" unique_id=525412713]
-transform = Transform3D(0.40000007, 0, -3.7252903e-08, 0, 0.4, 0, 3.7252903e-08, 0, 0.40000007, 0, 0.92998147, 0)
+transform = Transform3D(0.39742497, 0, -0.04531449, 0, 0.39999998, 0, 0.04531449, 0, 0.39742497, 0, 0.92998147, 0)
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
@@ -93,9 +93,10 @@ script = ExtResource("1_g1dw6")
 metadata/_custom_type_script = "uid://suyxcqp51ys7"
 
 [node name="book" parent="Camera3D/RightHand" unique_id=1701248502 instance=ExtResource("6_g6k8r")]
-transform = Transform3D(-0.031102084, -0.08591855, -0.26995492, -0.26798216, 0.09700817, -1.7514232e-09, 0.091887146, 0.2538354, -0.09137471, 0.5816544, -0.36904252, -0.48386258)
+transform = Transform3D(5.445454e-16, -1.2457746e-08, -0.285, -0.28500003, -1.2457746e-08, 0, -1.2457747e-08, 0.285, -1.2457746e-08, 0.5816544, -0.36904252, -0.48386258)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1818873271]
+visible = false
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=604883888]
 offset_left = 997.0

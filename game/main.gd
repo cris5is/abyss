@@ -6,7 +6,6 @@ extends Node3D
 @onready var minimap: Minimap = $UI/Minimap 
 func _ready() -> void:
 	var maze = RecursiveBacktracker.generate(GameManager.maze_size,GameManager.maze_size)
-	maze.print_box_ascii()
 	player.setup(maze,Vector2i(GameManager.maze_size/2,GameManager.maze_size/2))
 	enemy.setup(maze,Vector2i(GameManager.maze_size/2,0) , player)
 	minimap.setup(maze, player, player.camera_3d, enemy)
