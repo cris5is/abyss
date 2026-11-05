@@ -5,6 +5,7 @@ extends Node3D
 @onready var camera_3d: CameraLook = $Camera3D
 @onready var left_hand : ItemSway = $Camera3D/LeftHand
 @onready var right_hand : ItemSway = $Camera3D/RightHand
+@onready var white_fade_rect: ColorRect=$Effects/Fade
 
 const CLOSET_ANIM_SCENE = preload("res://player/animations/closet_animation.tscn")
 
@@ -32,6 +33,7 @@ func setup(maze: MazeData, start: Vector2i) -> void:
 	global_position = GridUtils.cell_to_world(start, global_position.y)
 	
 func _ready() -> void:
+	white_fade_rect.modulate.a = 0.0
 	left_hand.is_left_hand = 1
 	right_hand.is_left_hand = 0
 	
@@ -265,3 +267,25 @@ func _get_target_closet_node() -> Node3D:
 			if child.grid_pos == current_grid_pos and child.dir_bit == current_data["bit"]:
 				return child
 	return null
+func exit_sequence(win_scene_path: String, door_pos: Vector3) -> void:
+	set_physics_process(false)
+	set_process_input(false)
+	left_hand.tween_hide(0.3)
+	right_hand.tween_hide(0.3).finished.connect(func():
+		left_hand.hide()
+		right_hand.hide())
+	var tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	
+	tween.tween_property(self, "rotation:y", 0.0, 0.4)
+	
+	var target_pos = Vector3(door_pos.x, global_position.y, door_pos.z - 1.5)
+	tween.tween_property(self, "global_position", target_pos, 0.8)
+	
+	if white_fade_rect:
+		white_fade_rect.visible = true
+		white_fade_rect.modulate.a = 0.0
+		var fade_tween = create_tween()
+		fade_tween.tween_property(white_fade_rect, "modulate:a", 1.0, 1.0).set_delay(0.4)
+	
+	await tween.finished
+	get_tree().change_scene_to_file(win_scene_path)

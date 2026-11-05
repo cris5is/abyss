@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://6jwwyc1yk1v8" path="res://art/models/candle/candle.glb" id="4_qjkh3"]
 [ext_resource type="Texture2D" uid="uid://cqny2syr7iypv" path="res://art/models/candle/candle_light.png" id="5_boad6"]
 [ext_resource type="PackedScene" uid="uid://ck13mtt1nxu7l" path="res://art/models/book/book.glb" id="6_g6k8r"]
+[ext_resource type="Shader" uid="uid://cpqdf22w8kckn" path="res://art/shaders/dither.gdshader" id="7_boad6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(1, 2.3045654, 1)
@@ -45,6 +46,11 @@ animations = [{
 "name": &"default",
 "speed": 5.0
 }]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rgyib"]
+shader = ExtResource("7_boad6")
+shader_parameter/color_levels = 8
+shader_parameter/dither_strength = 0.3
 
 [node name="Player" type="CharacterBody3D" unique_id=416589987 groups=["Player"]]
 script = ExtResource("1_yw30f")
@@ -94,9 +100,15 @@ script = ExtResource("1_g1dw6")
 metadata/_custom_type_script = "uid://suyxcqp51ys7"
 
 [node name="book" parent="Camera3D/RightHand" unique_id=1701248502 instance=ExtResource("6_g6k8r")]
-transform = Transform3D(5.445454e-16, -1.2457746e-08, -0.285, -0.28500003, -1.2457746e-08, 0, -1.2457747e-08, 0.285, -1.2457746e-08, 0.5816544, -0.36904252, -0.48386258)
+transform = Transform3D(-0.016926488, -0.04650514, -0.2806702, -0.26781243, 0.097475745, 0, 0.095994875, 0.2637437, -0.049489733, 0.5816544, -0.33296955, -0.48386258)
 
 [node name="Effects" type="CanvasLayer" parent="." unique_id=1818873271]
+
+[node name="Dither" type="ColorRect" parent="Effects" unique_id=1689634890]
+material = SubResource("ShaderMaterial_rgyib")
+offset_right = 1366.0
+offset_bottom = 768.0
+mouse_filter = 2
 
 [node name="Label" type="Label" parent="Effects" unique_id=604883888]
 offset_left = 997.0
@@ -105,3 +117,8 @@ offset_right = 1356.0
 offset_bottom = 288.0
 text = "debug info"
 horizontal_alignment = 2
+
+[node name="Fade" type="ColorRect" parent="Effects" unique_id=1361333985]
+offset_right = 1366.0
+offset_bottom = 768.0
+mouse_filter = 2

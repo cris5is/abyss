@@ -12,6 +12,7 @@ size = Vector3(3.8652344, 2.7832031, 3.7130127)
 
 [node name="Area3D" type="Area3D" parent="." unique_id=537517962]
 script = ExtResource("1_tovij")
+win_scene_path = "uid://dqofi1wd3mnp2"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=285563982]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5205988, -0.29883575)

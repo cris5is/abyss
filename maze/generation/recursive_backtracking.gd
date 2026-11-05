@@ -39,13 +39,16 @@ static func generate(width: int, height: int) -> MazeData:
 			stack.pop_back()
 			
 	var total_cells = width * height
-	var ink_count = max(1, total_cells)
+	@warning_ignore("integer_division")
+	var ink_count = max(1, total_cells/7)
 	var all_keys = maze.cells.keys()
 	all_keys.shuffle()
 	for i in range(min(ink_count, all_keys.size())):
 		maze.cells[all_keys[i]]["has_ink"] = true
 	LoopAdder.add_loops(maze, width)
 	for cell in all_keys:
+		if cell==Vector2i(maze.width/2,0):
+			continue
 		var valid_walls: Array[int] = []
 		for d_data in maze.DIRECTION_DATA:
 			var dir_bit = d_data["bit"]

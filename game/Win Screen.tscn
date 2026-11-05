@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dqofi1wd3mnp2"]
+
+[ext_resource type="Script" uid="uid://dfr3n2ooullh1" path="res://game/win_screen.gd" id="1_6epe3"]
+[ext_resource type="Texture2D" uid="uid://0tk6cirswe0q" path="res://art/img/menu/win screen/{A8696A6C-539C-428E-B47B-2AB672DF0C5D}.png" id="1_8rac4"]
+
+[node name="WinScreen" type="Node2D" unique_id=626201691]
+script = ExtResource("1_6epe3")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=517025571]
+offset_right = 1366.0
+offset_bottom = 768.0
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=913739048]
+offset_right = 1359.0
+offset_bottom = 763.0
+texture = ExtResource("1_8rac4")
