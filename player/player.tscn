@@ -4,10 +4,47 @@
 [ext_resource type="Script" uid="uid://burpj0fxtryd0" path="res://player/player.gd" id="1_yw30f"]
 [ext_resource type="Script" uid="uid://bbmqnc3p7y0vm" path="res://player/camera_3d.gd" id="2_yw30f"]
 [ext_resource type="PackedScene" uid="uid://6jwwyc1yk1v8" path="res://art/models/candle/candle.glb" id="4_qjkh3"]
+[ext_resource type="Texture2D" uid="uid://cqny2syr7iypv" path="res://art/models/candle/candle_light.png" id="5_boad6"]
 [ext_resource type="PackedScene" uid="uid://bfubdgjdsg5k7" path="res://art/placeholder/book_open.glb" id="5_g6k8r"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(1, 2.3045654, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rgyib"]
+atlas = ExtResource("5_boad6")
+region = Rect2(0, 0, 32, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hg6s5"]
+atlas = ExtResource("5_boad6")
+region = Rect2(32, 0, 32, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8t03j"]
+atlas = ExtResource("5_boad6")
+region = Rect2(64, 0, 32, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ieo8"]
+atlas = ExtResource("5_boad6")
+region = Rect2(96, 0, 32, 54)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rgyib")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hg6s5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8t03j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ieo8")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Player" type="CharacterBody3D" unique_id=416589987 groups=["Player"]]
 script = ExtResource("1_yw30f")
@@ -43,6 +80,13 @@ metadata/_custom_type_script = "uid://suyxcqp51ys7"
 
 [node name="candle" parent="Camera3D/LeftHand" unique_id=1767585396 instance=ExtResource("4_qjkh3")]
 transform = Transform3D(-0.13516462, 0, -0.42922083, 0, 0.45, 0, 0.42922083, 0, -0.13516462, -0.6254257, -0.52739215, -0.5392916)
+
+[node name="light" type="AnimatedSprite3D" parent="Camera3D/LeftHand/candle" unique_id=525412713]
+transform = Transform3D(0.40000007, 0, -3.7252903e-08, 0, 0.4, 0, 3.7252903e-08, 0, 0.40000007, 0, 0.92998147, 0)
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+autoplay = "default"
+frame_progress = 0.007044521
 
 [node name="RightHand" type="Node3D" parent="Camera3D" unique_id=112543955]
 script = ExtResource("1_g1dw6")
