@@ -6,7 +6,7 @@ extends Node3D
 @onready var left_hand : ItemSway = $Camera3D/LeftHand
 @onready var right_hand : ItemSway = $Camera3D/RightHand
 @onready var white_fade_rect: ColorRect=$Effects/Fade
-
+@onready var book_ref: Book=$Camera3D/RightHand/Book
 const CLOSET_ANIM_SCENE = preload("res://player/animations/closet_animation.tscn")
 
 @export var move_duration: float = 0.75 * log(GridUtils.CELL_SIZE) / log(4)

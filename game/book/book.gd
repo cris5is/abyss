@@ -102,7 +102,6 @@ func _update_hover() -> void:
 	if page and hit["pos"] != _hover_pos:
 		_send_motion(page, hit["pos"])
 
-
 func _input(event: InputEvent) -> void:
 	if InputMap.has_action(toggle_action) and event.is_action_pressed(toggle_action):
 		toggle()
@@ -140,7 +139,6 @@ func _input(event: InputEvent) -> void:
 	page.viewport.push_input(ev)
 	get_viewport().set_input_as_handled()
 
-
 func _send_motion(page: BookPage, pos: Vector2) -> void:
 	var ev := InputEventMouseMotion.new()
 	ev.position = pos
@@ -148,7 +146,6 @@ func _send_motion(page: BookPage, pos: Vector2) -> void:
 	ev.button_mask = Input.get_mouse_button_mask()
 	page.viewport.push_input(ev)
 	_hover_pos = pos
-
 
 func _clear_pointer() -> void:
 	if _hover_page != null:
