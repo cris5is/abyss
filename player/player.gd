@@ -64,7 +64,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			toggle_closet_interaction()
 		else:
 			try_move_forward()
-			
 	elif event.is_action_pressed("turn_left"):
 		rotate_player(-1,1)
 	elif event.is_action_pressed("turn_right"):

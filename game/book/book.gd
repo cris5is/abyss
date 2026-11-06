@@ -108,6 +108,7 @@ func _input(event: InputEvent) -> void:
 		toggle()
 		get_viewport().set_input_as_handled()
 		return
+	
 	if is_reading and event.is_action_pressed("ui_cancel"):
 		close_book()
 		get_viewport().set_input_as_handled()

@@ -7,7 +7,7 @@ signal closet_knocked(rel_dir: String)
 enum State { ROAMING, DETECTING, HUNTING, SEARCHING }
 
 const REL_NAMES: Array[String] = ["forward", "right", "back", "left"]
-@export_group("Durate (fallback când lipsește animația)")
+@export_group("Durate")
 @export var step_duration: float = 1.75
 @export var hunt_step_duration: float = 1.25
 @export var hunt_step_cooldown: float = 0.8
@@ -246,7 +246,8 @@ func _step_to(next: Vector2i, anim_name: String, fallback: float) -> void:
 
 func _turn_to_index(target: int) -> void:
 	while _moving:
-		await get_tree().process_frame
+		if is_inside_tree():
+			await get_tree().process_frame
 	_moving = true
 	await _do_turn(target)
 	_moving = false
@@ -324,20 +325,21 @@ func _bit_to_index(bit: int) -> int:
 	return facing
 
 
-## Unde e closet-ul față de direcția în care privește inamicul: forward / left / right.
 func _closet_rel_name() -> String:
 	return REL_NAMES[posmod(_closet_index - facing, 4)]
 
 
 func _check_catch() -> void:
-	if _caught or player.is_hiding:
+	if _caught:
 		return
 
 
 func _catch() -> void:
+	get_tree().change_scene_to_file( "res://game/death_screen.tscn")
 	_caught = true
 	_run_id += 1
 	player_caught.emit()
+	
 
 
 func _play(anim_name: String) -> void:
@@ -345,7 +347,6 @@ func _play(anim_name: String) -> void:
 		anim.play(anim_name)
 		return
 		
-	# --- PROTOTIP FĂRĂ ANIMAȚII DIN BLENDER ---
 	var mesh = $MeshInstance3D as MeshInstance3D
 	if not mesh:
 		return
