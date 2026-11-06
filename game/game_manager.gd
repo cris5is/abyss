@@ -3,6 +3,8 @@ extends Node
 signal ink_changed(amount: int)
 
 var maze_size: int = 10
+var ink_rate: int = 30
+var closet_rate: int = 40
 var book_open: bool = false
 
 var ink: int = 0:

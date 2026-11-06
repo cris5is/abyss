@@ -4,7 +4,7 @@ extends Node3D
 @onready var enemy_debug=$UI/enemy_debug
 @onready var maze_level: MazeBuilder = $MazeLevel
 func _ready() -> void:
-	var maze = RecursiveBacktracker.generate(GameManager.maze_size,GameManager.maze_size)
+	var maze = RecursiveBacktracker.generate(GameManager.maze_size,GameManager.maze_size, GameManager.ink_rate, GameManager.closet_rate)
 	player.setup(maze,Vector2i(GameManager.maze_size/2,GameManager.maze_size/2))
 	enemy.setup(maze,Vector2i(0,0) , player)
 	var question_page := get_tree().get_first_node_in_group("question_page") as QuestionPage

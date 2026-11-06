@@ -1,7 +1,7 @@
 class_name RecursiveBacktracker
 extends RefCounted
 
-static func generate(width: int, height: int) -> MazeData:
+static func generate(width: int, height: int, ink_rate:int, closet_rate:int) -> MazeData:
 	var maze = MazeData.new(width, height)
 	
 	for y in range(height):
@@ -40,7 +40,7 @@ static func generate(width: int, height: int) -> MazeData:
 			
 	var total_cells = width * height
 	@warning_ignore("integer_division")
-	var ink_count = max(1, total_cells/7)
+	var ink_count = max(1, total_cells*ink_rate/100)
 	var all_keys = maze.cells.keys()
 	all_keys.shuffle()
 	for i in range(min(ink_count, all_keys.size())):
@@ -55,7 +55,7 @@ static func generate(width: int, height: int) -> MazeData:
 			if not maze.can_move(cell, dir_bit):
 				valid_walls.append(dir_bit)
 		var closet_dir = 0
-		if not valid_walls.is_empty() and randf() < 0.3:
+		if not valid_walls.is_empty() and randf() < closet_rate/100:
 			closet_dir = valid_walls.pick_random()
 		maze.cells[cell]["closet_dir"] = closet_dir
 	return maze

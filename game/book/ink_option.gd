@@ -16,8 +16,8 @@ const DEFAULTS := {
 @export var uses: int = -1
 
 @export_group("Backdrop")
-@export_range(0.0, 1.0) var ghost_alpha: float = 0.25
-@export_range(0, 8) var ghost_outline: int = 2
+@export_range(0.0, 1.0) var ghost_alpha: float = 0.5
+@export_range(0, 8) var ghost_outline: int = 3
 
 var threshold: float = 0.0
 var spent: bool = false
@@ -86,8 +86,8 @@ func bind(fallback: ShaderMaterial, start_threshold: float) -> void:
 		return
 	var m := source.duplicate() as ShaderMaterial
 	m.set_shader_parameter("hole_threshold", start_threshold)
-	m.set_shader_parameter("outline_thickness", 5)
-	m.set_shader_parameter("outline_color", Color("d49a38ff"))
+	m.set_shader_parameter("outline_thickness", 3)
+	m.set_shader_parameter("outline_color", Color("e4af30ff"))
 	material = m
 	shader_mat = m 
 

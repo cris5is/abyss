@@ -159,7 +159,7 @@ canvas_item_default_texture_filter = 0
 
 [node name="QuestionPage" parent="Camera3D/RightHand/Book/right_page/QuestionPage" index="0" unique_id=474004322 node_paths=PackedStringArray("minimap", "ink_label", "answer_label")]
 ink_material = ExtResource("11_ebec5")
-reveal_duration = 30.0
+reveal_duration = 10.0
 close_steps = 4
 far_steps = 6
 minimap = NodePath("../../../left_page/MinimapPage/Minimap")

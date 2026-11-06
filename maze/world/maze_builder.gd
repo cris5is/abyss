@@ -19,7 +19,7 @@ const INK_SCENE = preload("res://maze/generation/ink_bottle.tscn")  # NEW: adjus
 			generate_in_editor()
 
 func generate_in_editor() -> void:
-	var maze = RecursiveBacktracker.generate(maze_width, maze_height)
+	var maze = RecursiveBacktracker.generate(maze_width, maze_height, GameManager.ink_rate,GameManager.closet_rate)
 	LoopAdder.add_loops(maze, maze_width)
 	maze.print_box_ascii()
 	build_3d_maze(maze)

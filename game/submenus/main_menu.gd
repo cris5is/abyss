@@ -5,8 +5,12 @@ extends Control
 @export var credits_submenu: Control
 @export var tutorial_submenu: Control
 @export var scene_fader: Node
-@onready var size_slider: HSlider = $PlaySubmenu/HSlider
-@onready var value_label: Label = $PlaySubmenu/Index
+@onready var maze_size_slider: HSlider = $PlaySubmenu/TilesSlider
+@onready var maze_value_label: Label = $PlaySubmenu/TilesIndex
+@onready var ink_rate_slider: HSlider = $PlaySubmenu/InkSlider
+@onready var ink_value_label: Label = $PlaySubmenu/InkIndex
+@onready var closet_rate_slider: HSlider = $PlaySubmenu/ClosetSlider
+@onready var closet_value_label: Label = $PlaySubmenu/ClosetIndex
 @onready var credits_desc_label: Label = $CreditsSubmenu/DescriptionLabel
 @onready var credits_name_label: Label = $CreditsSubmenu/NameLabel
 @onready var tutorial_text_label: Label = $TutorialSubmenu/TextLabel
@@ -32,11 +36,19 @@ func _ready() -> void:
 	_setup_panel_materials(credits_submenu)
 	_setup_panel_materials(tutorial_submenu)
 
-	if size_slider and value_label:
-		value_label.text = str(int(size_slider.value))+"x"+str(int(size_slider.value))
-		if not size_slider.value_changed.is_connected(_on_size_slider_value_changed):
-			size_slider.value_changed.connect(_on_size_slider_value_changed)
-
+	if maze_size_slider and maze_value_label:
+		maze_value_label.text = str(int(maze_size_slider.value))+"x"+str(int(maze_size_slider.value))
+		if not maze_size_slider.value_changed.is_connected(_on_maze_size_slider_value_changed):
+			maze_size_slider.value_changed.connect(_on_maze_size_slider_value_changed)
+	if ink_rate_slider and ink_value_label:
+		ink_value_label.text = str(int(ink_rate_slider.value))+"%"
+		if not ink_rate_slider.value_changed.is_connected(_on_ink_rate_slider_value_changed):
+			ink_rate_slider.value_changed.connect(_on_ink_rate_slider_value_changed)
+	if closet_rate_slider and closet_value_label:
+		closet_value_label.text = str(int(closet_rate_slider.value))+"%"
+		if not closet_rate_slider.value_changed.is_connected(_on_closet_rate_slider_value_changed):
+			closet_rate_slider.value_changed.connect(_on_closet_rate_slider_value_changed)
+			
 	_connect_button_safe("MainButtons/Play", _on_play_button_pressed)
 	_connect_button_safe("MainButtons/Credits", _on_credits_button_pressed)
 	_connect_button_safe("MainButtons/Tutorial", _on_tutorial_button_pressed)
@@ -135,18 +147,30 @@ func _on_tutorial_button_pressed() -> void:
 	switch_to_panel(tutorial_submenu)
 func _on_exit_button_pressed() -> void:
 	get_tree().quit()
-func _on_size_slider_value_changed(value: float) -> void:
-	if value_label:
-		value_label.text = str(int(value))+"x"+str(int(value))
+func _on_maze_size_slider_value_changed(value: float) -> void:
+	if maze_value_label:
+		maze_value_label.text = str(int(value))+"x"+str(int(value))
+
+func _on_ink_rate_slider_value_changed(value: float) -> void:
+	if ink_value_label:
+		ink_value_label.text = str(int(value))+"%"
+
+func _on_closet_rate_slider_value_changed(value: float) -> void:
+	if closet_value_label:
+		closet_value_label.text = str(int(value))+"%"
 
 func _on_start_labyrinth_pressed() -> void:
 	if is_transitioning:
 		return
 	is_transitioning = true
 	
-	var labyrinth_size = int(size_slider.value) if size_slider else 10
+	var labyrinth_size = int(maze_size_slider.value) if maze_size_slider else 11
 	GameManager.maze_size = labyrinth_size
-	print("Dimensiune labirint : ", GameManager.maze_size)
+	var ink_spawn_rate = int(ink_rate_slider.value) if ink_rate_slider else 30
+	GameManager.ink_rate = ink_spawn_rate
+	var closet_spawn_rate = int(closet_rate_slider.value) if closet_rate_slider else 40
+	GameManager.closet_rate = closet_spawn_rate
+
 	
 	var tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_method(

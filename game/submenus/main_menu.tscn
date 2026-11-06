@@ -106,7 +106,6 @@ flat = true
 alignment = 0
 
 [node name="PlaySubmenu" type="Control" parent="Main_Menu" unique_id=445579910]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -119,26 +118,101 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("6_7hltw")
 
-[node name="Index" type="Label" parent="Main_Menu/PlaySubmenu" unique_id=14859270]
+[node name="ChooseCloset" type="Label" parent="Main_Menu/PlaySubmenu" unique_id=166779290]
 material = ExtResource("4_xxb0p")
 layout_mode = 0
-offset_left = 20.0
-offset_top = 118.0
-offset_right = 341.0
-offset_bottom = 173.0
+offset_left = 24.214996
+offset_top = 184.0
+offset_right = 352.215
+offset_bottom = 214.0
+theme = ExtResource("5_w81vr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_g4v7s")
+text = "Set closet spawn rate:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChooseInk" type="Label" parent="Main_Menu/PlaySubmenu" unique_id=374384359]
+material = ExtResource("4_xxb0p")
+layout_mode = 0
+offset_left = 23.214996
+offset_top = 65.0
+offset_right = 345.43
+offset_bottom = 95.0
+theme = ExtResource("5_w81vr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_g4v7s")
+text = "Set ink spawn rate:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ClosetIndex" type="Label" parent="Main_Menu/PlaySubmenu" unique_id=1210994969]
+material = ExtResource("4_xxb0p")
+layout_mode = 0
+offset_left = 24.214996
+offset_top = 246.0
+offset_right = 345.215
+offset_bottom = 301.0
+theme = ExtResource("5_w81vr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_g4v7s")
+text = "50%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InkIndex" type="Label" parent="Main_Menu/PlaySubmenu" unique_id=1980634114]
+material = ExtResource("4_xxb0p")
+layout_mode = 0
+offset_left = 24.214996
+offset_top = 129.0
+offset_right = 345.215
+offset_bottom = 184.0
+theme = ExtResource("5_w81vr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_g4v7s")
+text = "50%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TilesIndex" type="Label" parent="Main_Menu/PlaySubmenu" unique_id=14859270]
+material = ExtResource("4_xxb0p")
+layout_mode = 0
+offset_left = 24.214996
+offset_top = 16.0
+offset_right = 345.215
+offset_bottom = 71.0
 theme = ExtResource("5_w81vr")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_g4v7s")
 text = "10x10"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSlider" type="HSlider" parent="Main_Menu/PlaySubmenu" unique_id=637945526]
+[node name="ClosetSlider" type="HSlider" parent="Main_Menu/PlaySubmenu" unique_id=2118108248]
 material = ExtResource("4_xxb0p")
 layout_mode = 0
-offset_left = 37.0
-offset_top = 84.0
-offset_right = 316.0
-offset_bottom = 103.0
+offset_left = 46.214996
+offset_top = 227.0
+offset_right = 325.215
+offset_bottom = 246.0
+mouse_default_cursor_shape = 2
+step = 10.0
+value = 40.0
+rounded = true
+
+[node name="InkSlider" type="HSlider" parent="Main_Menu/PlaySubmenu" unique_id=736992293]
+material = ExtResource("4_xxb0p")
+layout_mode = 0
+offset_left = 46.214996
+offset_top = 110.0
+offset_right = 325.215
+offset_bottom = 129.0
+mouse_default_cursor_shape = 2
+step = 10.0
+value = 30.0
+rounded = true
+
+[node name="TilesSlider" type="HSlider" parent="Main_Menu/PlaySubmenu" unique_id=637945526]
+material = ExtResource("4_xxb0p")
+layout_mode = 0
+offset_left = 46.214996
+offset_right = 325.215
+offset_bottom = 19.0
 mouse_default_cursor_shape = 2
 min_value = 5.0
 max_value = 21.0
@@ -149,10 +223,10 @@ rounded = true
 [node name="Back" type="Button" parent="Main_Menu/PlaySubmenu" unique_id=1520181589]
 material = ExtResource("4_xxb0p")
 layout_mode = 0
-offset_left = 110.0
-offset_top = 250.0
-offset_right = 248.0
-offset_bottom = 297.0
+offset_left = 113.215
+offset_top = 374.0
+offset_right = 251.215
+offset_bottom = 421.0
 mouse_default_cursor_shape = 2
 theme = ExtResource("5_w81vr")
 theme_type_variation = &"FlatButton"
@@ -163,10 +237,10 @@ text = "Back"
 [node name="Start" type="Button" parent="Main_Menu/PlaySubmenu" unique_id=562114922]
 material = ExtResource("4_xxb0p")
 layout_mode = 0
-offset_left = 123.0
-offset_top = 199.0
-offset_right = 236.0
-offset_bottom = 246.0
+offset_left = 126.215
+offset_top = 323.0
+offset_right = 239.215
+offset_bottom = 370.0
 mouse_default_cursor_shape = 2
 theme = ExtResource("5_w81vr")
 theme_type_variation = &"FlatButton"
@@ -178,10 +252,10 @@ text = "Start
 [node name="Choose" type="Label" parent="Main_Menu/PlaySubmenu" unique_id=551202750]
 material = ExtResource("4_xxb0p")
 layout_mode = 0
-offset_left = -38.0
-offset_top = 34.0
-offset_right = 389.0
-offset_bottom = 89.0
+offset_left = 20.214996
+offset_top = -34.0
+offset_right = 342.43
+offset_bottom = -4.0
 theme = ExtResource("5_w81vr")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_g4v7s")
 text = "Choose maze size:"
@@ -284,6 +358,7 @@ autowrap_trim_flags = 0
 clip_text = true
 
 [node name="TutorialSubmenu" type="Control" parent="Main_Menu" unique_id=131914583]
+visible = false
 anchors_preset = 0
 offset_left = 215.0
 offset_top = 70.0
