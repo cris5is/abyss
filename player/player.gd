@@ -1,7 +1,7 @@
 class_name Player
 extends Node3D
 
-@onready var debug_label: Label = $Effects/Label
+@onready var debug_label: Label = $Effects/DebugText
 @onready var camera_3d: CameraLook = $Camera3D
 @onready var left_hand : ItemSway = $Camera3D/LeftHand
 @onready var right_hand : ItemSway = $Camera3D/RightHand

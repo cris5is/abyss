@@ -106,7 +106,6 @@ flat = true
 alignment = 0
 
 [node name="PlaySubmenu" type="Control" parent="Main_Menu" unique_id=445579910]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -273,6 +272,7 @@ color = Color(0, 0, 0, 1)
 script = ExtResource("7_5ff6h")
 
 [node name="CreditsSubmenu" type="Control" parent="Main_Menu" unique_id=1155967907]
+visible = false
 anchors_preset = 0
 offset_left = 215.0
 offset_top = 70.0

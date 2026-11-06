@@ -32,6 +32,7 @@ offset_bottom = 369.0
 grow_horizontal = 0
 
 [node name="enemy_debug" type="Label" parent="UI" unique_id=625979395]
+visible = false
 layout_mode = 0
 offset_left = 996.0
 offset_top = 287.0

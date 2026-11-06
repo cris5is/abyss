@@ -55,7 +55,7 @@ static func generate(width: int, height: int, ink_rate:int, closet_rate:int) -> 
 			if not maze.can_move(cell, dir_bit):
 				valid_walls.append(dir_bit)
 		var closet_dir = 0
-		if not valid_walls.is_empty() and randf() < closet_rate/100:
+		if not valid_walls.is_empty() and randf() < float(closet_rate)/100:
 			closet_dir = valid_walls.pick_random()
 		maze.cells[cell]["closet_dir"] = closet_dir
 	return maze

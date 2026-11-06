@@ -174,7 +174,8 @@ offset_right = 1366.0
 offset_bottom = 768.0
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="Effects" unique_id=604883888]
+[node name="DebugText" type="Label" parent="Effects" unique_id=604883888]
+visible = false
 offset_left = 997.0
 offset_top = 21.0
 offset_right = 1356.0
