@@ -32,7 +32,7 @@ save_debug_png = true
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=177890860]
 material = ExtResource("7_hpffd")
-layout_mode = 0
+layout_mode = 1
 offset_left = 41.0
 offset_top = -142.0
 offset_right = 253.0

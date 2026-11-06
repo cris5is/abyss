@@ -191,5 +191,6 @@ offset_bottom = 768.0
 mouse_filter = 2
 
 [editable path="Camera3D/RightHand/Book/left_page/MinimapPage"]
+[editable path="Camera3D/RightHand/Book/left_page/MinimapPage/Minimap"]
 [editable path="Camera3D/RightHand/Book/right_page/QuestionPage"]
 [editable path="Camera3D/RightHand/Book/right_page/QuestionPage/QuestionPage"]
