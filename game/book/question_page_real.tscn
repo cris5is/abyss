@@ -21,6 +21,7 @@ grow_vertical = 2
 mouse_filter = 1
 mouse_default_cursor_shape = 2
 script = ExtResource("1_6loso")
+ink_material = ExtResource("3_envik")
 
 [node name="Answer" type="Label" parent="." unique_id=1717642012]
 layout_mode = 0

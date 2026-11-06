@@ -1,25 +1,34 @@
 class_name QuestionPage
 extends Control
-
 const DIR_NAMES: Array[String] = ["North", "East", "South", "West"]
 
 @export_group("Look")
-@export var ink_material: ShaderMaterial      # your ink shader material (copied for every text)
-@export var start_threshold: float = 0.08     # hole_threshold of fresh ink
+@export var ink_material: ShaderMaterial
+@export var start_threshold: float = 0.365
 @export var evaporate_time: float = 0.7
-@export var busy_threshold: float = 0.6       # how far an action dissolves while its locator is on the map
+@export var busy_threshold: float = 0.6
+
+@export_group("Answer reveal")
+@export var answer_fade_in: float = 0.3
+@export var answer_hold: float = 1.5
+@export var answer_fade_out: float = 0.4
+@export var notice_hold: float = 1.2
+
 @export_group("Ink-in when the book opens")
 @export var ink_in_on_open: bool = false
 @export var ink_in_time: float = 0.8
 @export var ink_in_stagger: float = 0.08
+
 @export_group("Costs")
 @export var locator_cost: int = 1
 @export var refill_cost: int = 1
 @export var reveal_duration: float = 8.0
+
 @export_group("How close is it? (path steps)")
 @export var very_close_steps: int = 2
-@export var close_steps: int = 5
-@export var far_steps: int = 9
+@export var close_steps: int = 4
+@export var far_steps: int = 7
+
 @export_group("Scene references")
 @export var minimap: Minimap
 @export var ink_label: Label
@@ -29,9 +38,19 @@ var _maze: MazeData
 var _player: Player
 var _enemy: Enemy
 var _options: Array[InkOption] = []
+var _answer_tween: Tween
+var _locked: bool = false
 
 func _ready() -> void:
 	add_to_group("question_page")
+
+	if answer_label:
+		answer_label.modulate.a = 0.0
+		var ink := answer_label.material as ShaderMaterial
+		if ink:
+			ink = ink.duplicate() as ShaderMaterial
+			ink.set_shader_parameter("hole_threshold", 1.0)
+			answer_label.material = ink
 
 	for node in find_children("*", "Control", true, false):
 		if node is InkOption:
@@ -67,12 +86,47 @@ func _update_ink_label(amount: int) -> void:
 	if ink_label:
 		ink_label.text = "Ink: %d" % amount
 
+func _reveal(text: String, hold: float, lock: bool) -> void:
+	if answer_label == null:
+		return
+	if _answer_tween:
+		_answer_tween.kill()
 
+	answer_label.text = text
+	_set_locked(lock)
+
+	var ink := answer_label.material as ShaderMaterial
+	if ink and answer_label.modulate.a < 0.05:
+		ink.set_shader_parameter("hole_threshold", 1.0)  # start fully dissolved
+
+	_answer_tween = create_tween()
+	_answer_tween.tween_property(answer_label, "modulate:a", 1.0, answer_fade_in)
+	if ink:
+		_answer_tween.parallel().tween_method(_set_answer_threshold, 1.0, start_threshold, answer_fade_in)
+	_answer_tween.tween_interval(hold)
+	_answer_tween.tween_property(answer_label, "modulate:a", 0.0, answer_fade_out)
+	if ink:
+		_answer_tween.parallel().tween_method(_set_answer_threshold, start_threshold, 1.0, answer_fade_out)
+	_answer_tween.tween_callback(_set_locked.bind(false))
+
+func _set_answer_threshold(value: float) -> void:
+	var ink := answer_label.material as ShaderMaterial
+	if ink:
+		ink.set_shader_parameter("hole_threshold", value)
+
+func _set_locked(value: bool) -> void:
+	_locked = value
+	for option in _options:
+		option.set_locked(value)
+
+
+## Short feedback message (no lock).
 func _say(text: String) -> void:
-	if answer_label:
-		answer_label.text = text
+	_reveal(text, notice_hold, false)
 
 func _on_option_activated(option: InkOption) -> void:
+	if _locked:
+		return
 	match option.kind:
 		InkOption.Kind.TOP_HALF, InkOption.Kind.LEFT_HALF, InkOption.Kind.FACING, InkOption.Kind.CLOSE:
 			_ask(option)
@@ -86,9 +140,8 @@ func _on_option_activated(option: InkOption) -> void:
 func _ask(option: InkOption) -> void:
 	if option.spent or _maze == null or _player == null:
 		return
-	_say(_answer(option.kind))
+	_reveal(_answer(option.kind), answer_hold, true)
 	option.consume(evaporate_time)
-
 
 func _answer(kind: InkOption.Kind) -> String:
 	match kind:
@@ -117,12 +170,13 @@ func _closeness_answer() -> String:
 		return "..."
 	var steps := path.size() - 1
 	if steps <= very_close_steps:
-		return "<0>"
+		return "<O>"
 	if steps <= close_steps:
 		return "Close"
 	if steps <= far_steps:
-		return "Far"
+		return "Far."
 	return "Don't worry"
+
 
 func _player_cell() -> Vector2i:
 	return GridUtils.world_to_cell(_player.global_position)
@@ -131,7 +185,7 @@ func _try_reveal(option: InkOption, reveal: Callable) -> void:
 	if option.busy or not reveal.is_valid():
 		return
 	if not GameManager.spend_ink(locator_cost):
-		_say("No ink")
+		_say("Not enough ink")
 		option.pulse()
 		return
 
@@ -150,14 +204,13 @@ func _refill(option: InkOption) -> void:
 			used.append(o)
 
 	if used.is_empty():
-		_say("No")
+		_say("Nothing to refill")
 		option.pulse()
 		return
 	if not GameManager.spend_ink(refill_cost):
-		_say("No ink")
+		_say("Not enough ink")
 		option.pulse()
 		return
 
 	for o in used:
 		o.refill(evaporate_time)
-	_say("")

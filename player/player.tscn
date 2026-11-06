@@ -11,7 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://cl63ohp3r6yw3" path="res://game/book/question_page.tscn" id="7_rgyib"]
 [ext_resource type="Script" uid="uid://ciuujvhcsyr02" path="res://game/book/book_page.gd" id="8_2ieo8"]
 [ext_resource type="PackedScene" uid="uid://cnwdla265506b" path="res://game/book/minimap_page.tscn" id="9_yllr7"]
-[ext_resource type="Material" uid="uid://bekhy6tay86i2" path="res://art/shaders/text_ink.tres" id="11_ebec5"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(1, 2.3045654, 1)
@@ -158,9 +157,7 @@ viewport = NodePath("QuestionPage")
 canvas_item_default_texture_filter = 0
 
 [node name="QuestionPage" parent="Camera3D/RightHand/Book/right_page/QuestionPage" index="0" unique_id=474004322 node_paths=PackedStringArray("minimap", "ink_label", "answer_label")]
-ink_material = ExtResource("11_ebec5")
 reveal_duration = 10.0
-close_steps = 4
 far_steps = 6
 minimap = NodePath("../../../left_page/MinimapPage/Minimap")
 ink_label = NodePath("InkLabel")

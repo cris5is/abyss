@@ -21,6 +21,7 @@ const DEFAULTS := {
 
 var threshold: float = 0.0
 var spent: bool = false
+var locked: bool = false
 var busy: bool = false
 var consume_step: int = 0
 
@@ -89,7 +90,25 @@ func bind(fallback: ShaderMaterial, start_threshold: float) -> void:
 	m.set_shader_parameter("outline_thickness", 3)
 	m.set_shader_parameter("outline_color", Color("e4af30ff"))
 	material = m
-	shader_mat = m 
+	shader_mat = m
+
+func set_locked(value: bool) -> void:
+	locked = value
+	_update_interactable()
+	if value:
+		DisplayServer.cursor_set_shape(DisplayServer.CURSOR_ARROW)
+
+func _update_interactable() -> void:
+	var can := not spent and not locked
+	disabled = not can
+	mouse_filter = Control.MOUSE_FILTER_STOP if can else Control.MOUSE_FILTER_IGNORE
+	if not can and material:
+		material.set_shader_parameter("is_hovered", false)
+
+
+func _set_spent(value: bool) -> void:
+	spent = value
+	_update_interactable()
 
 func set_threshold(to: float, time: float) -> void:
 	threshold = to
@@ -106,7 +125,7 @@ func consume(time: float) -> void:
 			steps = [0.365, 0.47, 0.553, 1.0]
 		_:
 			steps = [0.365, 1.0]
-			
+
 	consume_step = mini(consume_step + 1, steps.size() - 1)
 	var target_threshold = steps[consume_step]
 
@@ -114,6 +133,7 @@ func consume(time: float) -> void:
 	_set_spent(target_threshold >= 0.999)
 
 func refill(time: float) -> void:
+	consume_step = 0
 	set_threshold(_base, time)
 	_set_spent(false)
 
@@ -130,14 +150,6 @@ func pulse() -> void:
 	_tween = create_tween()
 	_tween.tween_method(_apply_param, _shown, peak, 0.12)
 	_tween.tween_method(_apply_param, peak, threshold, 0.25)
-
-
-func _set_spent(value: bool) -> void:
-	spent = value
-	disabled = value
-	mouse_filter = Control.MOUSE_FILTER_IGNORE if value else Control.MOUSE_FILTER_STOP
-	if value and material:
-		material.set_shader_parameter("is_hovered", false)
 
 
 func _tween_param(from: float, to: float, time: float, delay: float) -> void:
