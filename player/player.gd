@@ -267,6 +267,7 @@ func _get_target_closet_node() -> Node3D:
 			if child.grid_pos == current_grid_pos and child.dir_bit == current_data["bit"]:
 				return child
 	return null
+	
 func exit_sequence(win_scene_path: String, door_pos: Vector3) -> void:
 	set_physics_process(false)
 	set_process_input(false)

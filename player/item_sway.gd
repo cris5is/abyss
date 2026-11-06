@@ -8,7 +8,7 @@ class_name ItemSway
 
 @export_group("Lower hands")
 @export_range(0.1, 1.0) var bottom_zone: float = 0.25
-@export var lower_distance: float = 0.5
+@export var lower_distance: float = 0.75
 @export var lower_duration: float = 0.25
 @export var hide_distance: float = 0.7
 var _base_rot: Vector3
