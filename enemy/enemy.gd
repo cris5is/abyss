@@ -159,7 +159,8 @@ func _hunt_loop(id: int) -> void:
 			p.pop_front()
 		
 		if p.is_empty():
-			await get_tree().process_frame  
+			if is_inside_tree():
+				await get_tree().process_frame  
 			continue
 			
 		await _step_to(p[0], "run", hunt_step_duration)
