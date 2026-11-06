@@ -3,11 +3,13 @@ extends Node
 signal ink_changed(amount: int)
 
 var maze_size: int = 10
-var ui_open: bool = false
+var book_open: bool = false
+
 var ink: int = 0:
 	set(value):
 		ink = maxi(value, 0)
 		ink_changed.emit(ink)
+
 
 func add_ink(amount: int = 1) -> void:
 	ink += amount
@@ -20,8 +22,7 @@ func spend_ink(cost: int) -> bool:
 
 func reset_run() -> void:
 	ink = 0
-	ui_open = false
-
+	book_open = false
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:

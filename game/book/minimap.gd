@@ -38,6 +38,7 @@ var _camera: Camera3D
 
 
 func _ready() -> void:
+	add_to_group("minimap_page")
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size = area_size

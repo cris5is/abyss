@@ -1,0 +1,185 @@
+[gd_scene format=3 uid="uid://bon2r7duoduib"]
+
+[ext_resource type="Script" uid="uid://dneuboiynhhck" path="res://game/book/question_page.gd" id="1_6loso"]
+[ext_resource type="Theme" uid="uid://bho2pbxger581" path="res://art/fonts/text_font1.tres" id="2_w1yev"]
+[ext_resource type="Material" uid="uid://bekhy6tay86i2" path="res://art/shaders/text_ink.tres" id="3_envik"]
+[ext_resource type="Script" uid="uid://c63b4y5njs6wn" path="res://game/book/ink_option.gd" id="4_ny4nh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ny4nh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tulj5"]
+
+[node name="QuestionPage" type="Control" unique_id=474004322]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -598.0
+offset_bottom = 373.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+script = ExtResource("1_6loso")
+
+[node name="Answer" type="Label" parent="." unique_id=1717642012]
+layout_mode = 0
+offset_left = 194.0
+offset_top = 894.0
+offset_right = 536.0
+offset_bottom = 941.0
+theme = ExtResource("2_w1yev")
+theme_override_font_sizes/font_size = 46
+text = "Answer"
+horizontal_alignment = 1
+
+[node name="InkLabel" type="Label" parent="." unique_id=370428542]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 1041.0
+offset_right = 111.0
+offset_bottom = 1071.0
+theme = ExtResource("2_w1yev")
+theme_override_font_sizes/font_size = 43
+text = "Ink:"
+
+[node name="Actions" type="Control" parent="." unique_id=379456350]
+anchors_preset = 0
+offset_left = 57.0
+offset_top = 646.0
+offset_right = 745.0
+offset_bottom = 936.0
+mouse_filter = 2
+mouse_default_cursor_shape = 2
+
+[node name="A_Refill" type="Button" parent="Actions" unique_id=1017541510]
+material = ExtResource("3_envik")
+layout_mode = 0
+offset_left = 9.0
+offset_top = 137.0
+offset_right = 648.0
+offset_bottom = 184.0
+theme = ExtResource("2_w1yev")
+theme_type_variation = &"FlatButton"
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ny4nh")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_tulj5")
+text = "Refill the questions"
+alignment = 0
+script = ExtResource("4_ny4nh")
+kind = 6
+uses = 1
+
+[node name="A_Gaze" type="Button" parent="Actions" unique_id=673735363]
+material = ExtResource("3_envik")
+layout_mode = 0
+offset_left = 9.0
+offset_top = 69.0
+offset_right = 648.0
+offset_bottom = 116.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_w1yev")
+theme_type_variation = &"FlatButton"
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ny4nh")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_tulj5")
+text = "Show its gaze"
+alignment = 0
+script = ExtResource("4_ny4nh")
+kind = 5
+uses = 1
+
+[node name="A_MyWay" type="Button" parent="Actions" unique_id=1527166033]
+material = ExtResource("3_envik")
+layout_mode = 0
+offset_left = 10.0
+offset_top = 3.0
+offset_right = 649.0
+offset_bottom = 50.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_w1yev")
+theme_type_variation = &"FlatButton"
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ny4nh")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_tulj5")
+text = "Show my way"
+alignment = 0
+script = ExtResource("4_ny4nh")
+kind = 4
+uses = 1
+
+[node name="Questions" type="Control" parent="." unique_id=893935643]
+anchors_preset = 0
+offset_left = 12.0
+offset_top = 101.0
+offset_right = 726.0
+offset_bottom = 563.0
+mouse_filter = 2
+mouse_default_cursor_shape = 2
+
+[node name="Q_Close" type="Button" parent="Questions" unique_id=928203234]
+material = ExtResource("3_envik")
+layout_mode = 0
+offset_left = 51.0
+offset_top = 298.0
+offset_right = 690.0
+offset_bottom = 345.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_w1yev")
+theme_type_variation = &"FlatButton"
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ny4nh")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_tulj5")
+text = "How close is it?"
+alignment = 0
+script = ExtResource("4_ny4nh")
+kind = 3
+uses = 1
+
+[node name="Q_Facing" type="Button" parent="Questions" unique_id=1116786519]
+material = ExtResource("3_envik")
+layout_mode = 0
+offset_left = 50.0
+offset_top = 227.0
+offset_right = 689.0
+offset_bottom = 274.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_w1yev")
+theme_type_variation = &"FlatButton"
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ny4nh")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_tulj5")
+text = "Which way am I facing?"
+alignment = 0
+script = ExtResource("4_ny4nh")
+kind = 2
+uses = 1
+
+[node name="Q_Left" type="Button" parent="Questions" unique_id=2120571477]
+material = ExtResource("3_envik")
+layout_mode = 0
+offset_left = 50.0
+offset_top = 154.0
+offset_right = 689.0
+offset_bottom = 201.00003
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_w1yev")
+theme_type_variation = &"FlatButton"
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ny4nh")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_tulj5")
+text = "Am I in the LEFT half of the map?"
+alignment = 0
+script = ExtResource("4_ny4nh")
+kind = 1
+uses = 3
+
+[node name="Q_Top" type="Button" parent="Questions" unique_id=1116428363]
+material = ExtResource("3_envik")
+layout_mode = 0
+offset_left = 50.0
+offset_top = 84.0
+offset_right = 663.0
+offset_bottom = 131.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_w1yev")
+theme_type_variation = &"FlatButton"
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ny4nh")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_tulj5")
+text = "Am I in the TOP half of the map?"
+alignment = 0
+script = ExtResource("4_ny4nh")
+uses = 3

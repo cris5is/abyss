@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dw0oeihhypy1p"]
+
+[ext_resource type="PackedScene" uid="uid://ck13mtt1nxu7l" path="res://art/models/book/book.glb" id="1_mtakp"]
+
+[node name="book" unique_id=1856419762 instance=ExtResource("1_mtakp")]

@@ -106,6 +106,7 @@ flat = true
 alignment = 0
 
 [node name="PlaySubmenu" type="Control" parent="Main_Menu" unique_id=445579910]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -283,7 +284,6 @@ autowrap_trim_flags = 0
 clip_text = true
 
 [node name="TutorialSubmenu" type="Control" parent="Main_Menu" unique_id=131914583]
-visible = false
 anchors_preset = 0
 offset_left = 215.0
 offset_top = 70.0
@@ -310,17 +310,21 @@ text = "Back
 material = ExtResource("4_xxb0p")
 custom_maximum_size = Vector2(329.05, 647.695)
 layout_mode = 0
-offset_left = 35.0
-offset_top = 46.0
-offset_right = 364.0
-offset_bottom = 403.0
+offset_left = 41.0
+offset_top = 116.0
+offset_right = 370.0
+offset_bottom = 571.0
 theme = ExtResource("5_w81vr")
 theme_override_font_sizes/font_size = 20
-text = "Deplasare și Interacțiune cu dulapurile: W
-Rotire Stânga / Dreapta: A / D
-Interacțiune cu Sticlele de Cernală: Mouse
+text = "W,A,S,D -Movement
+W- Enter and leave closet
+LMB - Interact
+RMB - Toggle Book
+F11- Fullscreen toggle
 
-Ești pierdut într-un labirint. Scopul tău este să evadezi. Folosește dulapurile în caz de pericol. Încearcă să te ferești de cel care te caută. Cartea te va ajuta. Hrănește cu cerneală ecoul nevăzut, lăsând duhul să-ți lumineze pașii printre zidurile labirintului."
+Find the exit as fast as you can. Don't let it see you. If it does, hide. Collect ink bottles to speak with the vessel and guide you through.
+
+Good luck ;) "
 autowrap_mode = 3
 autowrap_trim_flags = 0
 clip_text = true

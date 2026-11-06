@@ -57,7 +57,7 @@ func _process(_delta: float) -> void:
 
 
 func _can_interact() -> bool:
-	if GameManager.ui_open:
+	if GameManager.book_open:
 		return false
 	if _player == null:
 		_player = get_tree().get_first_node_in_group("Player") as Player

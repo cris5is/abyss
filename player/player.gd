@@ -60,17 +60,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	if event.is_action_pressed("move_forward"):
-		if _is_looking_at_valid_closet():
+		if _is_looking_at_valid_closet() and GameManager.book_open==false:
 			toggle_closet_interaction()
 		else:
 			try_move_forward()
 			
 	elif event.is_action_pressed("turn_left"):
-		rotate_player(-1)
+		rotate_player(-1,1)
 	elif event.is_action_pressed("turn_right"):
-		rotate_player(1)
+		rotate_player(1,1)
 	elif event.is_action_pressed("turn_around"):
-		rotate_player(-2)
+		rotate_player(-2,2)
 
 func toggle_closet_interaction() -> void:
 	if not is_hiding:
@@ -194,7 +194,7 @@ func try_move_forward() -> void:
 	current_grid_pos = target_grid_pos
 	is_busy = false
 
-func rotate_player(delta_index: int) -> void:
+func rotate_player(delta_index: int, time_multiplier) -> void:
 	is_busy = true
 	
 	facing_index = (facing_index + delta_index) % 4
@@ -207,7 +207,7 @@ func rotate_player(delta_index: int) -> void:
 	right_hand.play_sway(delta_index, rotation_duration)
 	
 	var tween = create_tween()
-	tween.tween_property(self, "rotation:y", target_rot_y, rotation_duration)\
+	tween.tween_property(self, "rotation:y", target_rot_y, rotation_duration*time_multiplier)\
 		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	await tween.finished
 	

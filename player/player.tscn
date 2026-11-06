@@ -5,8 +5,13 @@
 [ext_resource type="Script" uid="uid://bbmqnc3p7y0vm" path="res://player/camera_3d.gd" id="2_yw30f"]
 [ext_resource type="PackedScene" uid="uid://6jwwyc1yk1v8" path="res://art/models/candle/candle.glb" id="4_qjkh3"]
 [ext_resource type="Texture2D" uid="uid://cqny2syr7iypv" path="res://art/models/candle/candle_light.png" id="5_boad6"]
-[ext_resource type="PackedScene" uid="uid://ck13mtt1nxu7l" path="res://art/models/book/book.glb" id="6_g6k8r"]
+[ext_resource type="PackedScene" uid="uid://dw0oeihhypy1p" path="res://game/book/book.tscn" id="6_hg6s5"]
 [ext_resource type="Shader" uid="uid://cpqdf22w8kckn" path="res://art/shaders/dither.gdshader" id="7_boad6"]
+[ext_resource type="Script" uid="uid://cp0hi6r3g5mm0" path="res://game/book/book.gd" id="7_hg6s5"]
+[ext_resource type="PackedScene" uid="uid://cl63ohp3r6yw3" path="res://game/book/question_page.tscn" id="7_rgyib"]
+[ext_resource type="Script" uid="uid://ciuujvhcsyr02" path="res://game/book/book_page.gd" id="8_2ieo8"]
+[ext_resource type="PackedScene" uid="uid://cnwdla265506b" path="res://game/book/minimap_page.tscn" id="9_yllr7"]
+[ext_resource type="Material" uid="uid://bekhy6tay86i2" path="res://art/shaders/text_ink.tres" id="11_ebec5"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(1, 2.3045654, 1)
@@ -47,6 +52,26 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_yllr7"]
+viewport_path = NodePath("Camera3D/RightHand/Book/left_page/MinimapPage")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2ieo8"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+albedo_texture = SubResource("ViewportTexture_yllr7")
+
+[sub_resource type="QuadMesh" id="QuadMesh_g4v7s"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_57qmd"]
+viewport_path = NodePath("Camera3D/RightHand/Book/right_page/QuestionPage")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g4v7s"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+albedo_texture = SubResource("ViewportTexture_57qmd")
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rgyib"]
 shader = ExtResource("7_boad6")
 shader_parameter/color_levels = 8
@@ -60,12 +85,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2045035, 0)
 shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1734469712]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0032919645, 1.8, -0.0021173954)
 current = true
 fov = 80.0
 script = ExtResource("2_yw30f")
 max_pitch_deg = 13.0
 metadata/_custom_type_script = "uid://bbmqnc3p7y0vm"
+
+[node name="BookReadMarker" type="Marker3D" parent="Camera3D" unique_id=289991931]
+transform = Transform3D(-2.6186897e-09, -1.4851323e-08, -0.345, -0.33975866, 0.059908636, 0, 0.059908636, 0.33975866, -1.508043e-08, 0.027, -0.008, -0.416)
+gizmo_extents = 2.17
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Camera3D" unique_id=214980764]
 light_color = Color(0.9789801, 0.70905817, 1.6942024e-05, 1)
@@ -99,8 +128,46 @@ speed_scale = 1.435
 script = ExtResource("1_g1dw6")
 metadata/_custom_type_script = "uid://suyxcqp51ys7"
 
-[node name="book" parent="Camera3D/RightHand" unique_id=1701248502 instance=ExtResource("6_g6k8r")]
-transform = Transform3D(-0.016926488, -0.04650514, -0.2806702, -0.26781243, 0.097475745, 0, 0.095994875, 0.2637437, -0.049489733, 0.5816544, -0.33296955, -0.48386258)
+[node name="Book" parent="Camera3D/RightHand" unique_id=1856419762 node_paths=PackedStringArray("read_pose") instance=ExtResource("6_hg6s5")]
+transform = Transform3D(-0.020489959, -0.0562957, -0.33975872, -0.32419398, 0.11799696, 0, 0.11620432, 0.31926873, -0.059908636, 0.6144415, -0.340433, -0.6746739)
+script = ExtResource("7_hg6s5")
+read_pose = NodePath("../../BookReadMarker")
+
+[node name="left_page" type="MeshInstance3D" parent="Camera3D/RightHand/Book" unique_id=2072710051 node_paths=PackedStringArray("viewport")]
+transform = Transform3D(-2.9802322e-08, -1.5789999, -2.9802322e-08, -0.050149277, -8.940697e-08, 0.6043251, -1.0608152, 6.7055225e-08, -0.028569058, 0.005074978, 0.1412729, 0.73200023)
+material_override = SubResource("StandardMaterial3D_2ieo8")
+mesh = SubResource("QuadMesh_g4v7s")
+script = ExtResource("8_2ieo8")
+viewport = NodePath("MinimapPage")
+
+[node name="MinimapPage" parent="Camera3D/RightHand/Book/left_page" unique_id=158316066 instance=ExtResource("9_yllr7")]
+canvas_item_default_texture_filter = 0
+physics_object_picking = true
+
+[node name="Minimap" parent="Camera3D/RightHand/Book/left_page/MinimapPage" index="0" unique_id=1763951883]
+save_debug_png = false
+
+[node name="right_page" type="MeshInstance3D" parent="Camera3D/RightHand/Book" unique_id=58116063 node_paths=PackedStringArray("viewport")]
+transform = Transform3D(1.3913724e-07, -1.5789999, -2.7680886e-09, 0.048888743, 2.3064337e-09, 0.6043585, -1.060874, -2.069849e-07, 0.027850943, 0.0009982586, 0.14206457, -0.6965269)
+material_override = SubResource("StandardMaterial3D_g4v7s")
+mesh = SubResource("QuadMesh_g4v7s")
+script = ExtResource("8_2ieo8")
+viewport = NodePath("QuestionPage")
+
+[node name="QuestionPage" parent="Camera3D/RightHand/Book/right_page" unique_id=197234893 instance=ExtResource("7_rgyib")]
+canvas_item_default_texture_filter = 0
+
+[node name="QuestionPage" parent="Camera3D/RightHand/Book/right_page/QuestionPage" index="0" unique_id=474004322 node_paths=PackedStringArray("minimap", "ink_label", "answer_label")]
+ink_material = ExtResource("11_ebec5")
+reveal_duration = 30.0
+close_steps = 4
+far_steps = 6
+minimap = NodePath("../../../left_page/MinimapPage/Minimap")
+ink_label = NodePath("InkLabel")
+answer_label = NodePath("Answer")
+
+[node name="Answer" parent="Camera3D/RightHand/Book/right_page/QuestionPage/QuestionPage" index="0" unique_id=1717642012]
+text = ""
 
 [node name="Effects" type="CanvasLayer" parent="." unique_id=1818873271]
 
@@ -122,3 +189,7 @@ horizontal_alignment = 2
 offset_right = 1366.0
 offset_bottom = 768.0
 mouse_filter = 2
+
+[editable path="Camera3D/RightHand/Book/left_page/MinimapPage"]
+[editable path="Camera3D/RightHand/Book/right_page/QuestionPage"]
+[editable path="Camera3D/RightHand/Book/right_page/QuestionPage/QuestionPage"]

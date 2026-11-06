@@ -43,8 +43,14 @@ horizontal_alignment = 2
 
 [node name="Minimap" parent="UI" unique_id=1763951883 instance=ExtResource("5_5un7r")]
 layout_mode = 0
-offset_right = 768.0
-offset_bottom = 768.0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
 area_size = Vector2(300, 300)
 integer_scale_up = false
 save_debug_png = false

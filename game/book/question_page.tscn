@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cl63ohp3r6yw3"]
+
+[ext_resource type="PackedScene" uid="uid://bon2r7duoduib" path="res://game/book/question_page_real.tscn" id="1_yr1r3"]
+
+[node name="QuestionPage" type="SubViewport" unique_id=197234893]
+transparent_bg = true
+size = Vector2i(768, 1141)
+render_target_update_mode = 4
+
+[node name="QuestionPage" parent="." unique_id=474004322 instance=ExtResource("1_yr1r3")]

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cnwdla265506b"]
+
+[ext_resource type="PackedScene" uid="uid://b6gsjvpq705ut" path="res://game/book/minimap.tscn" id="1_cfw43"]
+
+[node name="MinimapPage" type="SubViewport" unique_id=158316066]
+transparent_bg = true
+size = Vector2i(768, 1141)
+render_target_update_mode = 4
+
+[node name="Minimap" parent="." unique_id=1763951883 instance=ExtResource("1_cfw43")]

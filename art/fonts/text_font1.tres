@@ -43,3 +43,4 @@ Label/font_sizes/font_size = 29
 Label/fonts/font = ExtResource("1_4wof7")
 Label/styles/focus = SubResource("StyleBoxFlat_4wof7")
 Label/styles/normal = SubResource("StyleBoxEmpty_me44q")
+VBoxContainer/constants/separation = 4

@@ -7,20 +7,34 @@
 [ext_resource type="Texture2D" uid="uid://bbowwouk6bjv7" path="res://art/img/book_interface/enemy_locator.png" id="5_igmi4"]
 [ext_resource type="Texture2D" uid="uid://b2lyg58tdq4u2" path="res://art/img/book_interface/exit_2d.png" id="6_35trg"]
 [ext_resource type="Material" uid="uid://bekhy6tay86i2" path="res://art/shaders/text_ink.tres" id="7_hpffd"]
+[ext_resource type="Texture2D" uid="uid://d14a7odct1ag5" path="res://art/img/book_interface/directions.png" id="8_igmi4"]
 
 [node name="Minimap" type="Control" unique_id=1763951883]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 1364.0
-offset_bottom = 1364.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 186.0
+offset_right = -598.0
+offset_bottom = 186.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_7ot5j")
 cell_texture = ExtResource("2_uux3b")
 corridor_texture = ExtResource("3_35trg")
 player_icon = ExtResource("4_hpffd")
 enemy_icon = ExtResource("5_igmi4")
 exit_texture = ExtResource("6_35trg")
-area_size = Vector2(600, 600)
 integer_scale_up = true
-icon_scale_multiplier = 1.5
 map_material = ExtResource("7_hpffd")
 save_debug_png = true
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=177890860]
+material = ExtResource("7_hpffd")
+layout_mode = 0
+offset_left = 41.0
+offset_top = -142.0
+offset_right = 253.0
+offset_bottom = 70.0
+texture = ExtResource("8_igmi4")
