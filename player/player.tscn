@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://hawvt1va251h" path="res://audio/sounds/closet_sound.wav" id="2_yllr7"]
 [ext_resource type="Script" uid="uid://bbmqnc3p7y0vm" path="res://player/camera_3d.gd" id="2_yw30f"]
 [ext_resource type="AudioStream" uid="uid://c3q13f27st7qg" path="res://audio/sounds/walk_sound.wav" id="3_wodsf"]
+[ext_resource type="AudioStream" uid="uid://nrcme5y3gmym" path="res://audio/sounds/blow.mp3" id="4_32hag"]
 [ext_resource type="PackedScene" uid="uid://6jwwyc1yk1v8" path="res://art/models/candle/candle.glb" id="4_qjkh3"]
 [ext_resource type="Texture2D" uid="uid://cqny2syr7iypv" path="res://art/models/candle/candle_light.png" id="5_boad6"]
 [ext_resource type="PackedScene" uid="uid://dw0oeihhypy1p" path="res://game/book/book.tscn" id="6_hg6s5"]
@@ -80,10 +81,13 @@ shader = ExtResource("7_boad6")
 shader_parameter/color_levels = 8
 shader_parameter/dither_strength = 0.3
 
-[node name="Player" type="CharacterBody3D" unique_id=416589987 groups=["Player"]]
+[node name="Player" type="CharacterBody3D" unique_id=416589987 node_paths=PackedStringArray("candle_lights", "candle_flame") groups=["Player"]]
 script = ExtResource("1_yw30f")
 closet_sound = ExtResource("2_yllr7")
 walking = ExtResource("3_wodsf")
+blow_out_sound = ExtResource("4_32hag")
+candle_lights = [NodePath("Camera3D/CandleLight")]
+candle_flame = NodePath("Camera3D/LeftHand/candle/light")
 rotation_duration = 0.15
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1429702979]
@@ -102,7 +106,7 @@ metadata/_custom_type_script = "uid://bbmqnc3p7y0vm"
 transform = Transform3D(-2.6186897e-09, -1.4851323e-08, -0.345, -0.33975866, 0.059908636, 0, 0.059908636, 0.33975866, -1.508043e-08, 0.027, -0.008, -0.416)
 gizmo_extents = 2.17
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Camera3D" unique_id=214980764]
+[node name="CandleLight" type="OmniLight3D" parent="Camera3D" unique_id=214980764]
 light_color = Color(0.9789801, 0.70905817, 1.6942024e-05, 1)
 light_indirect_energy = 2.651
 light_volumetric_fog_energy = 5.123

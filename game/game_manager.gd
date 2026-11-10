@@ -1,7 +1,7 @@
 extends Node
 
 signal ink_changed(amount: int)
-
+var can_toggle_book = true
 var maze_size: int = 10
 var ink_rate: int = 30
 var closet_rate: int = 40
