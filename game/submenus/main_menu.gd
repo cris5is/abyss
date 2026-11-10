@@ -14,7 +14,7 @@ extends Control
 @onready var credits_desc_label: Label = $CreditsSubmenu/DescriptionLabel
 @onready var credits_name_label: Label = $CreditsSubmenu/NameLabel
 @onready var tutorial_text_label: Label = $TutorialSubmenu/TextLabel
-
+@onready var art: AnimatedSprite2D=$Art
 var is_transitioning: bool = false
 var current_active_panel: Control = null
 
@@ -97,7 +97,7 @@ func _setup_panel_materials(panel: Control) -> void:
 			child.material.set_shader_parameter("hole_threshold", 0.4)
 			child.material.set_shader_parameter("outline_thickness", 0.0)
 
-func set_panel_shader_threshold(panel: Control, value: float) -> void:
+func set_panel_shader_threshold(panel, value: float) -> void:
 	if not panel:
 		return
 	if panel.material and panel.material is ShaderMaterial:

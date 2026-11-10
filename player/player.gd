@@ -179,11 +179,11 @@ func try_move_forward() -> void:
 	if camera_3d:
 		var forward_tilt = deg_to_rad(10)
 		var t_cam = create_tween()
-		t_cam.tween_property(camera_3d, "tilt_offset", deg_to_rad(2), move_duration * 0.1)\
+		t_cam.tween_property(camera_3d, "tilt_offset", deg_to_rad(2), move_duration * 0.3)\
 			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		t_cam.tween_property(camera_3d, "tilt_offset", -forward_tilt, move_duration * 0.4)\
 			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		t_cam.tween_property(camera_3d, "tilt_offset", 0.0, move_duration * 0.3)\
+		t_cam.tween_property(camera_3d, "tilt_offset", 0.0, move_duration * 0.1)\
 			.set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN_OUT)
 			
 	var tween = create_tween()
@@ -278,7 +278,7 @@ func exit_sequence(win_scene_path: String, door_pos: Vector3) -> void:
 	
 	tween.tween_property(self, "rotation:y", 0.0, 0.4)
 	
-	var target_pos = Vector3(door_pos.x, global_position.y, door_pos.z - 1.5)
+	var target_pos = Vector3(door_pos.x, global_position.y, door_pos.z - 2.2)
 	tween.tween_property(self, "global_position", target_pos, 0.8)
 	
 	if white_fade_rect:

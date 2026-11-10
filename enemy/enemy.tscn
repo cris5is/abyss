@@ -1,28 +1,30 @@
 [gd_scene format=3 uid="uid://s36p8t7h3rfv"]
 
 [ext_resource type="Script" uid="uid://b1nvkbyitptve" path="res://enemy/enemy.gd" id="1_2mvqj"]
+[ext_resource type="PackedScene" uid="uid://1b8wowdjg1kb" path="res://enemy/enemy_model.tscn" id="2_ofsxj"]
+[ext_resource type="Shader" uid="uid://dcm0wwrq07pl4" path="res://art/shaders/glitch_enemy.gdshader" id="2_ppra6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(1, 1.9370117, 1)
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
-
-[node name="Enemy" type="CharacterBody3D" unique_id=1753545627]
+[node name="Enemy" type="CharacterBody3D" unique_id=1753545627 node_paths=PackedStringArray("hitbox")]
 script = ExtResource("1_2mvqj")
+hitbox = NodePath("Area3D")
+hitbox_radius = 3.5
+shake_strength = 0.025
+glitch_shader = ExtResource("2_ppra6")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=763641372]
+[node name="enemy" parent="." unique_id=286605688 instance=ExtResource("2_ofsxj")]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1620315670]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1969547, -0.3412385)
+light_color = Color(0.63888407, 2.0214916e-06, 4.813075e-07, 1)
+omni_range = 1.168
+omni_attenuation = 0.58
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1712493741]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=763641372]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_g4v7s")
 debug_color = Color(6.0644747e-06, 0.5837941, 0.68323255, 0.41960785)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1330109984]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0443933, 0)
-mesh = SubResource("CapsuleMesh_g4v7s")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1834883211]
-transform = Transform3D(0.305, 0, 0, 0, 0.305, 0, 0, 0, 0.305, 0, 0.49583316, -0.5406362)
-mesh = SubResource("BoxMesh_g4v7s")
-
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1620315670]

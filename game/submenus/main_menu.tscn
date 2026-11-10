@@ -6,6 +6,17 @@
 [ext_resource type="Theme" uid="uid://bho2pbxger581" path="res://art/fonts/text_font1.tres" id="5_w81vr"]
 [ext_resource type="Script" uid="uid://bkeaqpojjttpn" path="res://game/submenus/play_submenu.gd" id="6_7hltw"]
 [ext_resource type="Script" uid="uid://g1dvpn70qh7c" path="res://game/submenus/fade.gd" id="7_5ff6h"]
+[ext_resource type="Texture2D" uid="uid://bol8awlhjh13s" path="res://art/img/menu/menu_art/0001.png" id="7_fairj"]
+[ext_resource type="Shader" uid="uid://dguhrffxtysa8" path="res://art/shaders/ink_better.gdshader" id="7_tfnu3"]
+[ext_resource type="Texture2D" uid="uid://suinrol77xq5" path="res://art/img/menu/menu_art/0009.png" id="8_tfnu3"]
+[ext_resource type="Texture2D" uid="uid://fjyeo34ex217" path="res://art/img/menu/menu_art/0015.png" id="9_qnjvg"]
+[ext_resource type="Texture2D" uid="uid://c3ki2rgp5csyy" path="res://art/img/menu/menu_art/0016.png" id="10_6ob8j"]
+[ext_resource type="Texture2D" uid="uid://ck177yivqhml1" path="res://art/img/menu/menu_art/0028.png" id="11_4akfv"]
+[ext_resource type="Texture2D" uid="uid://cqa511ktnd2f6" path="res://art/img/menu/menu_art/0029.png" id="12_yvuas"]
+[ext_resource type="Texture2D" uid="uid://cwa7e1gt3isaj" path="res://art/img/menu/menu_art/0031.png" id="13_khahd"]
+[ext_resource type="Texture2D" uid="uid://b3v77b3ve1kne" path="res://art/img/menu/menu_art/0077.png" id="14_kpaq8"]
+[ext_resource type="Texture2D" uid="uid://cwnsoc7i4lc74" path="res://art/img/menu/menu_art/0079.png" id="15_3otj1"]
+[ext_resource type="Texture2D" uid="uid://bmo0od7asm11s" path="res://art/img/menu/menu_art/0096.png" id="16_vhb5m"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qvrwf"]
 shader = ExtResource("2_a8r2b")
@@ -22,6 +33,61 @@ load_path = "res://.godot/imported/book_menu.png-e2b759663a72b56aa005ef6174f5c76
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t606k"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g4v7s"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fairj"]
+shader = ExtResource("7_tfnu3")
+shader_parameter/ink_color = Color(0.04, 0.02, 0.01, 1)
+shader_parameter/speed = 0.76
+shader_parameter/scale = 20.0
+shader_parameter/hole_threshold = 0.278000013205
+shader_parameter/hole_softness = 0.11200000532
+shader_parameter/hole_ragged = 0.5
+shader_parameter/bleed_radius = 30.33
+shader_parameter/edge_wobble = 0.21200001007
+shader_parameter/edge_noise_scale = 30.525
+shader_parameter/boil_fps = 10.51
+shader_parameter/fade_width = 0.02400000114
+shader_parameter/stroke_amount = 0.2390000113525
+shader_parameter/stroke_scale = 145.645
+shader_parameter/grain_amount = 0.17600000836
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_fairj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_tfnu3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_qnjvg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_6ob8j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_4akfv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_yvuas")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_khahd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_kpaq8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_3otj1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_vhb5m")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.5
+}]
 
 [node name="MainMenu" type="Node2D" unique_id=1004562367]
 
@@ -403,3 +469,12 @@ Good luck ;) "
 autowrap_mode = 3
 autowrap_trim_flags = 0
 clip_text = true
+
+[node name="Art" type="AnimatedSprite2D" parent="Main_Menu" unique_id=1189932233]
+material = SubResource("ShaderMaterial_fairj")
+position = Vector2(879.99994, 367.00003)
+scale = Vector2(0.36921817, 0.5239584)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.35479698

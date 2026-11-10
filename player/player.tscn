@@ -78,6 +78,7 @@ shader_parameter/dither_strength = 0.3
 
 [node name="Player" type="CharacterBody3D" unique_id=416589987 groups=["Player"]]
 script = ExtResource("1_yw30f")
+rotation_duration = 0.15
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1429702979]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2045035, 0)
@@ -157,7 +158,7 @@ viewport = NodePath("QuestionPage")
 canvas_item_default_texture_filter = 0
 
 [node name="QuestionPage" parent="Camera3D/RightHand/Book/right_page/QuestionPage" index="0" unique_id=474004322 node_paths=PackedStringArray("minimap", "ink_label", "answer_label")]
-reveal_duration = 10.0
+reveal_duration = 12.0
 far_steps = 6
 minimap = NodePath("../../../left_page/MinimapPage/Minimap")
 ink_label = NodePath("InkLabel")
