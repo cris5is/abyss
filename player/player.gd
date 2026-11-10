@@ -87,7 +87,8 @@ func blow_out_candle() -> void:
 	candle_lights.create_tween().tween_property(candle_lights, "light_energy",0.0, 0.12)
 	if candle_flame:
 		candle_flame.hide()
-	ambient_sound.kill()
+	remove_child(ambient_sound)
+	ambient_sound.queue_free()
 	
 
 func toggle_closet_interaction() -> void:
