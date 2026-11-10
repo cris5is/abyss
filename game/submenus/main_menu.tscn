@@ -117,22 +117,23 @@ offset_bottom = 1080.0
 scale = Vector2(0.71, 0.71)
 texture = SubResource("CompressedTexture2D_qvrwf")
 
-[node name="MainButtons" type="VBoxContainer" parent="Main_Menu" unique_id=20701696]
-visible = false
+[node name="MainButtons" type="Control" parent="Main_Menu" unique_id=1070643626]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 250.0
 offset_top = 280.0
-offset_right = 392.0
-offset_bottom = 440.0
+offset_right = 440.0
+offset_bottom = 493.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Play" type="Button" parent="Main_Menu/MainButtons" unique_id=1310495619]
 material = ExtResource("4_xxb0p")
-layout_mode = 2
+layout_mode = 0
+offset_right = 230.0
+offset_bottom = 47.0
 mouse_default_cursor_shape = 2
 theme = ExtResource("5_w81vr")
 theme_type_variation = &"FlatButton"
@@ -143,7 +144,10 @@ alignment = 0
 
 [node name="Tutorial" type="Button" parent="Main_Menu/MainButtons" unique_id=639894808]
 material = ExtResource("4_xxb0p")
-layout_mode = 2
+layout_mode = 0
+offset_top = 51.0
+offset_right = 230.0
+offset_bottom = 98.0
 mouse_default_cursor_shape = 2
 theme = ExtResource("5_w81vr")
 theme_type_variation = &"FlatButton"
@@ -153,7 +157,10 @@ alignment = 0
 
 [node name="Credits" type="Button" parent="Main_Menu/MainButtons" unique_id=940649014]
 material = ExtResource("4_xxb0p")
-layout_mode = 2
+layout_mode = 0
+offset_top = 102.0
+offset_right = 230.0
+offset_bottom = 149.0
 mouse_default_cursor_shape = 2
 theme = ExtResource("5_w81vr")
 theme_type_variation = &"FlatButton"
@@ -163,7 +170,10 @@ alignment = 0
 
 [node name="Exit" type="Button" parent="Main_Menu/MainButtons" unique_id=1966323082]
 material = ExtResource("4_xxb0p")
-layout_mode = 2
+layout_mode = 0
+offset_top = 153.0
+offset_right = 230.0
+offset_bottom = 200.0
 mouse_default_cursor_shape = 2
 theme = ExtResource("5_w81vr")
 theme_type_variation = &"FlatButton"
@@ -171,7 +181,21 @@ text = "Exit"
 flat = true
 alignment = 0
 
+[node name="Title" type="Label" parent="Main_Menu/MainButtons" unique_id=503949021]
+material = ExtResource("4_xxb0p")
+layout_mode = 0
+offset_top = -110.0
+offset_right = 230.0
+offset_bottom = -61.0
+offset_transform_enabled = true
+theme = ExtResource("5_w81vr")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/focus = SubResource("StyleBoxEmpty_g4v7s")
+text = "The Abyss"
+vertical_alignment = 1
+
 [node name="PlaySubmenu" type="Control" parent="Main_Menu" unique_id=445579910]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -183,19 +207,6 @@ offset_bottom = 524.02
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("6_7hltw")
-
-[node name="ChooseCloset" type="Label" parent="Main_Menu/PlaySubmenu" unique_id=166779290]
-material = ExtResource("4_xxb0p")
-layout_mode = 0
-offset_left = 24.214996
-offset_top = 184.0
-offset_right = 352.215
-offset_bottom = 214.0
-theme = ExtResource("5_w81vr")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_g4v7s")
-text = "Set closet spawn rate:"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="ChooseInk" type="Label" parent="Main_Menu/PlaySubmenu" unique_id=374384359]
 material = ExtResource("4_xxb0p")
@@ -472,8 +483,8 @@ clip_text = true
 
 [node name="Art" type="AnimatedSprite2D" parent="Main_Menu" unique_id=1189932233]
 material = SubResource("ShaderMaterial_fairj")
-position = Vector2(879.99994, 367.00003)
-scale = Vector2(0.36921817, 0.5239584)
+position = Vector2(881, 388.00003)
+scale = Vector2(0.36098313, 0.44806567)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"idle"
 autoplay = "idle"

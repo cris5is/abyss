@@ -145,10 +145,8 @@ func _on_credits_button_pressed() -> void:
 
 func _on_tutorial_button_pressed() -> void:
 	switch_to_panel(tutorial_submenu)
-	
 func _on_exit_button_pressed() -> void:
 	get_tree().quit()
-	
 func _on_maze_size_slider_value_changed(value: float) -> void:
 	if maze_value_label:
 		maze_value_label.text = str(int(value))+"x"+str(int(value))
@@ -211,7 +209,6 @@ func update_credits_display() -> void:
 		credits_name_label.text = credits_data[current_credit_index]["name"]
 	if credits_desc_label and credits_data.size() > 0:
 		credits_desc_label.text = credits_data[current_credit_index]["desc"]
-		
 func _connect_button_safe(path: String, callable: Callable) -> void:
 	var btn = get_node_or_null(path)
 	if btn and btn is Button:
