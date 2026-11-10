@@ -82,12 +82,11 @@ shader = ExtResource("7_boad6")
 shader_parameter/color_levels = 8
 shader_parameter/dither_strength = 0.3
 
-[node name="Player" type="CharacterBody3D" unique_id=416589987 node_paths=PackedStringArray("candle_lights", "candle_flame") groups=["Player"]]
+[node name="Player" type="CharacterBody3D" unique_id=416589987 node_paths=PackedStringArray("candle_flame") groups=["Player"]]
 script = ExtResource("1_yw30f")
 closet_sound = ExtResource("2_yllr7")
 walking = ExtResource("3_wodsf")
 blow_out_sound = ExtResource("4_32hag")
-candle_lights = [NodePath("Camera3D/CandleLight")]
 candle_flame = NodePath("Camera3D/LeftHand/candle/light")
 rotation_duration = 0.15
 

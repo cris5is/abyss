@@ -4,6 +4,7 @@
 [ext_resource type="AudioStream" uid="uid://cyaf2m3ne6p2d" path="res://audio/sounds/detection.wav" id="2_p200p"]
 [ext_resource type="Shader" uid="uid://dcm0wwrq07pl4" path="res://art/shaders/glitch_enemy.gdshader" id="2_ppra6"]
 [ext_resource type="AudioStream" uid="uid://cn60pap8k5iih" path="res://audio/sounds/hunt.wav" id="3_pmsee"]
+[ext_resource type="AudioStream" uid="uid://hawvt1va251h" path="res://audio/sounds/closet_sound.wav" id="4_1wwld"]
 [ext_resource type="PackedScene" uid="uid://xqibvqtkmecd" path="res://art/models/enemy/enemy.glb" id="5_pmsee"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
@@ -11,8 +12,10 @@ size = Vector3(1, 1.9370117, 1)
 
 [node name="Enemy" type="CharacterBody3D" unique_id=1753545627 node_paths=PackedStringArray("hitbox")]
 script = ExtResource("1_2mvqj")
-detect_scream = ExtResource("2_p200p")
+roam_scream = ExtResource("3_pmsee")
+detection_sound = ExtResource("2_p200p")
 hunt_loop = ExtResource("3_pmsee")
+closet_sound = ExtResource("4_1wwld")
 hitbox = NodePath("Area3D")
 hitbox_radius = 3.5
 shake_strength = 0.025

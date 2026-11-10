@@ -6,13 +6,12 @@ extends Node3D
 @onready var right_hand : ItemSway = $Camera3D/RightHand
 @onready var white_fade_rect: ColorRect = $Effects/Fade
 @onready var book_ref: Book = $Camera3D/RightHand/Book
-
+@onready var candle_lights: OmniLight3D= $Camera3D/CandleLight
+@onready var ambient_sound: AudioStreamPlayer3D=$AudioStreamPlayer3D
 const CLOSET_ANIM_SCENE = preload("res://player/animations/closet_animation.tscn")
-
 @export var closet_sound: AudioStream
 @export var walking: AudioStream
 @export var blow_out_sound: AudioStream
-@export var candle_lights: Array[Light3D] = []
 @export var candle_flame: Node3D
 @export var move_duration: float = 0.75 * log(GridUtils.CELL_SIZE) / log(4)
 @export var rotation_duration: float = 0.3
@@ -85,11 +84,11 @@ func blow_out_candle() -> void:
 	right_hand.tween_hide(0.3).finished.connect(func():
 				right_hand.hide())
 	AudioManager.play(blow_out_sound,0.0, Vector2i.ONE, 0.12)
-	for light in candle_lights:
-		if is_instance_valid(light):
-			create_tween().tween_property(light, "light_energy", 0.0, 0.12)
+	candle_lights.create_tween().tween_property(candle_lights, "light_energy",0.0, 0.12)
 	if candle_flame:
 		candle_flame.hide()
+	ambient_sound.kill()
+	
 
 func toggle_closet_interaction() -> void:
 	if not is_hiding:

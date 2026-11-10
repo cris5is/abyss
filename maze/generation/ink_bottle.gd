@@ -1,6 +1,6 @@
 class_name InkBottle
 extends Area3D
-
+@onready var bottle_sound: AudioStream=preload("res://audio/sounds/bottle_pickup.mp3")
 const OUTLINE_COLOR := Color(0.85, 0.65, 0.2, 1.0)
 const OUTLINE_THICKNESS := 0.03
 
@@ -28,7 +28,7 @@ void fragment() {
 	ALBEDO = outline_color.rgb;
 }
 """
-
+@export var bottle_pickup: AudioStream
 @export var amount: int = 1
 static var _active_count: int = 0
 static var _outline_material: ShaderMaterial
@@ -88,6 +88,7 @@ func _on_input_event(_camera: Camera3D, event: InputEvent, _pos: Vector3, _norma
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		GameManager.add_ink(amount)
+		AudioManager.play(bottle_sound, 0.0,Vector2(0.9,1.1),0.23)
 		queue_free()
 
 static func _get_outline_material() -> ShaderMaterial:
