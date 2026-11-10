@@ -5,7 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://hawvt1va251h" path="res://audio/sounds/closet_sound.wav" id="2_yllr7"]
 [ext_resource type="Script" uid="uid://bbmqnc3p7y0vm" path="res://player/camera_3d.gd" id="2_yw30f"]
 [ext_resource type="AudioStream" uid="uid://c3q13f27st7qg" path="res://audio/sounds/walk_sound.wav" id="3_wodsf"]
-[ext_resource type="AudioStream" uid="uid://nrcme5y3gmym" path="res://audio/sounds/blow.mp3" id="4_32hag"]
+[ext_resource type="AudioStream" uid="uid://b403m3xjf6hwm" path="res://audio/sounds/candle_blow.mp3" id="4_32hag"]
 [ext_resource type="PackedScene" uid="uid://6jwwyc1yk1v8" path="res://art/models/candle/candle.glb" id="4_qjkh3"]
 [ext_resource type="Texture2D" uid="uid://cqny2syr7iypv" path="res://art/models/candle/candle_light.png" id="5_boad6"]
 [ext_resource type="PackedScene" uid="uid://dw0oeihhypy1p" path="res://game/book/book.tscn" id="6_hg6s5"]

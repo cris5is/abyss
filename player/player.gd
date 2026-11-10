@@ -59,7 +59,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	update_debug_hud()
+	pass
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -246,40 +246,6 @@ func rotate_player(delta_index: int, time_multiplier) -> void:
 
 	rotation.y = wrapf(rotation.y, -PI, PI)
 	is_busy = false
-
-
-func update_debug_hud() -> void:
-	if not debug_label:
-		return
-
-	var current_data = maze_data_ref.DIRECTION_DATA[facing_index]
-	var next_pos = current_grid_pos + current_data["dir"]
-
-	var text = "Grid Pos: %s\n" % str(current_grid_pos)
-	text += "Facing: %s (Index: %d)\n" % [current_data["name"], facing_index]
-	text += "Next Cell: %s\n" % str(next_pos)
-	text += "World Pos: (%.1f, %.1f, %.1f)\n" % [global_position.x, global_position.y, global_position.z]
-
-	var wall_status = "liber"
-	var looking_at_closet = "NU"
-
-	if maze_data_ref:
-		var allowed = maze_data_ref.can_move(current_grid_pos, current_data["bit"])
-
-		if not allowed:
-			wall_status = "perete"
-
-			var closet_current = maze_data_ref.get_closet_dir(current_grid_pos)
-			var closet_next = maze_data_ref.get_closet_dir(next_pos)
-
-			if closet_current == current_data["bit"] or closet_next == current_data["opp"]:
-				looking_at_closet = "DA (Dulap găsit!)"
-
-	text += "ce ii inainte: %s\n" % wall_status
-	text += "Te uiți la dulap: %s\n" % looking_at_closet
-	text += "Is Hiding: %s\n" % ("DA" if is_hiding else "NU")
-	text += "Ink Counter: %s" % str(GameManager.ink)
-	debug_label.text = text
 
 
 func _is_looking_at_valid_closet() -> bool:
