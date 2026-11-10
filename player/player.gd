@@ -7,8 +7,10 @@ extends Node3D
 @onready var right_hand : ItemSway = $Camera3D/RightHand
 @onready var white_fade_rect: ColorRect=$Effects/Fade
 @onready var book_ref: Book=$Camera3D/RightHand/Book
-const CLOSET_ANIM_SCENE = preload("res://player/animations/closet_animation.tscn")
 
+const CLOSET_ANIM_SCENE = preload("res://player/animations/closet_animation.tscn")
+@export var closet_sound:AudioStream
+@export var walking:AudioStream
 @export var move_duration: float = 0.75 * log(GridUtils.CELL_SIZE) / log(4)
 @export var rotation_duration: float = 0.3
 var rng = RandomNumberGenerator.new()
@@ -83,6 +85,7 @@ func toggle_closet_interaction() -> void:
 				right_hand.hide())
 			
 			active_closet.play_interact_animation()
+			AudioManager.play(closet_sound,0.0,Vector2i(1.8,1.8),0.29)
 			
 			active_anim_instance = CLOSET_ANIM_SCENE.instantiate()
 			if active_anim_instance:
@@ -113,6 +116,7 @@ func toggle_closet_interaction() -> void:
 		if active_closet:
 			is_busy = true
 			active_closet.play_interact_animation()
+			AudioManager.play(closet_sound,0.0,Vector2i(1.8,1.8),0.29)
 			
 			if active_anim_instance:
 				var anim_player = active_anim_instance.find_child("AnimationPlayer", true, false) as AnimationPlayer
@@ -175,7 +179,7 @@ func try_move_forward() -> void:
 	var target_world_pos = GridUtils.cell_to_world(target_grid_pos, global_position.y)
 	left_hand.play_bob(move_duration)
 	right_hand.play_bob(move_duration)
-
+	AudioManager.play(walking,0.0,Vector2i(1.8,1.8),0.28)
 	if camera_3d:
 		var forward_tilt = deg_to_rad(10)
 		var t_cam = create_tween()

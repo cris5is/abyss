@@ -1,6 +1,5 @@
 extends Node
-
-func play(stream: AudioStream, volume_db: float = 0.0, pitch_range: Vector2 = Vector2.ONE,
+func play(stream: AudioStream, volume_db: float = 0.0, pitch_range: Vector2 = Vector2.ONE,offset:float=0.0,
 		bus: StringName = &"Master") -> AudioStreamPlayer:
 	if stream == null:
 		return null
@@ -11,11 +10,11 @@ func play(stream: AudioStream, volume_db: float = 0.0, pitch_range: Vector2 = Ve
 	player.bus = bus
 	add_child(player)
 	player.finished.connect(player.queue_free)
-	player.play()
+	player.play(offset)
 	return player
 
 func play_3d(stream: AudioStream, world_position: Vector3, volume_db: float = 0.0,
-		pitch_range: Vector2 = Vector2.ONE, unit_size: float = 12.0, max_distance: float = 80.0,
+		pitch_range: Vector2 = Vector2.ONE,offset:float=0.0, unit_size: float = 12.0, max_distance: float = 80.0,
 		bus: StringName = &"Master") -> AudioStreamPlayer3D:
 	if stream == null:
 		return null
@@ -29,5 +28,5 @@ func play_3d(stream: AudioStream, world_position: Vector3, volume_db: float = 0.
 	add_child(player)
 	player.global_position = world_position
 	player.finished.connect(player.queue_free)
-	player.play()
+	player.play(offset)
 	return player

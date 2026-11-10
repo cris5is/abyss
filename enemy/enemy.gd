@@ -1,11 +1,19 @@
 class_name Enemy
 extends Node3D
+## ROAMING: wanders around the player. HUNTING: starts the instant he sees you.
+## CLOSET: you hid while he was hunting: he vanishes, then shows up at the closet and either
+## jumpscares you (he saw you enter) or does the counter attack (he did not) and leaves.
+## He ALWAYS faces the player. He is caught-by-touch: his Hitbox (Area3D) overlapping the player's.
+## The only looping animation is idle: walking and running are the same idle, moved by code.
 
 signal player_caught
 signal closet_counter_started
 
 enum State { ROAMING, HUNTING, CLOSET }
 
+# Glitch overlay drawn on top of the model (material_overlay): bands of the model slide sideways
+# and the model gets a chromatic aberration (red / blue pushed apart).
+# Another look? Assign your own Shader to `glitch_shader` (it needs an `intensity` uniform, 0..1).
 const GLITCH_SHADER_CODE := """
 shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never;
@@ -52,19 +60,19 @@ void fragment() {
 @export var anim_closet_opening: StringName = &"closet_opening"     # he saw you enter: opens the closet, then the normal jumpscare
 
 @export_group("Timing")
-@export var step_duration: float = 1.75        # roaming: seconds per cell
-@export var hunt_step_duration: float = 1.25   # hunting: seconds per cell
-@export var hunt_step_cooldown: float = 0.8    # pause between hunting steps
-@export var jumpscare_time: float = 1.5        # used only while the animation is missing
-@export var closet_jumpscare_time: float = 1.5
+@export var step_duration: float = 1.75
+@export var hunt_step_duration: float = 1.25
+@export var hunt_step_cooldown: float = 0.8
+@export var jumpscare_time: float = 0.0
+@export var closet_jumpscare_time: float = 0.0
 @export var closet_counter_time: float = 2.5
 
 @export_group("Vision")
-@export var lose_sight_time: float = 10.0      # hunting: seconds without seeing you before he gives up
+@export var lose_sight_time: float = 10.0
 
-@export_group("Roaming (around the player)")
-@export var roam_min_radius: int = 2                          # never closer than this to you (cells)
-@export_range(0.05, 1.0) var roam_radius_ratio: float = 0.3   # radius = maze size * ratio
+@export_group("Random walking")
+@export var roam_min_radius: int = 2
+@export_range(0.05, 1.0) var roam_radius_ratio: float = 0.3
 @export var roam_steps_before_repick: int = 6                 # long walks pick a new target now and then
 @export var roam_pause: float = 1.0
 
@@ -136,8 +144,8 @@ var _fx_tween: Tween
 var _shake_tween: Tween
 var _move_tween: Tween
 
-var _voice: AudioStreamPlayer3D
-var _loop_voice: AudioStreamPlayer3D
+var _voice: AudioStreamPlayer3D       # one-shot screams (roaming, detect, counter attack)
+var _loop_voice: AudioStreamPlayer3D  # the hunting loop
 var _scream_timer: float = 0.0
 
 
@@ -148,6 +156,8 @@ func _ready() -> void:
 	_setup_hitbox()
 	_setup_audio()
 
+	# the red light: use a child called RedLight if you made one, otherwise create it.
+	# It exists from the start (energy 0), so nothing is created in the middle of the first chase.
 	_red_light = get_node_or_null("RedLight") as Light3D
 	if _red_light == null:
 		var light := OmniLight3D.new()
@@ -159,9 +169,12 @@ func _ready() -> void:
 		_red_light = light
 	_red_light.light_energy = 0.0
 
+	# The glitch overlay stays on the meshes from the start (intensity 0 = invisible), so the engine
+	# prepares it while the level loads. Only the intensity changes during the chase.
 	_ensure_glitch_material()
 	for m in _meshes:
 		m.material_overlay = _glitch_mat
+
 
 func setup(p_maze: MazeData, start_cell: Vector2i, p_player) -> void:
 	maze = p_maze
@@ -382,16 +395,21 @@ func _closet_sequence(id: int) -> void:
 	else:
 		await _closet_unseen(id)
 
+
+## He saw you go in: he shows up, opens the closet, then the normal jumpscare plays.
 func _closet_seen(id: int) -> void:
 	visible = true
 	_set_effects(true)
-	closet_counter_started.emit(_closet_cell)
+	closet_counter_started.emit(_closet_cell)  # e.g. for the closet door to open
 	_play_once(anim_closet_opening)
 	await _wait(_anim_length(anim_closet_opening, closet_counter_time))
 	if id != _run_id:
 		return
-	_start_jumpscare()
+	_start_jumpscare()  # the same jumpscare as in the open: sound, animation, death scene
 
+
+## He did not: he stays INVISIBLE, makes his sound at the closet, teleports away, and you can leave.
+## You never see whether he "attacked" or not, you only hear it.
 func _closet_unseen(id: int) -> void:
 	closet_counter_started.emit()
 	_say(counter_sound)
@@ -400,20 +418,26 @@ func _closet_unseen(id: int) -> void:
 		return
 	_teleport_away()
 	player.hide_locked = false
-	_enter_state(State.ROAMING)
+	_enter_state(State.ROAMING)  # visible again, far away
 
+
+## You stay locked in until the sound is over (its length, or the fallback if it has none).
 func _counter_duration() -> float:
 	if counter_sound and counter_sound.get_length() > 0.1:
 		return counter_sound.get_length()
 	return closet_counter_time
 
+
+## In front of the hidden player, looking at the closet (= at you). Visibility is decided by the caller.
 func _place_at_closet() -> void:
 	cell = _closet_cell
-	var wall := Vector3(_closet_dir.x, 0.0, _closet_dir.y)
+	var wall := Vector3(_closet_dir.x, 0.0, _closet_dir.y)  # world direction of the closet wall
 	var p := player.global_position
 	global_position = Vector3(p.x, global_position.y, p.z) - wall * closet_stand_distance
 	rotation.y = _yaw_to(p)
 
+
+## After the counter attack: far away, preferably out of your line of sight.
 func _teleport_away() -> void:
 	var pc: Vector2i = player.current_grid_pos
 	var far: Array[Vector2i] = []
@@ -439,20 +463,26 @@ func _teleport_away() -> void:
 	global_position = GridUtils.cell_to_world(cell, global_position.y)
 	_last_known = cell
 
+
+# ------------------------------------------------------------------
+# Jumpscare in the open
+# ------------------------------------------------------------------
 func _start_jumpscare() -> void:
 	if _caught:
 		return
 	_caught = true
-	_run_id += 1
+	_run_id += 1  # stops every loop
 	if _move_tween:
 		_move_tween.kill()
 	_moving = false
-	player.is_busy = true
+	player.is_busy = true  # no more input
+
 	_stop_hunt_loop()
 	AudioManager.play(jumpscare_sound)
 	_play_once(anim_jumpscare)
 	await _wait(_anim_length(anim_jumpscare, jumpscare_time))
 	_catch()
+
 
 func _catch() -> void:
 	_caught = true
@@ -460,6 +490,10 @@ func _catch() -> void:
 	player_caught.emit()
 	get_tree().change_scene_to_file(death_scene_path)
 
+
+# ------------------------------------------------------------------
+# Hunt reaction: red light, glitch, screen shake
+# ------------------------------------------------------------------
 func _set_effects(on: bool) -> void:
 	if on == _effects_on:
 		return
@@ -475,6 +509,7 @@ func _set_effects(on: bool) -> void:
 		_fx_tween.tween_property(_red_light, "light_energy", 0.0, glitch_fade_out)
 		_fx_tween.tween_method(_set_glitch_intensity, _glitch_value, 0.0, glitch_fade_out)
 
+
 func _ensure_glitch_material() -> void:
 	if _glitch_mat:
 		return
@@ -486,17 +521,21 @@ func _ensure_glitch_material() -> void:
 	_glitch_mat.shader = sh
 	_glitch_mat.set_shader_parameter("intensity", 0.0)
 
+
 func _set_glitch_intensity(value: float) -> void:
 	_glitch_value = value
 	_glitch_mat.set_shader_parameter("intensity", value)
 
+
+## Draws the glitch shader once, invisibly, right in front of the camera. That compiles it and
+## creates the screen-copy buffer it needs now, instead of in the middle of the first chase.
 func _prewarm_glitch() -> void:
 	var cam: Camera3D = player.camera_3d if player else null
 	if cam == null:
 		return
 	var dummy := MeshInstance3D.new()
 	dummy.mesh = QuadMesh.new()
-	dummy.material_override = _glitch_mat
+	dummy.material_override = _glitch_mat  # intensity is 0: it draws nothing you can see
 	dummy.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	dummy.position = Vector3(0.0, 0.0, -1.0)
 	dummy.scale = Vector3.ONE * 0.05
@@ -505,6 +544,9 @@ func _prewarm_glitch() -> void:
 		await get_tree().process_frame
 	dummy.queue_free()
 
+
+## Shakes the whole view (the hands too) by moving the camera frustum, so it never
+## fights CameraLook, which owns the camera rotation.
 func _screen_shake(duration: float, strength: float) -> void:
 	var cam: Camera3D = player.camera_3d if player else null
 	if cam == null:
@@ -515,21 +557,30 @@ func _screen_shake(duration: float, strength: float) -> void:
 	_shake_tween.tween_method(_shake_step.bind(cam, strength), 0.0, 1.0, duration)
 	_shake_tween.tween_callback(_shake_reset.bind(cam))
 
+
 func _shake_step(progress: float, cam: Camera3D, strength: float) -> void:
 	var s := strength * (1.0 - progress)  # fades out
 	cam.h_offset = randf_range(-s, s)
 	cam.v_offset = randf_range(-s, s)
 
+
 func _shake_reset(cam: Camera3D) -> void:
 	cam.h_offset = 0.0
 	cam.v_offset = 0.0
 
+
+# ------------------------------------------------------------------
+# Movement (the model never turns and has no walk animation: idle, moved by code)
+# ------------------------------------------------------------------
+## Path to `dest` WITHOUT the start cell (works whether find_path includes it or not).
 func _path_to(dest: Vector2i) -> Array[Vector2i]:
 	var p: Array[Vector2i] = EnemyPathfinding.find_path(cell, dest, maze)
 	if not p.is_empty() and p[0] == cell:
 		p.pop_front()
 	return p
 
+
+## Roaming: walks the A* path to dest (at most max_steps cells). false if a state change interrupted it.
 func _walk(dest: Vector2i, id: int, max_steps: int = -1) -> bool:
 	var path := _path_to(dest)
 	if max_steps > 0 and path.size() > max_steps:
@@ -546,6 +597,7 @@ func _walk(dest: Vector2i, id: int, max_steps: int = -1) -> bool:
 			return false
 	return id == _run_id
 
+
 func _step_to(next: Vector2i, duration: float) -> void:
 	while _moving:
 		await get_tree().process_frame
@@ -558,11 +610,19 @@ func _step_to(next: Vector2i, duration: float) -> void:
 	await _move_tween.finished
 	_moving = false
 
+
+# ------------------------------------------------------------------
+# Utilities
+# ------------------------------------------------------------------
+# ------------------------------------------------------------------
+# Audio: his 3D voices follow him, so sounds pan and fade with his position
+# ------------------------------------------------------------------
 func _setup_audio() -> void:
 	_voice = _make_voice()
 	_loop_voice = _make_voice()
 	_loop_voice.finished.connect(_on_hunt_loop_finished)
 	_scream_timer = randf_range(roam_scream_min, roam_scream_max)
+
 
 func _make_voice() -> AudioStreamPlayer3D:
 	var voice := AudioStreamPlayer3D.new()
@@ -571,11 +631,13 @@ func _make_voice() -> AudioStreamPlayer3D:
 	add_child(voice)
 	return voice
 
+
 func _say(stream: AudioStream) -> void:
 	if stream == null:
 		return
 	_voice.stream = stream
 	_voice.play()
+
 
 func _start_hunt_loop() -> void:
 	if hunt_loop == null:
@@ -583,16 +645,21 @@ func _start_hunt_loop() -> void:
 	_loop_voice.stream = hunt_loop
 	_loop_voice.play()
 
+
 func _stop_hunt_loop() -> void:
 	if _loop_voice:
 		_loop_voice.stop()
 
+
+## Keeps the chase sound going even if the audio file itself is not set to loop.
 func _on_hunt_loop_finished() -> void:
 	if state == State.HUNTING and not _caught:
 		_loop_voice.play()
 
+
 func _player_cell() -> Vector2i:
 	return GridUtils.world_to_cell(player.global_position)
+
 
 func _random_cell_in_ring(center: Vector2i, min_r: int, max_r: int) -> Vector2i:
 	var candidates: Array[Vector2i] = []
@@ -607,25 +674,32 @@ func _random_cell_in_ring(center: Vector2i, min_r: int, max_r: int) -> Vector2i:
 		return center
 	return candidates.pick_random()
 
+
 func _bit_to_dir(bit: int) -> Vector2i:
 	for entry in MazeData.DIRECTION_DATA:
 		if entry["bit"] == bit:
 			return entry["dir"]
 	return Vector2i.ZERO
 
+
+## The idle loop: only (re)started if it is not already running, so it never restarts mid-loop.
 func _play_loop(anim_name: StringName) -> void:
 	if anim and anim.has_animation(anim_name):
 		if not anim.is_playing() or anim.current_animation != anim_name:
 			anim.play(anim_name)
 
+
+## A one-shot (jumpscare, closet animations): always from the start.
 func _play_once(anim_name: StringName) -> void:
 	if anim and anim.has_animation(anim_name):
 		anim.play(anim_name)
+
 
 func _anim_length(anim_name: StringName, fallback: float) -> float:
 	if anim and anim.has_animation(anim_name):
 		return anim.get_animation(anim_name).length
 	return fallback
+
 
 func _wait(seconds: float) -> void:
 	await get_tree().create_timer(maxf(seconds, 0.0)).timeout

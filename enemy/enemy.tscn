@@ -1,20 +1,24 @@
 [gd_scene format=3 uid="uid://s36p8t7h3rfv"]
 
 [ext_resource type="Script" uid="uid://b1nvkbyitptve" path="res://enemy/enemy.gd" id="1_2mvqj"]
-[ext_resource type="PackedScene" uid="uid://1b8wowdjg1kb" path="res://enemy/enemy_model.tscn" id="2_ofsxj"]
+[ext_resource type="AudioStream" uid="uid://cyaf2m3ne6p2d" path="res://audio/sounds/detection.wav" id="2_p200p"]
 [ext_resource type="Shader" uid="uid://dcm0wwrq07pl4" path="res://art/shaders/glitch_enemy.gdshader" id="2_ppra6"]
+[ext_resource type="AudioStream" uid="uid://cn60pap8k5iih" path="res://audio/sounds/hunt.wav" id="3_pmsee"]
+[ext_resource type="PackedScene" uid="uid://xqibvqtkmecd" path="res://art/models/enemy/enemy.glb" id="5_pmsee"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(1, 1.9370117, 1)
 
 [node name="Enemy" type="CharacterBody3D" unique_id=1753545627 node_paths=PackedStringArray("hitbox")]
 script = ExtResource("1_2mvqj")
+detect_scream = ExtResource("2_p200p")
+hunt_loop = ExtResource("3_pmsee")
 hitbox = NodePath("Area3D")
 hitbox_radius = 3.5
 shake_strength = 0.025
 glitch_shader = ExtResource("2_ppra6")
 
-[node name="enemy" parent="." unique_id=286605688 instance=ExtResource("2_ofsxj")]
+[node name="enemy" parent="." unique_id=724814967 instance=ExtResource("5_pmsee")]
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1620315670]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1969547, -0.3412385)

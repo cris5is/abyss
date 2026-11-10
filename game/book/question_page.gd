@@ -1,7 +1,8 @@
 class_name QuestionPage
 extends Control
 const DIR_NAMES: Array[String] = ["North", "East", "South", "West"]
-
+@export_group("Sounds")
+@export var evaporate_sound: AudioStream 
 @export_group("Look")
 @export var ink_material: ShaderMaterial
 @export var start_threshold: float = 0.365
@@ -141,6 +142,7 @@ func _ask(option: InkOption) -> void:
 	if option.spent or _maze == null or _player == null:
 		return
 	_reveal(_answer(option.kind), answer_hold, true)
+	AudioManager.play(evaporate_sound, -3, Vector2(0.8, 1.1))
 	option.consume(evaporate_time)
 
 func _answer(kind: InkOption.Kind) -> String:
@@ -190,6 +192,7 @@ func _try_reveal(option: InkOption, reveal: Callable) -> void:
 		return
 
 	reveal.call(reveal_duration)
+	AudioManager.play(evaporate_sound, -3, Vector2(0.8, 1.1))
 	option.busy = true
 	option.set_threshold(busy_threshold, evaporate_time)
 	await get_tree().create_timer(reveal_duration).timeout

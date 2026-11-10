@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://suyxcqp51ys7" path="res://player/item_sway.gd" id="1_g1dw6"]
 [ext_resource type="Script" uid="uid://burpj0fxtryd0" path="res://player/player.gd" id="1_yw30f"]
+[ext_resource type="AudioStream" uid="uid://hawvt1va251h" path="res://audio/sounds/closet_sound.wav" id="2_yllr7"]
 [ext_resource type="Script" uid="uid://bbmqnc3p7y0vm" path="res://player/camera_3d.gd" id="2_yw30f"]
+[ext_resource type="AudioStream" uid="uid://c3q13f27st7qg" path="res://audio/sounds/walk_sound.wav" id="3_wodsf"]
 [ext_resource type="PackedScene" uid="uid://6jwwyc1yk1v8" path="res://art/models/candle/candle.glb" id="4_qjkh3"]
 [ext_resource type="Texture2D" uid="uid://cqny2syr7iypv" path="res://art/models/candle/candle_light.png" id="5_boad6"]
 [ext_resource type="PackedScene" uid="uid://dw0oeihhypy1p" path="res://game/book/book.tscn" id="6_hg6s5"]
@@ -11,6 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://cl63ohp3r6yw3" path="res://game/book/question_page.tscn" id="7_rgyib"]
 [ext_resource type="Script" uid="uid://ciuujvhcsyr02" path="res://game/book/book_page.gd" id="8_2ieo8"]
 [ext_resource type="PackedScene" uid="uid://cnwdla265506b" path="res://game/book/minimap_page.tscn" id="9_yllr7"]
+[ext_resource type="AudioStream" uid="uid://dkoa2hiadmkqw" path="res://audio/sounds/answer_reveal.wav" id="11_ebec5"]
+[ext_resource type="AudioStream" uid="uid://btf4vkj6ltqu8" path="res://audio/sounds/ambient.mp3" id="14_kb6p2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(1, 2.3045654, 1)
@@ -78,6 +82,8 @@ shader_parameter/dither_strength = 0.3
 
 [node name="Player" type="CharacterBody3D" unique_id=416589987 groups=["Player"]]
 script = ExtResource("1_yw30f")
+closet_sound = ExtResource("2_yllr7")
+walking = ExtResource("3_wodsf")
 rotation_duration = 0.15
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1429702979]
@@ -158,6 +164,7 @@ viewport = NodePath("QuestionPage")
 canvas_item_default_texture_filter = 0
 
 [node name="QuestionPage" parent="Camera3D/RightHand/Book/right_page/QuestionPage" index="0" unique_id=474004322 node_paths=PackedStringArray("minimap", "ink_label", "answer_label")]
+evaporate_sound = ExtResource("11_ebec5")
 reveal_duration = 12.0
 far_steps = 6
 minimap = NodePath("../../../left_page/MinimapPage/Minimap")
@@ -188,6 +195,13 @@ horizontal_alignment = 2
 offset_right = 1366.0
 offset_bottom = 768.0
 mouse_filter = 2
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1427277278]
+stream = ExtResource("14_kb6p2")
+volume_db = 2.0
+unit_size = 44.08
+max_db = 6.0
+autoplay = true
 
 [editable path="Camera3D/RightHand/Book/left_page/MinimapPage"]
 [editable path="Camera3D/RightHand/Book/left_page/MinimapPage/Minimap"]
