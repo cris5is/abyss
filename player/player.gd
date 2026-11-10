@@ -73,8 +73,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		rotate_player(1, 1)
 	elif event.is_action_pressed("turn_around"):
 		rotate_player(-2, 2)
-	if event.is_action_pressed("blow"):
-		blow_out_candle()
 
 func blow_out_candle() -> void:
 	is_busy = true

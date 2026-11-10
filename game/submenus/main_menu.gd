@@ -19,7 +19,7 @@ var is_transitioning: bool = false
 var current_active_panel: Control = null
 
 var credits_data = [
-	{"name": "Cula Cristian", "desc": "Ideea de joc, Design, Vibe Coder.\n\nCeva citat de la mine."},
+	{"name": "Cula Cristian", "desc": "Ideea de proiect, Design, Vibe Coder.\n\nEu până am finisat inamicul să lucreze cum trebuie, mi-o ieșit ochii. Sănătate."},
 	{"name": "Ciobanu Ion", "desc": "Raport și documentarea proiectului, Testing, Polishing.\n\nCeva citat de la mine."},
 	{"name": "Cojocaru Alexandru", "desc": "Prezentarea proiectului, Testing\n\nCeva citat de la mine."}
 ]

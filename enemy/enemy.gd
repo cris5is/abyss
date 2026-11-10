@@ -403,7 +403,6 @@ func _closet_sequence(id: int) -> void:
 	if _move_tween:
 		_move_tween.kill()
 	_moving = false
-	visible = false
 
 	await _wait(randf_range(closet_delay_min, closet_delay_max))
 	if id != _run_id:
@@ -440,7 +439,7 @@ func _closet_lunge(id: int) -> void:
 	await _move_tween.finished
 	if id != _run_id:
 		return
-	_catch_now()
+	_start_candle_death()
 
 
 func _find_closet() -> Node3D:
