@@ -20,22 +20,3 @@ maze_height = 5
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.642797, 0, 0)
 
 [node name="WorldEnvironment" parent="." unique_id=2029472678 instance=ExtResource("5_dgpao")]
-
-[node name="UI" type="Control" parent="." unique_id=529951052]
-layout_mode = 3
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -1366.0
-offset_right = -980.0
-offset_bottom = 369.0
-grow_horizontal = 0
-
-[node name="enemy_debug" type="Label" parent="UI" unique_id=625979395]
-layout_mode = 0
-offset_left = 996.0
-offset_top = 287.0
-offset_right = 1361.0
-offset_bottom = 484.0
-text = "debug la enemy"
-horizontal_alignment = 2

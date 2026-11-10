@@ -174,6 +174,7 @@ func _ready() -> void:
 	_ensure_glitch_material()
 	for m in _meshes:
 		m.material_overlay = _glitch_mat
+	_enter_state(State.HUNTING)
 
 
 func setup(p_maze: MazeData, start_cell: Vector2i, p_player) -> void:

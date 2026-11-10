@@ -1,7 +1,6 @@
 class_name Player
 extends Node3D
 
-@onready var debug_label: Label = $Effects/DebugText
 @onready var camera_3d: CameraLook = $Camera3D
 @onready var left_hand : ItemSway = $Camera3D/LeftHand
 @onready var right_hand : ItemSway = $Camera3D/RightHand
@@ -75,12 +74,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		rotate_player(1, 1)
 	elif event.is_action_pressed("turn_around"):
 		rotate_player(-2, 2)
+	if event.is_action_pressed("blow"):
+		blow_out_candle()
 
 func blow_out_candle() -> void:
 	is_busy = true
+	GameManager.can_toggle_book=false
 	if book_ref and book_ref.is_reading:
 		book_ref.close_book()
-	AudioManager.play(blow_out_sound)
+	right_hand.tween_hide(0.3).finished.connect(func():
+				right_hand.hide())
+	AudioManager.play(blow_out_sound,0.0, Vector2i.ONE, 0.12)
 	for light in candle_lights:
 		if is_instance_valid(light):
 			create_tween().tween_property(light, "light_energy", 0.0, 0.12)

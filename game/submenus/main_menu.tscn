@@ -118,6 +118,7 @@ scale = Vector2(0.71, 0.71)
 texture = SubResource("CompressedTexture2D_qvrwf")
 
 [node name="MainButtons" type="Control" parent="Main_Menu" unique_id=1070643626]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -195,7 +196,6 @@ text = "The Abyss"
 vertical_alignment = 1
 
 [node name="PlaySubmenu" type="Control" parent="Main_Menu" unique_id=445579910]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -207,6 +207,19 @@ offset_bottom = 524.02
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("6_7hltw")
+
+[node name="ChooseCloset" type="Label" parent="Main_Menu/PlaySubmenu" unique_id=217063789]
+material = ExtResource("4_xxb0p")
+layout_mode = 0
+offset_left = 24.215004
+offset_top = 183.99998
+offset_right = 352.215
+offset_bottom = 213.99998
+theme = ExtResource("5_w81vr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_g4v7s")
+text = "Set closet spawn rate:"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ChooseInk" type="Label" parent="Main_Menu/PlaySubmenu" unique_id=374384359]
 material = ExtResource("4_xxb0p")
@@ -468,13 +481,11 @@ offset_right = 370.0
 offset_bottom = 571.0
 theme = ExtResource("5_w81vr")
 theme_override_font_sizes/font_size = 20
-text = "W,A,S,D -Movement
-W- Enter and leave closet
-LMB - Interact
-RMB - Toggle Book
-F11- Fullscreen toggle
-
-Find the exit as fast as you can. Don't let it see you. If it does, hide. Collect ink bottles to speak with the vessel and guide you through.
+text = "Find the exit as fast as you can.
+Don't let it see you.
+If it does, hide.
+Use the book at your advantage to coordonate in the maze.
+Find and use ink to speak with the vessels and get the information you wanted.
 
 Good luck ;) "
 autowrap_mode = 3
@@ -483,7 +494,7 @@ clip_text = true
 
 [node name="Art" type="AnimatedSprite2D" parent="Main_Menu" unique_id=1189932233]
 material = SubResource("ShaderMaterial_fairj")
-position = Vector2(881, 388.00003)
+position = Vector2(889.0001, 383.00003)
 scale = Vector2(0.36098313, 0.44806567)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"idle"

@@ -3,11 +3,11 @@ render_mode unshaded, cull_disabled, depth_draw_never;
 
 uniform sampler2D screen_tex : hint_screen_texture, filter_linear;
 uniform float intensity : hint_range(0.0, 1.0) = 0.0;
-uniform float chroma = 0.005;       // chromatic aberration, in screen UV (0.006 = about 8 px at 1366 wide)
+uniform float chroma = 0.002;       // chromatic aberration, in screen UV (0.006 = about 8 px at 1366 wide)
 uniform float max_shift = 0.2;     // metres a band can slide sideways (on screen)
-uniform float band_density = 54.0;  // bands per metre of height
-uniform float band_chance = 0.22;   // share of the bands displaced at a given moment
-uniform float tick_rate =48.0;     // how often the pattern changes
+uniform float band_density = 50.0;  // bands per metre of height
+uniform float band_chance = 0.3;   // share of the bands displaced at a given moment
+uniform float tick_rate =96.0;     // how often the pattern changes
 
 varying float v_shift;
 

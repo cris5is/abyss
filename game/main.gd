@@ -1,7 +1,6 @@
 extends Node3D
 @onready var player = $Player
 @onready var enemy=$Enemy
-@onready var enemy_debug=$UI/enemy_debug
 @onready var maze_level: MazeBuilder = $MazeLevel
 
 func _ready() -> void:
@@ -25,13 +24,3 @@ func _ready() -> void:
 		print("o mars")
 	else:
 		printerr("patare nu merge")
-		
-func _process(delta: float) -> void:
-	if not enemy:
-		return
-	var state_names = ["ROAMING", "DETECTING", "HUNTING", "SEARCHING"]
-	enemy_debug.text = """[DEBUG INAMIC]
-							Stare: %s
-							Pozitie: %s
-							Vede jucatorul: %s
-							""" % [state_names[enemy.state], enemy.cell, enemy._sees_player]
