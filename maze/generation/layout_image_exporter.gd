@@ -8,7 +8,6 @@ var offset: Vector2i = Vector2i.ZERO
 var has_exit: bool = false
 var exit_pos: Vector2i = Vector2i.ZERO
 
-
 @warning_ignore("integer_division")
 static func generate(maze: MazeData, cell_tex: Texture2D, corridor_tex: Texture2D,
 		exit_tex: Texture2D = null, exit_cell: Vector2i = Vector2i.ZERO,
@@ -81,20 +80,16 @@ static func generate(maze: MazeData, cell_tex: Texture2D, corridor_tex: Texture2
 	layout.image = img
 	return layout
 
-
 func cell_to_pixel(cell: Vector2) -> Vector2:
 	return Vector2(offset) + Vector2(cell.x * pitch.x, cell.y * pitch.y) + Vector2(cell_px) * 0.5
 
-
 func to_texture() -> ImageTexture:
 	return ImageTexture.create_from_image(image)
-
 
 static func _copy(src: Image) -> Image:
 	var dst := Image.new()
 	dst.copy_from(src)
 	return dst
-
 
 static func _readable(tex: Texture2D) -> Image:
 	var img: Image = tex.get_image()

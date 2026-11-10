@@ -28,14 +28,12 @@ var swap = -1
 var _hide_offset: float = 0.0
 var _hide_tween: Tween
 
-
 func tween_hide(duration: float) -> Tween:
 	if _hide_tween:
 		_hide_tween.kill()
 	_hide_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	_hide_tween.tween_property(self, "_hide_offset", -hide_distance, duration)
 	return _hide_tween
-
 
 func tween_show(duration: float) -> Tween:
 	if _hide_tween:
@@ -44,19 +42,17 @@ func tween_show(duration: float) -> Tween:
 	_hide_tween.tween_property(self, "_hide_offset", 0.0, duration)
 	return _hide_tween
 
-
 func set_hidden_instant() -> void:
 	if _hide_tween:
 		_hide_tween.kill()
 	_hide_offset = -hide_distance
+	
 func _ready() -> void:
 	original_pos_x = position.x
 	original_pos_y = position.y
 
-
 func set_look(ndc: Vector2) -> void:
 	_look_target = ndc
-
 
 func _process(delta: float) -> void:
 	_look = _look.lerp(_look_target, 1.0 - exp(-look_smoothing * delta))
@@ -65,7 +61,6 @@ func _process(delta: float) -> void:
 
 	_update_lowering()
 	position.y = original_pos_y + _bob_offset + _lower_offset + _hide_offset
-
 
 func _update_lowering() -> void:
 	var vp := get_viewport()
@@ -83,7 +78,6 @@ func _update_lowering() -> void:
 	_lower_tween.tween_property(self, "_lower_offset", target, lower_duration)\
 		.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
 
-
 func play_sway(delta_index: int, duration: float) -> void:
 	var multiplier = 1.0 if is_left_hand else 0.7
 	var target_pos_x = original_pos_x - (delta_index * sway_distance * multiplier)
@@ -93,7 +87,6 @@ func play_sway(delta_index: int, duration: float) -> void:
 		.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
 	tween.tween_property(self, "position:x", original_pos_x, duration * 0.6)\
 		.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
-
 
 func play_bob(duration: float) -> void:
 	var dir_multiplier = -0.7 if is_left_hand else -0.4

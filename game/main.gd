@@ -3,6 +3,7 @@ extends Node3D
 @onready var enemy=$Enemy
 @onready var enemy_debug=$UI/enemy_debug
 @onready var maze_level: MazeBuilder = $MazeLevel
+
 func _ready() -> void:
 	var maze = RecursiveBacktracker.generate(GameManager.maze_size,GameManager.maze_size, GameManager.ink_rate, GameManager.closet_rate)
 	player.setup(maze,Vector2i(GameManager.maze_size/2,GameManager.maze_size/2))
@@ -12,11 +13,11 @@ func _ready() -> void:
 	if question_page:
 		question_page.setup(maze, player, enemy)
 	else:
-		printerr("No QuestionPage found: is question_page.gd on the node in the player scene?")
+		printerr("No QuestionPage found")
 	if minimap_page:
 		minimap_page.setup(maze, player, player.camera_3d, enemy)
 	else:
-		printerr("No Minimap found: is minimap_page.gd on the node in the player scene?")
+		printerr("No Minimap found")
 
 	if maze_level:
 		maze_level.build_3d_maze(maze)

@@ -35,12 +35,10 @@ var default_cam_pos: Vector3 = Vector3(0, 1.5, 0)
 var left_hand_default_pos: Vector3
 var right_hand_default_pos: Vector3
 
-
 func setup(maze: MazeData, start: Vector2i) -> void:
 	maze_data_ref = maze
 	current_grid_pos = start
 	global_position = GridUtils.cell_to_world(start, global_position.y)
-
 
 func _ready() -> void:
 	white_fade_rect.modulate.a = 0.0
@@ -56,11 +54,6 @@ func _ready() -> void:
 	global_position = GridUtils.cell_to_world(current_grid_pos, global_position.y)
 	facing_index = randi_range(0, 3)
 	rotation.y = -facing_index * (PI / 2.0)
-
-
-func _process(_delta: float) -> void:
-	pass
-
 
 func _unhandled_input(event: InputEvent) -> void:
 	if is_busy:
@@ -83,7 +76,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("turn_around"):
 		rotate_player(-2, 2)
 
-
 func blow_out_candle() -> void:
 	is_busy = true
 	if book_ref and book_ref.is_reading:
@@ -94,7 +86,6 @@ func blow_out_candle() -> void:
 			create_tween().tween_property(light, "light_energy", 0.0, 0.12)
 	if candle_flame:
 		candle_flame.hide()
-
 
 func toggle_closet_interaction() -> void:
 	if not is_hiding:
@@ -188,7 +179,6 @@ func toggle_closet_interaction() -> void:
 			active_closet = null
 			GameManager.can_toggle_book = true
 
-
 func try_move_forward() -> void:
 	if not maze_data_ref:
 		printerr("Player nu are referința la MazeData!")
@@ -226,7 +216,6 @@ func try_move_forward() -> void:
 	current_grid_pos = target_grid_pos
 	is_busy = false
 
-
 func rotate_player(delta_index: int, time_multiplier) -> void:
 	is_busy = true
 
@@ -247,7 +236,6 @@ func rotate_player(delta_index: int, time_multiplier) -> void:
 	rotation.y = wrapf(rotation.y, -PI, PI)
 	is_busy = false
 
-
 func _is_looking_at_valid_closet() -> bool:
 	if not maze_data_ref:
 		return false
@@ -260,7 +248,6 @@ func _is_looking_at_valid_closet() -> bool:
 	var closet_current = maze_data_ref.get_closet_dir(current_grid_pos)
 	return closet_current == current_data["bit"]
 
-
 func _get_target_closet_node() -> Node3D:
 	var current_data = maze_data_ref.DIRECTION_DATA[facing_index]
 
@@ -269,7 +256,6 @@ func _get_target_closet_node() -> Node3D:
 			if child.grid_pos == current_grid_pos and child.dir_bit == current_data["bit"]:
 				return child
 	return null
-
 
 func exit_sequence(win_scene_path: String, door_pos: Vector3) -> void:
 	set_physics_process(false)

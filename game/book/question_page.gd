@@ -1,8 +1,10 @@
 class_name QuestionPage
 extends Control
 const DIR_NAMES: Array[String] = ["North", "East", "South", "West"]
+
 @export_group("Sounds")
 @export var evaporate_sound: AudioStream 
+
 @export_group("Look")
 @export var ink_material: ShaderMaterial
 @export var start_threshold: float = 0.365
@@ -120,8 +122,6 @@ func _set_locked(value: bool) -> void:
 	for option in _options:
 		option.set_locked(value)
 
-
-## Short feedback message (no lock).
 func _say(text: String) -> void:
 	_reveal(text, notice_hold, false)
 
@@ -163,7 +163,6 @@ func _half_answer(value: int, size: int) -> String:
 		return "Middle"
 	return "Yes" if float(value) < mid else "No"
 
-
 func _closeness_answer() -> String:
 	if _enemy == null:
 		return "..."
@@ -178,7 +177,6 @@ func _closeness_answer() -> String:
 	if steps <= far_steps:
 		return "Far."
 	return "Don't worry"
-
 
 func _player_cell() -> Vector2i:
 	return GridUtils.world_to_cell(_player.global_position)
@@ -198,7 +196,6 @@ func _try_reveal(option: InkOption, reveal: Callable) -> void:
 	await get_tree().create_timer(reveal_duration).timeout
 	option.set_threshold(start_threshold, evaporate_time)
 	option.busy = false
-
 
 func _refill(option: InkOption) -> void:
 	var used: Array[InkOption] = []

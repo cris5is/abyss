@@ -16,7 +16,9 @@ func _ready() -> void:
 
 func _on_maze_size_slider_value_changed(value: float) -> void:
 	maze_value_label.text = str(int(value))
+	
 func _on_ink_rate_slider_value_changed(value: float) -> void:
 	ink_value_label.text = str(int(value))
+	
 func _on_closet_rate_slider_value_changed(value: float) -> void:
 	closet_value_label.text = str(int(value))

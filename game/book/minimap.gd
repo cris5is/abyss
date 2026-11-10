@@ -36,7 +36,6 @@ var _player: Node3D
 var _enemy: Node3D
 var _camera: Camera3D
 
-
 func _ready() -> void:
 	add_to_group("minimap_page")
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -101,7 +100,7 @@ func _fit_to_area(image_size: Vector2) -> void:
 	if integer_scale_up and s >= 1.0:
 		s = floorf(s)
 	_content.scale = Vector2(s, s)
-	_content.position = ((area_size - image_size * s) * 0.5).floor()  # centred in the area
+	_content.position = ((area_size - image_size * s) * 0.5).floor()
 	custom_minimum_size = area_size
 	size = area_size
 
@@ -133,7 +132,6 @@ func reveal_enemy(duration: float) -> void:
 	show_enemy = true
 	_fade_marker(_enemy_marker, duration, func(): show_enemy = false)
 
-
 func _fade_marker(marker: Sprite2D, duration: float, on_done: Callable) -> void:
 	marker.modulate.a = 0.0
 	var t := create_tween()
@@ -142,10 +140,8 @@ func _fade_marker(marker: Sprite2D, duration: float, on_done: Callable) -> void:
 	t.tween_property(marker, "modulate:a", 0.0, 0.5)
 	t.tween_callback(on_done)
 
-
 func _world_to_map(world: Vector3) -> Vector2:
 	return layout.cell_to_pixel(Vector2(world.x, world.z) / GridUtils.CELL_SIZE)
-
 
 func _make_marker(tex: Texture2D) -> Sprite2D:
 	var s := Sprite2D.new()

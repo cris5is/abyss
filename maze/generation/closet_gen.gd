@@ -8,7 +8,6 @@ func spawn_closets(maze: MazeData, parent_node: Node3D) -> void:
 				var dir_bit = d_data["bit"]
 				
 				if maze.has_wall(cell, dir_bit):
-					#if randf() < 1:
 					var closet = CLOSET_SCENE.instantiate()
 					parent_node.add_child(closet)
 						

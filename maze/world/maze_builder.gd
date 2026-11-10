@@ -2,7 +2,7 @@
 class_name MazeBuilder
 extends Node3D
 const CLOSET_SCENE = preload("res://maze/world/closet.tscn")
-const INK_SCENE = preload("res://maze/generation/ink_bottle.tscn")  # NEW: adjust the path if needed
+const INK_SCENE = preload("res://maze/generation/ink_bottle.tscn")
 @export var cell_scene: PackedScene = preload("res://maze/world/new_cell.tscn")
 
 @export var exit_scene: PackedScene = preload("res://maze/world/exit.tscn")
@@ -32,7 +32,6 @@ func build_3d_maze(maze: MazeData) -> void:
 		for x in range(maze.width):
 			var cell_coord = Vector2i(x, z)
 			
-			# 1. Instanțiem și configurăm celula labirintului
 			var cell_instance: NewCell = cell_scene.instantiate() as NewCell
 			add_child(cell_instance)
 			cell_instance.position = Vector3(x * cell_size, 0, z * cell_size)
@@ -67,7 +66,6 @@ func build_3d_maze(maze: MazeData) -> void:
 		var exit_coord = Vector2i(int(maze.width / 2), 0)
 		add_child(exit_instance)
 		exit_instance.position = Vector3(exit_coord.x * cell_size, 0, exit_coord.y * cell_size)
-
 
 func _random_corner(closet_dir: int) -> Vector3:
 	var h := cell_size * 0.5 - ink_corner_inset

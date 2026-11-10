@@ -2,7 +2,6 @@ extends Node
 
 var _fades: Dictionary = {}
 
-
 func play(stream: AudioStream, volume_db: float = 0.0, pitch_range: Vector2 = Vector2.ONE, offset: float = 0.0,
 		bus: StringName = &"Master") -> AudioStreamPlayer:
 	if stream == null:
@@ -16,7 +15,6 @@ func play(stream: AudioStream, volume_db: float = 0.0, pitch_range: Vector2 = Ve
 	player.finished.connect(player.queue_free)
 	player.play(offset)
 	return player
-
 
 func play_3d(stream: AudioStream, world_position: Vector3, volume_db: float = 0.0,
 		pitch_range: Vector2 = Vector2.ONE, offset: float = 0.0, unit_size: float = 12.0, max_distance: float = 80.0,
@@ -36,7 +34,6 @@ func play_3d(stream: AudioStream, world_position: Vector3, volume_db: float = 0.
 	player.play(offset)
 	return player
 
-
 func play_loop(stream: AudioStream, volume_db: float = 0.0, bound_to: Node = null,
 		bus: StringName = &"Master") -> AudioStreamPlayer:
 	if stream == null:
@@ -52,7 +49,6 @@ func play_loop(stream: AudioStream, volume_db: float = 0.0, bound_to: Node = nul
 		bound_to.tree_exited.connect(player.queue_free)
 	return player
 
-
 func fade_volume(player: AudioStreamPlayer, volume_db: float, time: float) -> void:
 	if not is_instance_valid(player):
 		return
@@ -63,7 +59,6 @@ func fade_volume(player: AudioStreamPlayer, volume_db: float, time: float) -> vo
 	var tween := create_tween()
 	tween.tween_property(player, "volume_db", volume_db, maxf(time, 0.01))
 	_fades[player] = tween
-
 
 func stop_all() -> void:
 	_fades.clear()

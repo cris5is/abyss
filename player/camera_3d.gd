@@ -125,6 +125,5 @@ func _mouse_ndc() -> Vector2:
 	n = n.clamp(Vector2(-1, -1), Vector2(1, 1))
 	return Vector2(_apply_dead_zone(n.x), _apply_dead_zone(n.y))
 
-
 func _apply_dead_zone(v: float) -> float:
 	return signf(v) * maxf(absf(v) - dead_zone, 0.0) / (1.0 - dead_zone)

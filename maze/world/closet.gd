@@ -8,10 +8,10 @@ var dir_bit: int
 func setup_wall_alignment(p_dir_bit: int) -> void:
 	dir_bit = p_dir_bit
 	match dir_bit:
-		MazeData.N: rotation.y = 0.0      # Nord
-		MazeData.S: rotation.y = PI     # Sud
-		MazeData.E: rotation.y = -PI / 2 # Est
-		MazeData.W: rotation.y = PI / 2  # Vest
+		MazeData.N: rotation.y = 0.0
+		MazeData.S: rotation.y = PI
+		MazeData.E: rotation.y = -PI / 2 
+		MazeData.W: rotation.y = PI / 2
 
 func play_interact_animation() -> void:
 	if anim.has_animation("Enter_Exit"):

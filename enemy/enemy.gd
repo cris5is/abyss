@@ -674,13 +674,11 @@ func _random_cell_in_ring(center: Vector2i, min_r: int, max_r: int) -> Vector2i:
 		return center
 	return candidates.pick_random()
 
-
 func _bit_to_dir(bit: int) -> Vector2i:
 	for entry in MazeData.DIRECTION_DATA:
 		if entry["bit"] == bit:
 			return entry["dir"]
 	return Vector2i.ZERO
-
 
 ## The idle loop: only (re)started if it is not already running, so it never restarts mid-loop.
 func _play_loop(anim_name: StringName) -> void:

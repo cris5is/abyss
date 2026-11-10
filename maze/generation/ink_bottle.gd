@@ -18,8 +18,8 @@ void vertex() {
 	vec3 c = (MODELVIEW_MATRIX * vec4(center, 1.0)).xyz;
 
 	vec2 dir = vp.xy - c.xy;
-	vp.xy += normalize(dir + vec2(0.00001)) * thickness;  // grow sideways, no normals
-	vp.xyz += normalize(vp.xyz) * depth_push;            // go behind the model along the view ray
+	vp.xy += normalize(dir + vec2(0.00001)) * thickness;
+	vp.xyz += normalize(vp.xyz) * depth_push;
 
 	POSITION = PROJECTION_MATRIX * vp;
 }
@@ -38,7 +38,6 @@ var _player: Player
 var _hovered: bool = false
 var _outlined: bool = false
 
-
 func _ready() -> void:
 	input_ray_pickable = true
 	for node in find_children("*", "MeshInstance3D", true, false):
@@ -48,13 +47,11 @@ func _ready() -> void:
 	mouse_exited.connect(func(): _hovered = false)
 	input_event.connect(_on_input_event)
 
-
 func _process(_delta: float) -> void:
 	
 	var want_outline := _hovered and _can_interact()
 	if want_outline != _outlined:
 		_set_outline(want_outline)
-
 
 func _can_interact() -> bool:
 	if GameManager.book_open:
@@ -74,14 +71,12 @@ func _set_outline(on: bool) -> void:
 		m.material_overlay = mat
 	_update_cursor(on)
 
-
 func _update_cursor(on: bool) -> void:
 	_active_count = max(_active_count + (1 if on else -1), 0)
 	if _active_count > 0:
 		Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 	else:
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
-
 
 func _exit_tree() -> void:
 	if _outlined:

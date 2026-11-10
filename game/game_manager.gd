@@ -12,7 +12,6 @@ var ink: int = 0:
 		ink = maxi(value, 0)
 		ink_changed.emit(ink)
 
-
 func add_ink(amount: int = 1) -> void:
 	ink += amount
 
