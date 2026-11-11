@@ -61,6 +61,10 @@ void fragment() {
 @export var roam_steps_before_repick: int = 6
 @export var roam_pause: float = 1.0
 
+@export_group("Leash")
+@export var leash_radius: int = 4
+@export var leash_time: float = 6.0
+
 @export_group("Sounds")
 @export var roam_scream: AudioStream
 @export var detection_sound: AudioStream
@@ -134,6 +138,7 @@ var _last_known: Vector2i
 var _lost_timer: float = 0.0
 var _vision_timer: float = 0.0
 var _scream_timer: float = 0.0
+var _leash_timer: float = 0.0
 var _closet_cell: Vector2i
 var _closet_dir: Vector2i = Vector2i.ZERO
 
@@ -205,6 +210,14 @@ func _process(delta: float) -> void:
 			_scream_timer = randf_range(roam_scream_min, roam_scream_max)
 			AudioManager.play_3d(roam_scream, global_position, 0.0, Vector2.ONE, 0.0, sound_unit_size, sound_max_distance)
 
+	if state == State.ROAMING and leash_radius > 0:
+		if _cell_distance(cell, _player_cell()) > leash_radius:
+			_leash_timer += delta
+			if _leash_timer >= leash_time:
+				_teleport_to_leash_ring()
+		else:
+			_leash_timer = 0.0
+
 	_vision_timer -= delta
 	if _vision_timer <= 0.0:
 		_vision_timer = 0.1
@@ -221,7 +234,7 @@ func _physics_process(_delta: float) -> void:
 		return
 	if _lunging:
 		if _hitbox_touches_player() or _flat_distance_to_view() <= lunge_hit_distance:
-			_catch_now()
+			_start_candle_death()
 		return
 	if state == State.CLOSET or player.is_hiding:
 		return
@@ -341,6 +354,7 @@ func _enter_state(new_state: State) -> void:
 	_run_id += 1
 	_lost_timer = 0.0
 	_lunging = false
+	_leash_timer = 0.0
 	var id := _run_id
 
 	var hunting := new_state == State.HUNTING
@@ -379,6 +393,8 @@ func _roam_loop(id: int) -> void:
 func _roam_target() -> Vector2i:
 	var biggest := maxi(maze.width, maze.height)
 	var radius := maxi(roam_min_radius + 1, roundi(biggest * roam_radius_ratio))
+	if leash_radius > 0:
+		radius = mini(radius, maxi(leash_radius, roam_min_radius + 1))
 	return _random_cell_in_ring(_player_cell(), roam_min_radius, radius)
 
 
@@ -420,8 +436,7 @@ func _closet_lunge(id: int) -> void:
 	_place_at_closet()
 
 	var closet := _find_closet()
-	if closet and closet.has_method("play_interact_animation"):
-		closet.play_interact_animation()
+		
 	AudioManager.play(closet_sound, 0.0, Vector2.ONE, closet_sound_offset)
 
 	await _wait(float(lunge_frame) / maxf(closet_anim_fps, 1.0))
@@ -439,6 +454,11 @@ func _closet_lunge(id: int) -> void:
 	await _move_tween.finished
 	if id != _run_id:
 		return
+	
+	if closet and closet.has_method("play_interact_animation"):
+		closet.play_interact_animation()
+	await get_tree().create_timer(0.69).timeout
+	closet.dim_light(closet.light)
 	_start_candle_death()
 
 
@@ -487,6 +507,45 @@ func _teleport_away() -> void:
 	_last_known = cell
 
 
+func _cell_distance(a: Vector2i, b: Vector2i) -> int:
+	return maxi(absi(a.x - b.x), absi(a.y - b.y))
+
+
+func _teleport_to_leash_ring() -> void:
+	var pc := _player_cell()
+	var hidden: Array[Vector2i] = []
+	var seen: Array[Vector2i] = []
+
+	for r in range(leash_radius, maxi(roam_min_radius, 1) - 1, -1):
+		for y in range(pc.y - r, pc.y + r + 1):
+			for x in range(pc.x - r, pc.x + r + 1):
+				if x < 0 or y < 0 or x >= maze.width or y >= maze.height:
+					continue
+				var c := Vector2i(x, y)
+				if _cell_distance(c, pc) != r:
+					continue
+				if GridBresenham.has_line_of_sight(c, pc, maze):
+					seen.append(c)
+				else:
+					hidden.append(c)
+		if not hidden.is_empty() or not seen.is_empty():
+			break
+
+	var pool: Array[Vector2i] = hidden if not hidden.is_empty() else seen
+	if pool.is_empty():
+		_leash_timer = 0.0
+		return
+
+	if _move_tween:
+		_move_tween.kill()
+	_moving = false
+	cell = pool.pick_random()
+	base_position = GridUtils.cell_to_world(cell, base_position.y)
+	global_position = base_position
+	_last_known = cell
+	_enter_state(State.ROAMING)
+
+
 func _start_candle_death() -> void:
 	if _caught:
 		return
@@ -497,9 +556,11 @@ func _start_candle_death() -> void:
 	_moving = false
 	visible = false
 	GameManager.can_toggle_book = false
+	
 	AudioManager.stop_all()
 	player.blow_out_candle()
-
+	if player.is_hiding:
+		player.toggle_closet_interaction()
 	await _wait(darkness_time)
 	_catch_now()
 

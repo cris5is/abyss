@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://qnir5mjmjwud" path="res://game/main.gd" id="1_oa506"]
 [ext_resource type="PackedScene" uid="uid://tcixmbdqrk8k" path="res://player/player.tscn" id="2_5un7r"]
 [ext_resource type="PackedScene" uid="uid://r25kty7sub3g" path="res://maze/maze_level.tscn" id="2_xtpaf"]
-[ext_resource type="AudioStream" uid="uid://b3xygilcqkrur" path="res://audio/sounds/bottle_pickup.mp3" id="3_dgpao"]
 [ext_resource type="PackedScene" uid="uid://s36p8t7h3rfv" path="res://enemy/enemy.tscn" id="4_vop5m"]
 [ext_resource type="PackedScene" uid="uid://cn7caltu6utdt" path="res://art/world_environment.tscn" id="5_dgpao"]
 
@@ -12,7 +11,6 @@ script = ExtResource("1_oa506")
 
 [node name="Player" parent="." unique_id=633808273 instance=ExtResource("2_5un7r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5594726, 0, 1.7459822)
-bottle_sound = ExtResource("3_dgpao")
 
 [node name="MazeLevel" parent="." unique_id=90842764 instance=ExtResource("2_xtpaf")]
 maze_width = 5
