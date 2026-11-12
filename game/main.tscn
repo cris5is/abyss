@@ -18,6 +18,7 @@ maze_height = 5
 
 [node name="Enemy" parent="." unique_id=1753545627 node_paths=PackedStringArray("player") instance=ExtResource("4_vop5m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.642797, 0, 0)
+lunge_hit_distance = 0.1
 player = NodePath("../Player")
 
 [node name="WorldEnvironment" parent="." unique_id=2029472678 instance=ExtResource("5_dgpao")]

@@ -70,6 +70,7 @@ void fragment() {
 @export var detection_sound: AudioStream
 @export var hunt_loop: AudioStream
 @export var closet_sound: AudioStream
+@export var closet_build_up: AudioStream
 @export var roam_scream_min: float = 8.0
 @export var roam_scream_max: float = 20.0
 @export var detection_volume_db: float = 0.0
@@ -91,7 +92,8 @@ void fragment() {
 @export var closet_stand_distance: float = 2.0
 @export var lunge_frame: int = 20
 @export var closet_anim_fps: float = 24.0
-@export var lunge_time: float = 0.3
+@export var lunge_time: float = 4.81
+
 @export var lunge_hit_distance: float = 1.2
 @export var retreat_min_distance: int = 5
 
@@ -425,6 +427,7 @@ func _closet_sequence(id: int) -> void:
 		return
 
 	if _saw_enter:
+		
 		await _closet_lunge(id)
 	else:
 		_teleport_away()
@@ -433,32 +436,22 @@ func _closet_sequence(id: int) -> void:
 
 
 func _closet_lunge(id: int) -> void:
-	_place_at_closet()
-
-	var closet := _find_closet()
-		
-	AudioManager.play(closet_sound, 0.0, Vector2.ONE, closet_sound_offset)
-
-	await _wait(float(lunge_frame) / maxf(closet_anim_fps, 1.0))
-	if id != _run_id:
-		return
-
 	visible = true
 	_set_effects(true)
-	_lunging = true
-
-	var target := _view_position()
-	_move_tween = create_tween()
-	_move_tween.tween_property(self, "base_position", Vector3(target.x, base_position.y, target.z), lunge_time)\
-		.set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
-	await _move_tween.finished
+	_walk(_player_cell(),id)
+	var closet := _find_closet()
 	if id != _run_id:
 		return
-	
+	_lunging=true
+	AudioManager.play(closet_build_up, 0.0, Vector2.ONE,0.0)
+	var _lunge_tween = create_tween()
+	_lunge_tween.tween_property(self, "global_position", Vector3(player.global_position.x, base_position.y, player.global_position.z), lunge_time)\
+		.set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN)
+	await _lunge_tween.finished
 	if closet and closet.has_method("play_interact_animation"):
 		closet.play_interact_animation()
 	await get_tree().create_timer(0.69).timeout
-	closet.dim_light(closet.light)
+	closet.dim_light_closet(closet.closet_light)
 	_start_candle_death()
 
 
@@ -668,7 +661,7 @@ func _walk(dest: Vector2i, id: int, max_steps: int = -1) -> bool:
 
 
 func _step_to(next: Vector2i, duration: float) -> void:
-	while _moving:
+	while _moving and is_inside_tree():
 		await get_tree().process_frame
 	_moving = true
 
@@ -682,7 +675,6 @@ func _step_to(next: Vector2i, duration: float) -> void:
 
 func _player_cell() -> Vector2i:
 	return GridUtils.world_to_cell(player.global_position)
-
 
 func _random_cell_in_ring(center: Vector2i, min_r: int, max_r: int) -> Vector2i:
 	var candidates: Array[Vector2i] = []
