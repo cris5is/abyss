@@ -2,15 +2,14 @@
 
 [ext_resource type="Script" uid="uid://c484jj8vxyqsu" path="res://maze/generation/ink_bottle.gd" id="1_yvnq4"]
 [ext_resource type="PackedScene" uid="uid://bw4ha52in45td" path="res://art/models/ink_bottle/ink_bottle.glb" id="2_tbwdf"]
-
-[sub_resource type="AudioStream" id="AudioStream_tqiix"]
+[ext_resource type="AudioStream" uid="uid://b3xygilcqkrur" path="res://audio/sounds/bottle_pickup.mp3" id="2_vc8a3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(0.48390198, 0.85272217, 0.4938469)
 
 [node name="InkBottle" type="Area3D" unique_id=1803649197]
 script = ExtResource("1_yvnq4")
-bottle_pickup = SubResource("AudioStream_tqiix")
+bottle_pickup = ExtResource("2_vc8a3")
 
 [node name="ink_bottle" parent="." unique_id=1405744984 instance=ExtResource("2_tbwdf")]
 transform = Transform3D(0.19, 0, 0, 0, 0.19, 0, 0, 0, 0.19, 0, 0, 0)

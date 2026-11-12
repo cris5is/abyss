@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://s36p8t7h3rfv"]
 
 [ext_resource type="Script" uid="uid://b1nvkbyitptve" path="res://enemy/enemy.gd" id="1_2mvqj"]
-[ext_resource type="AudioStream" uid="uid://cyaf2m3ne6p2d" path="res://audio/sounds/detection.wav" id="2_p200p"]
 [ext_resource type="Shader" uid="uid://dcm0wwrq07pl4" path="res://art/shaders/glitch_enemy.gdshader" id="2_ppra6"]
-[ext_resource type="AudioStream" uid="uid://cn60pap8k5iih" path="res://audio/sounds/hunt.wav" id="3_pmsee"]
-[ext_resource type="AudioStream" uid="uid://hawvt1va251h" path="res://audio/sounds/closet_sound.wav" id="4_1wwld"]
+[ext_resource type="AudioStream" uid="uid://bcxn0ynluxu8k" path="res://audio/sounds/enemy_roam.mp3" id="2_y5vj3"]
+[ext_resource type="AudioStream" uid="uid://by5kbj2mybhgs" path="res://audio/sounds/detection.mp3" id="3_5ffra"]
+[ext_resource type="AudioStream" uid="uid://cyhxjeyomtecf" path="res://audio/sounds/hunt.mp3" id="4_e355f"]
+[ext_resource type="AudioStream" uid="uid://4vi5bxpcddx8" path="res://audio/sounds/closet_found.mp3" id="5_78jik"]
 [ext_resource type="PackedScene" uid="uid://xqibvqtkmecd" path="res://art/models/enemy/enemy.glb" id="5_pmsee"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
@@ -12,10 +13,10 @@ size = Vector3(1, 1.9370117, 1)
 
 [node name="Enemy" type="CharacterBody3D" unique_id=1753545627 node_paths=PackedStringArray("hitbox")]
 script = ExtResource("1_2mvqj")
-roam_scream = ExtResource("3_pmsee")
-detection_sound = ExtResource("2_p200p")
-hunt_loop = ExtResource("3_pmsee")
-closet_sound = ExtResource("4_1wwld")
+roam_scream = ExtResource("2_y5vj3")
+detection_sound = ExtResource("3_5ffra")
+hunt_loop = ExtResource("4_e355f")
+closet_sound = ExtResource("5_78jik")
 hitbox = NodePath("Area3D")
 hitbox_radius = 3.5
 lunge_time = 4.0

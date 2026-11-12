@@ -4,6 +4,7 @@ const DIR_NAMES: Array[String] = ["North", "East", "South", "West"]
 
 @export_group("Sounds")
 @export var evaporate_sound: AudioStream 
+@export var scribble_sound: AudioStream 
 
 @export_group("Look")
 @export var ink_material: ShaderMaterial
@@ -190,6 +191,7 @@ func _try_reveal(option: InkOption, reveal: Callable) -> void:
 		return
 
 	reveal.call(reveal_duration)
+	AudioManager.play(scribble_sound, 0, Vector2(0.8, 1.1))
 	AudioManager.play(evaporate_sound, -3, Vector2(0.8, 1.1))
 	option.busy = true
 	option.set_threshold(busy_threshold, evaporate_time)
