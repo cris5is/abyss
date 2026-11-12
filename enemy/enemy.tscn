@@ -9,20 +9,22 @@
 [ext_resource type="PackedScene" uid="uid://xqibvqtkmecd" path="res://art/models/enemy/enemy.glb" id="5_pmsee"]
 [ext_resource type="AudioStream" uid="uid://dd4xf4ayxxry0" path="res://audio/sounds/closet_build_up.mp3" id="6_5ffra"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
-size = Vector3(1, 1.9370117, 1)
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_av3na"]
 
 [node name="Enemy" type="CharacterBody3D" unique_id=1753545627 node_paths=PackedStringArray("hitbox")]
 script = ExtResource("1_2mvqj")
+hunt_step_duration = 1.5
+hunt_step_cooldown = 0.4
+roam_pause = 0.1
 roam_scream = ExtResource("2_y5vj3")
 detection_sound = ExtResource("3_5ffra")
 hunt_loop = ExtResource("4_e355f")
 closet_sound = ExtResource("5_78jik")
 closet_build_up = ExtResource("6_5ffra")
 hitbox = NodePath("Area3D")
-hitbox_radius = 3.5
 lunge_time = 4.82
-lunge_hit_distance = 3.0
+jitter_hunt = 0.05
+jitter_idle = 0.02
 shake_strength = 0.025
 glitch_shader = ExtResource("2_ppra6")
 
@@ -35,9 +37,8 @@ omni_range = 1.168
 omni_attenuation = 0.58
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1712493741]
-transform = Transform3D(0.84035635, 0, 0, 0, 1.3340197, 0, 0, 0, 0.4421295, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=763641372]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("BoxShape3D_g4v7s")
+transform = Transform3D(0.81, 0, 0, 0, 0.81, 0, 0, 0, 0.81, 0, 1.3698437, 0)
+shape = SubResource("CapsuleShape3D_av3na")
 debug_color = Color(6.0644747e-06, 0.5837941, 0.68323255, 0.41960785)

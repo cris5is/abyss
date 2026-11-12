@@ -5,6 +5,7 @@ extends Control
 @export var credits_submenu: Control
 @export var tutorial_submenu: Control
 @export var scene_fader: Node
+@export var scribble_sound: AudioStream
 @onready var maze_size_slider: HSlider = $PlaySubmenu/TilesSlider
 @onready var maze_value_label: Label = $PlaySubmenu/TilesIndex
 @onready var ink_rate_slider: HSlider = $PlaySubmenu/InkSlider
@@ -110,6 +111,7 @@ func set_panel_shader_threshold(panel, value: float) -> void:
 			child.material.set_shader_parameter("outline_thickness", 0.0)
 
 func switch_to_panel(new_panel: Control) -> void:
+	AudioManager.play(scribble_sound,0.0, Vector2(0.9,1.1),0.3)
 	if is_transitioning or not new_panel or current_active_panel == new_panel:
 		return
 	is_transitioning = true
@@ -145,8 +147,10 @@ func _on_credits_button_pressed() -> void:
 
 func _on_tutorial_button_pressed() -> void:
 	switch_to_panel(tutorial_submenu)
+	
 func _on_exit_button_pressed() -> void:
 	get_tree().quit()
+	
 func _on_maze_size_slider_value_changed(value: float) -> void:
 	if maze_value_label:
 		maze_value_label.text = str(int(value))+"x"+str(int(value))
@@ -160,6 +164,7 @@ func _on_closet_rate_slider_value_changed(value: float) -> void:
 		closet_value_label.text = str(int(value))+"%"
 
 func _on_start_labyrinth_pressed() -> void:
+	AudioManager.play(scribble_sound,0.0, Vector2(0.9,1.1))
 	if is_transitioning:
 		return
 	is_transitioning = true
@@ -197,10 +202,12 @@ func _on_start_labyrinth_pressed() -> void:
 		await get_tree().process_frame
 
 func _on_credits_next_pressed() -> void:
+	AudioManager.play(scribble_sound,0.0, Vector2(0.9,1.1),0.3)
 	current_credit_index = (current_credit_index + 1) % credits_data.size()
 	update_credits_display()
 
 func _on_credits_prev_pressed() -> void:
+	AudioManager.play(scribble_sound,0.0, Vector2(0.9,1.1),0.3)
 	current_credit_index = (current_credit_index - 1 + credits_data.size()) % credits_data.size()
 	update_credits_display()
 
@@ -209,6 +216,7 @@ func update_credits_display() -> void:
 		credits_name_label.text = credits_data[current_credit_index]["name"]
 	if credits_desc_label and credits_data.size() > 0:
 		credits_desc_label.text = credits_data[current_credit_index]["desc"]
+		
 func _connect_button_safe(path: String, callable: Callable) -> void:
 	var btn = get_node_or_null(path)
 	if btn and btn is Button:

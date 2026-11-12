@@ -159,13 +159,10 @@ var _fx_tween: Tween
 var _shake_tween: Tween
 var _move_tween: Tween
 
-
 func _ready() -> void:
 	for node in find_children("*", "MeshInstance3D", true, false):
 		_meshes.append(node as MeshInstance3D)
-
 	_setup_hitbox()
-
 	_red_light = get_node_or_null("RedLight") as Light3D
 	if _red_light == null:
 		var light := OmniLight3D.new()
@@ -176,14 +173,11 @@ func _ready() -> void:
 		add_child(light)
 		_red_light = light
 	_red_light.light_energy = 0.0
-
 	_ensure_glitch_material()
 	for m in _meshes:
 		m.material_overlay = _glitch_mat
-
 	_hunt_player = AudioManager.play_loop(hunt_loop, hunt_loop_quiet_db, self)
 	_scream_timer = randf_range(roam_scream_min, roam_scream_max)
-
 
 func setup(p_maze: MazeData, start_cell: Vector2i, p_player) -> void:
 	maze = p_maze
@@ -195,7 +189,6 @@ func setup(p_maze: MazeData, start_cell: Vector2i, p_player) -> void:
 	EventBus.player_hid.connect(on_player_hid)
 	_prewarm_glitch()
 	_enter_state(State.ROAMING)
-
 
 func _process(delta: float) -> void:
 	if maze == null:
@@ -230,19 +223,13 @@ func _process(delta: float) -> void:
 		if _lost_timer >= lose_sight_time:
 			_enter_state(State.ROAMING)
 
-
 func _physics_process(_delta: float) -> void:
 	if maze == null or _caught:
-		return
-	if _lunging:
-		if _hitbox_touches_player() or _flat_distance_to_view() <= lunge_hit_distance:
-			_start_candle_death()
 		return
 	if state == State.CLOSET or player.is_hiding:
 		return
 	if _hitbox_touches_player():
 		_start_candle_death()
-
 
 func _setup_hitbox() -> void:
 	_hitbox = hitbox if hitbox else get_node_or_null("Hitbox") as Area3D
@@ -259,7 +246,6 @@ func _setup_hitbox() -> void:
 	_hitbox.add_child(shape)
 	add_child(_hitbox)
 
-
 func _hitbox_touches_player() -> bool:
 	for body in _hitbox.get_overlapping_bodies():
 		if _is_player(body):
@@ -269,17 +255,14 @@ func _hitbox_touches_player() -> bool:
 			return true
 	return false
 
-
 func _is_player(node: Node) -> bool:
 	return node == player or player.is_ancestor_of(node)
-
 
 func _view_position() -> Vector3:
 	var cam := get_viewport().get_camera_3d()
 	if cam:
 		return cam.global_position
 	return player.global_position
-
 
 func _flat_distance_to_view() -> float:
 	var d := _view_position() - global_position
@@ -293,11 +276,9 @@ func _update_facing(delta: float) -> void:
 		return
 	rotation.y = lerp_angle(rotation.y, _yaw_to(target), 1.0 - exp(-face_smoothing * delta))
 
-
 func _yaw_to(point: Vector3) -> float:
 	var d := point - global_position
 	return atan2(-d.x, -d.z) + deg_to_rad(model_forward_offset_deg)
-
 
 func _update_position(delta: float) -> void:
 	_jitter_timer -= delta
@@ -316,7 +297,6 @@ func _update_position(delta: float) -> void:
 			offset = right.normalized() * _jitter_scale * amount
 	global_position = base_position + offset
 
-
 func _update_vision() -> void:
 	_sees_player = _can_see_player()
 	if not _sees_player:
@@ -325,7 +305,6 @@ func _update_vision() -> void:
 	_lost_timer = 0.0
 	if state == State.ROAMING:
 		_enter_state(State.HUNTING)
-
 
 func _can_see_player() -> bool:
 	if player.is_hiding:
@@ -340,7 +319,6 @@ func _can_see_player() -> bool:
 
 	return false
 
-
 func on_player_hid(closet_cell: Vector2i, closet_dir: int) -> void:
 	if state != State.HUNTING:
 		return
@@ -349,7 +327,6 @@ func on_player_hid(closet_cell: Vector2i, closet_dir: int) -> void:
 	_saw_enter = _sees_player
 	player.hide_locked = true
 	_enter_state(State.CLOSET)
-
 
 func _enter_state(new_state: State) -> void:
 	state = new_state
@@ -379,7 +356,6 @@ func _enter_state(new_state: State) -> void:
 		State.CLOSET:
 			_closet_sequence(id)
 
-
 func _roam_loop(id: int) -> void:
 	while id == _run_id:
 		var dest := _roam_target()
@@ -391,14 +367,12 @@ func _roam_loop(id: int) -> void:
 		elif id == _run_id:
 			await get_tree().process_frame
 
-
 func _roam_target() -> Vector2i:
 	var biggest := maxi(maze.width, maze.height)
 	var radius := maxi(roam_min_radius + 1, roundi(biggest * roam_radius_ratio))
 	if leash_radius > 0:
 		radius = mini(radius, maxi(leash_radius, roam_min_radius + 1))
 	return _random_cell_in_ring(_player_cell(), roam_min_radius, radius)
-
 
 func _hunt_loop(id: int) -> void:
 	while id == _run_id:
@@ -415,7 +389,6 @@ func _hunt_loop(id: int) -> void:
 		await _wait(hunt_step_cooldown)
 		if id != _run_id:
 			return
-
 
 func _closet_sequence(id: int) -> void:
 	if _move_tween:
@@ -434,7 +407,6 @@ func _closet_sequence(id: int) -> void:
 		player.hide_locked = false
 		_enter_state(State.ROAMING)
 
-
 func _closet_lunge(id: int) -> void:
 	visible = true
 	_set_effects(true)
@@ -443,17 +415,15 @@ func _closet_lunge(id: int) -> void:
 	if id != _run_id:
 		return
 	_lunging=true
-	AudioManager.play(closet_build_up, 0.0, Vector2.ONE,0.0)
 	var _lunge_tween = create_tween()
-	_lunge_tween.tween_property(self, "global_position", Vector3(player.global_position.x, base_position.y, player.global_position.z), lunge_time)\
+	AudioManager.play(closet_build_up, 0.0, Vector2.ONE,0.0)
+	_lunge_tween.tween_property(self, "global_position", player.global_position, lunge_time)\
 		.set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN)
 	await _lunge_tween.finished
 	if closet and closet.has_method("play_interact_animation"):
 		closet.play_interact_animation()
-	await get_tree().create_timer(0.69).timeout
 	closet.dim_light_closet(closet.closet_light)
 	_start_candle_death()
-
 
 func _find_closet() -> Node3D:
 	if player.active_closet:
@@ -463,7 +433,6 @@ func _find_closet() -> Node3D:
 			return node
 	return null
 
-
 func _place_at_closet() -> void:
 	cell = _closet_cell
 	var wall := Vector3(_closet_dir.x, 0.0, _closet_dir.y)
@@ -471,7 +440,6 @@ func _place_at_closet() -> void:
 	base_position = Vector3(view.x, base_position.y, view.z) - wall * closet_stand_distance
 	global_position = base_position
 	rotation.y = _yaw_to(view)
-
 
 func _teleport_away() -> void:
 	var pc: Vector2i = player.current_grid_pos
@@ -499,10 +467,8 @@ func _teleport_away() -> void:
 	global_position = base_position
 	_last_known = cell
 
-
 func _cell_distance(a: Vector2i, b: Vector2i) -> int:
 	return maxi(absi(a.x - b.x), absi(a.y - b.y))
-
 
 func _teleport_to_leash_ring() -> void:
 	var pc := _player_cell()
@@ -537,7 +503,6 @@ func _teleport_to_leash_ring() -> void:
 	global_position = base_position
 	_last_known = cell
 	_enter_state(State.ROAMING)
-
 
 func _start_candle_death() -> void:
 	if _caught:
@@ -580,7 +545,6 @@ func _set_effects(on: bool) -> void:
 		_fx_tween.tween_property(_red_light, "light_energy", 0.0, glitch_fade_out)
 		_fx_tween.tween_method(_set_glitch_intensity, _glitch_value, 0.0, glitch_fade_out)
 
-
 func _ensure_glitch_material() -> void:
 	if _glitch_mat:
 		return
@@ -592,11 +556,9 @@ func _ensure_glitch_material() -> void:
 	_glitch_mat.shader = sh
 	_glitch_mat.set_shader_parameter("intensity", 0.0)
 
-
 func _set_glitch_intensity(value: float) -> void:
 	_glitch_value = value
 	_glitch_mat.set_shader_parameter("intensity", value)
-
 
 func _prewarm_glitch() -> void:
 	var cam: Camera3D = player.camera_3d if player else null
@@ -613,7 +575,6 @@ func _prewarm_glitch() -> void:
 		await get_tree().process_frame
 	dummy.queue_free()
 
-
 func _screen_shake(duration: float, strength: float) -> void:
 	var cam: Camera3D = player.camera_3d if player else null
 	if cam == null:
@@ -624,24 +585,20 @@ func _screen_shake(duration: float, strength: float) -> void:
 	_shake_tween.tween_method(_shake_step.bind(cam, strength), 0.0, 1.0, duration)
 	_shake_tween.tween_callback(_shake_reset.bind(cam))
 
-
 func _shake_step(progress: float, cam: Camera3D, strength: float) -> void:
 	var s := strength * (1.0 - progress)
 	cam.h_offset = randf_range(-s, s)
 	cam.v_offset = randf_range(-s, s)
 
-
 func _shake_reset(cam: Camera3D) -> void:
 	cam.h_offset = 0.0
 	cam.v_offset = 0.0
-
 
 func _path_to(dest: Vector2i) -> Array[Vector2i]:
 	var p: Array[Vector2i] = EnemyPathfinding.find_path(cell, dest, maze)
 	if not p.is_empty() and p[0] == cell:
 		p.pop_front()
 	return p
-
 
 func _walk(dest: Vector2i, id: int, max_steps: int = -1) -> bool:
 	var path := _path_to(dest)
@@ -659,7 +616,6 @@ func _walk(dest: Vector2i, id: int, max_steps: int = -1) -> bool:
 			return false
 	return id == _run_id
 
-
 func _step_to(next: Vector2i, duration: float) -> void:
 	while _moving and is_inside_tree():
 		await get_tree().process_frame
@@ -671,7 +627,6 @@ func _step_to(next: Vector2i, duration: float) -> void:
 		GridUtils.cell_to_world(cell, base_position.y), maxf(duration, 0.01))
 	await _move_tween.finished
 	_moving = false
-
 
 func _player_cell() -> Vector2i:
 	return GridUtils.world_to_cell(player.global_position)
@@ -689,19 +644,16 @@ func _random_cell_in_ring(center: Vector2i, min_r: int, max_r: int) -> Vector2i:
 		return center
 	return candidates.pick_random()
 
-
 func _bit_to_dir(bit: int) -> Vector2i:
 	for entry in MazeData.DIRECTION_DATA:
 		if entry["bit"] == bit:
 			return entry["dir"]
 	return Vector2i.ZERO
 
-
 func _play_loop(anim_name: StringName) -> void:
 	if anim and anim.has_animation(anim_name):
 		if not anim.is_playing() or anim.current_animation != anim_name:
 			anim.play(anim_name)
-
 
 func _wait(seconds: float) -> void:
 	await get_tree().create_timer(maxf(seconds, 0.0)).timeout

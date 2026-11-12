@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://duvlouhxrdmpw" path="res://game/submenus/main_menu.gd" id="1_0ab5v"]
 [ext_resource type="Shader" uid="uid://356cvqbw18xu" path="res://art/shaders/film_grain.gdshader" id="2_a8r2b"]
+[ext_resource type="AudioStream" uid="uid://ba8lvkfk01a4y" path="res://audio/sounds/scribble.mp3" id="2_qnjvg"]
 [ext_resource type="Material" uid="uid://bekhy6tay86i2" path="res://art/shaders/text_ink.tres" id="4_xxb0p"]
 [ext_resource type="Theme" uid="uid://bho2pbxger581" path="res://art/fonts/text_font1.tres" id="5_w81vr"]
 [ext_resource type="Script" uid="uid://bkeaqpojjttpn" path="res://game/submenus/play_submenu.gd" id="6_7hltw"]
@@ -102,6 +103,7 @@ play_submenu = NodePath("PlaySubmenu")
 credits_submenu = NodePath("CreditsSubmenu")
 tutorial_submenu = NodePath("TutorialSubmenu")
 scene_fader = NodePath("Fade")
+scribble_sound = ExtResource("2_qnjvg")
 
 [node name="Backdrop" type="ColorRect" parent="Main_Menu" unique_id=1373434578]
 layout_mode = 0
