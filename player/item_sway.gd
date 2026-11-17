@@ -59,7 +59,8 @@ func _process(delta: float) -> void:
 	rotation.y = _base_rot.y + _look.x * deg_to_rad(look_rotation_deg)
 	rotation.x = _base_rot.x + _look.y * deg_to_rad(look_rotation_deg)
 
-	_update_lowering()
+	if self.is_left_hand==0:
+		_update_lowering()
 	position.y = original_pos_y + _bob_offset + _lower_offset + _hide_offset
 
 func _update_lowering() -> void:

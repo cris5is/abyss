@@ -502,3 +502,13 @@ sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"idle"
 autoplay = "idle"
 frame_progress = 0.35479698
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=763449779]
+offset = Vector2(683, 384)
+
+[node name="InkTransition" type="ColorRect" parent="." unique_id=159401861]
+material = ExtResource("4_xxb0p")
+offset_right = 1366.0
+offset_bottom = 768.0
+mouse_filter = 2
+color = Color(0.008515002, 0.011369914, 0.01615153, 1)

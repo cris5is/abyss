@@ -6,6 +6,8 @@ extends Control
 @export var tutorial_submenu: Control
 @export var scene_fader: Node
 @export var scribble_sound: AudioStream
+@onready var camera:Camera2D=$"../Camera2D"
+@onready var ink_fade:ColorRect=$"../InkTransition"
 @onready var maze_size_slider: HSlider = $PlaySubmenu/TilesSlider
 @onready var maze_value_label: Label = $PlaySubmenu/TilesIndex
 @onready var ink_rate_slider: HSlider = $PlaySubmenu/InkSlider
@@ -29,6 +31,12 @@ var current_credit_index = 0
 var current_tutorial_index = 0
 
 func _ready() -> void:
+	camera.zoom=Vector2(1.0,1.0)
+	
+	ink_fade.material = ink_fade.material.duplicate()
+	ink_fade.material.set_shader_parameter("scale", 26)
+	ink_fade.material.set_shader_parameter("hole_threshold", 1.0)
+	
 	current_active_panel = main_panel
 	show_only_panel(main_panel)
 	
@@ -177,14 +185,21 @@ func _on_start_labyrinth_pressed() -> void:
 	GameManager.closet_rate = closet_spawn_rate
 
 	
-	var tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	var tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_method(
 		func(val): set_panel_shader_threshold(current_active_panel, val),
-		0.4, 1.0, 0.6
+		0.4, 1.0, 0.7
 	)
+	tween.tween_method(
+		func(val): set_panel_shader_threshold(ink_fade, val),
+		1.0, 0.0, 2
+	)
+	var zoom=create_tween()
+	zoom.tween_property(camera,"zoom",Vector2(1.5,1.5),2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	await tween.finished
 	
 	if scene_fader and scene_fader.has_method("fade_to_black"):
-		await scene_fader.fade_to_black(2)
+		await scene_fader.fade_to_black(1)
 		
 	var scene_path = "res://game/main.tscn"
 	ResourceLoader.load_threaded_request(scene_path)
