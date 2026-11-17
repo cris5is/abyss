@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://b3v77b3ve1kne" path="res://art/img/menu/menu_art/0077.png" id="14_kpaq8"]
 [ext_resource type="Texture2D" uid="uid://cwnsoc7i4lc74" path="res://art/img/menu/menu_art/0079.png" id="15_3otj1"]
 [ext_resource type="Texture2D" uid="uid://bmo0od7asm11s" path="res://art/img/menu/menu_art/0096.png" id="16_vhb5m"]
+[ext_resource type="Shader" uid="uid://bgcr4b5k6b4rp" path="res://art/shaders/posterize.gdshader" id="19_6ob8j"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qvrwf"]
 shader = ExtResource("2_a8r2b")
@@ -89,6 +90,10 @@ animations = [{
 "name": &"idle",
 "speed": 3.5
 }]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qnjvg"]
+shader = ExtResource("19_6ob8j")
+shader_parameter/levels = 4
 
 [node name="MainMenu" type="Node2D" unique_id=1004562367]
 
@@ -506,7 +511,15 @@ frame_progress = 0.35479698
 [node name="Camera2D" type="Camera2D" parent="." unique_id=763449779]
 offset = Vector2(683, 384)
 
+[node name="Posterize" type="ColorRect" parent="." unique_id=462231531]
+material = SubResource("ShaderMaterial_qnjvg")
+offset_right = 1366.0
+offset_bottom = 768.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="InkTransition" type="ColorRect" parent="." unique_id=159401861]
+visible = false
 material = ExtResource("4_xxb0p")
 offset_right = 1366.0
 offset_bottom = 768.0
