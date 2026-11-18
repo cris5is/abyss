@@ -88,7 +88,7 @@ func _on_input_event(_camera: Camera3D, event: InputEvent, _pos: Vector3, _norma
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		GameManager.add_ink(amount)
-		AudioManager.play(bottle_sound, -10.0,Vector2(0.9,1.1),0.23)
+		AudioManager.play(bottle_sound, -3.0,Vector2(0.9,1.1),0.23)
 		queue_free()
 
 static func _get_outline_material() -> ShaderMaterial:
