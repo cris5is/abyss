@@ -147,7 +147,7 @@ theme = ExtResource("5_w81vr")
 theme_type_variation = &"FlatButton"
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_wo36y")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_t606k")
-text = "Play"
+text = "Joacă"
 alignment = 0
 
 [node name="Tutorial" type="Button" parent="Main_Menu/MainButtons" unique_id=639894808]
@@ -172,7 +172,7 @@ offset_bottom = 149.0
 mouse_default_cursor_shape = 2
 theme = ExtResource("5_w81vr")
 theme_type_variation = &"FlatButton"
-text = "Credits"
+text = "Credite"
 flat = true
 alignment = 0
 
@@ -185,7 +185,7 @@ offset_bottom = 200.0
 mouse_default_cursor_shape = 2
 theme = ExtResource("5_w81vr")
 theme_type_variation = &"FlatButton"
-text = "Exit"
+text = "Ieșire"
 flat = true
 alignment = 0
 
@@ -199,10 +199,11 @@ offset_transform_enabled = true
 theme = ExtResource("5_w81vr")
 theme_override_font_sizes/font_size = 48
 theme_override_styles/focus = SubResource("StyleBoxEmpty_g4v7s")
-text = "The Abyss"
+text = "Abyss"
 vertical_alignment = 1
 
 [node name="PlaySubmenu" type="Control" parent="Main_Menu" unique_id=445579910]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -224,7 +225,7 @@ offset_right = 352.215
 offset_bottom = 213.99998
 theme = ExtResource("5_w81vr")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_g4v7s")
-text = "Set closet spawn rate:"
+text = "Generarea dulapurilor:"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -237,7 +238,7 @@ offset_right = 345.43
 offset_bottom = 95.0
 theme = ExtResource("5_w81vr")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_g4v7s")
-text = "Set ink spawn rate:"
+text = "Generarea cernelii:"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -329,7 +330,7 @@ theme = ExtResource("5_w81vr")
 theme_type_variation = &"FlatButton"
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_wo36y")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_t606k")
-text = "Back"
+text = "Înapoi"
 
 [node name="Start" type="Button" parent="Main_Menu/PlaySubmenu" unique_id=562114922]
 material = ExtResource("4_xxb0p")
@@ -355,7 +356,7 @@ offset_right = 342.43
 offset_bottom = -4.0
 theme = ExtResource("5_w81vr")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_g4v7s")
-text = "Choose maze size:"
+text = "Mărimea labirintului:"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -436,7 +437,7 @@ theme = ExtResource("5_w81vr")
 theme_type_variation = &"FlatButton"
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_wo36y")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_t606k")
-text = "Back"
+text = "Înapoi"
 
 [node name="DescriptionLabel" type="Label" parent="Main_Menu/CreditsSubmenu" unique_id=905054519]
 material = ExtResource("4_xxb0p")
@@ -455,7 +456,6 @@ autowrap_trim_flags = 0
 clip_text = true
 
 [node name="TutorialSubmenu" type="Control" parent="Main_Menu" unique_id=131914583]
-visible = false
 anchors_preset = 0
 offset_left = 215.0
 offset_top = 70.0
@@ -474,27 +474,27 @@ theme = ExtResource("5_w81vr")
 theme_type_variation = &"FlatButton"
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_wo36y")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_t606k")
-text = "Back
-
+text = "Înapoi
 "
 
 [node name="TextLabel" type="Label" parent="Main_Menu/TutorialSubmenu" unique_id=1677510577]
 material = ExtResource("4_xxb0p")
 custom_maximum_size = Vector2(329.05, 647.695)
 layout_mode = 0
-offset_left = 41.0
-offset_top = 116.0
-offset_right = 370.0
-offset_bottom = 571.0
+offset_left = 34.0
+offset_top = 56.0
+offset_right = 363.0
+offset_bottom = 511.0
 theme = ExtResource("5_w81vr")
-theme_override_font_sizes/font_size = 20
-text = "Find the exit as fast as you can.
-Don't let it see you.
-If it does, hide.
-Use the book at your advantage to coordonate in the maze.
-Find and use ink to speak with the vessels and get the information you wanted.
+theme_override_font_sizes/font_size = 25
+text = "Găsește ieșirea cât de repede poți.
+Nu lăsa să te vadă.
+Dacă te vede, ascunde-te.
+Folosește cartea în avantajul tău pentru a te coordona în labirint.
+Găsește și folosește cerneala pentru a obține informațiile necesare.
 
-Good luck ;) "
+Sănătate ;)"
+vertical_alignment = 1
 autowrap_mode = 3
 autowrap_trim_flags = 0
 clip_text = true

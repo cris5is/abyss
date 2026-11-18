@@ -3,13 +3,13 @@ extends AnalogButton
 signal activated(option: InkOption)
 enum Kind { TOP_HALF, LEFT_HALF, FACING, CLOSE, SHOW_MY_WAY, SHOW_ITS_GAZE, REFILL }
 const DEFAULTS := {
-	Kind.TOP_HALF:       { "text": "Am I in the TOP half of the map?",  "uses": 3 },
-	Kind.LEFT_HALF:      { "text": "Am I in the LEFT half of the map?", "uses": 3 },
-	Kind.FACING:         { "text": "Which way am I facing?",            "uses": 1 },
-	Kind.CLOSE:          { "text": "How close is it?",                  "uses": 1 },
-	Kind.SHOW_MY_WAY:    { "text": "Show my way",                       "uses": 0 },
-	Kind.SHOW_ITS_GAZE:  { "text": "Show its gaze",                     "uses": 0 },
-	Kind.REFILL:         { "text": "Refill the questions",              "uses": 0 },
+	Kind.TOP_HALF:       { "text": "Sunt în jumătatea de SUS a hărții?",  "uses": 3 },
+	Kind.LEFT_HALF:      { "text": "Sunt în jumătatea de STÂNGA a hărții?", "uses": 3 },
+	Kind.FACING:         { "text": "În care parte mă uit?",            "uses": 1 },
+	Kind.CLOSE:          { "text": "Cât îi de aproape?",                  "uses": 1 },
+	Kind.SHOW_MY_WAY:    { "text": "Arată-mi drumul.",                       "uses": 0 },
+	Kind.SHOW_ITS_GAZE:  { "text": "Aratâ-i viziunea.",                     "uses": 0 },
+	Kind.REFILL:         { "text": "Completează întrebarile.",              "uses": 0 },
 }
 
 @export var kind: Kind = Kind.TOP_HALF

@@ -23,8 +23,8 @@ var is_transitioning: bool = false
 var current_active_panel: Control = null
 
 var credits_data = [
-	{"name": "Cula Cristian", "desc": "Ideea de proiect, Design, Vibe Coder.\n\nEu până am finisat inamicul să lucreze cum trebuie, mi-o ieșit ochii. Sănătate."},
-	{"name": "Ciobanu Ion", "desc": "Raport și documentarea proiectului, Testing, Polishing.\n\nCeva citat de la mine."},
+	{"name": "Autori", "desc": "Cula Cristian - Vibe Coder, Designer \nCojocaru Alexandru - Prezentare, Polish, Testing\nCiobanu Ion - Raport, Documentare, Polish, Testing"},
+	{"name": "Instrumente folosite", "desc": "Godot\nBlender\nFL Studio\nAseprite\nPixabay\n"},
 	{"name": "Cojocaru Alexandru", "desc": "Prezentarea proiectului, Testing\n\nCeva citat de la mine."}
 ]
 var current_credit_index = 0

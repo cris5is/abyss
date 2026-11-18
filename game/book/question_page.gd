@@ -1,6 +1,6 @@
 class_name QuestionPage
 extends Control
-const DIR_NAMES: Array[String] = ["North", "East", "South", "West"]
+const DIR_NAMES: Array[String] = ["Nord", "Est", "Sud", "Vest"]
 
 @export_group("Sounds")
 @export var evaporate_sound: AudioStream 
@@ -88,7 +88,7 @@ func _play_ink_in() -> void:
 
 func _update_ink_label(amount: int) -> void:
 	if ink_label:
-		ink_label.text = "Ink: %d" % amount
+		ink_label.text = "Cerneală: %d" % amount
 
 func _reveal(text: String, hold: float, lock: bool) -> void:
 	if answer_label == null:
@@ -161,8 +161,8 @@ func _answer(kind: InkOption.Kind) -> String:
 func _half_answer(value: int, size: int) -> String:
 	var mid: float = (size - 1) / 2.0
 	if is_equal_approx(float(value), mid):
-		return "Middle"
-	return "Yes" if float(value) < mid else "No"
+		return "Mijloc"
+	return "Da" if float(value) < mid else "Nu"
 
 func _closeness_answer() -> String:
 	if _enemy == null:
@@ -174,10 +174,10 @@ func _closeness_answer() -> String:
 	if steps <= very_close_steps:
 		return "<O>"
 	if steps <= close_steps:
-		return "Close"
+		return "Aproape"
 	if steps <= far_steps:
-		return "Far."
-	return "Don't worry"
+		return "Departe"
+	return "Uită până ce"
 
 func _player_cell() -> Vector2i:
 	return GridUtils.world_to_cell(_player.global_position)
@@ -186,7 +186,7 @@ func _try_reveal(option: InkOption, reveal: Callable) -> void:
 	if option.busy or not reveal.is_valid():
 		return
 	if not GameManager.spend_ink(locator_cost):
-		_say("Not enough ink")
+		_say("N-ai cerneală")
 		option.pulse()
 		return
 
@@ -206,11 +206,11 @@ func _refill(option: InkOption) -> void:
 			used.append(o)
 
 	if used.is_empty():
-		_say("Nothing to refill")
+		_say("N-ai ce umple")
 		option.pulse()
 		return
 	if not GameManager.spend_ink(refill_cost):
-		_say("Not enough ink")
+		_say("N-ai cerneală")
 		option.pulse()
 		return
 
