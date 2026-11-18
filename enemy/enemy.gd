@@ -507,6 +507,8 @@ func _start_candle_death() -> void:
 	if player.is_hiding:
 		player.toggle_closet_interaction()
 	await _wait(darkness_time)
+	if player.fade:
+		await player.fade.fade_to_black(1.0)
 	_catch_now()
 
 

@@ -18,6 +18,7 @@
 [ext_resource type="AudioStream" uid="uid://ba8lvkfk01a4y" path="res://audio/sounds/scribble.mp3" id="12_wodsf"]
 [ext_resource type="AudioStream" uid="uid://btf4vkj6ltqu8" path="res://audio/sounds/ambient.mp3" id="14_kb6p2"]
 [ext_resource type="Texture2D" uid="uid://b51iegdl3odgf" path="res://game/submenus/controls.png" id="16_tqiix"]
+[ext_resource type="Script" uid="uid://g1dvpn70qh7c" path="res://game/submenus/fade.gd" id="18_c35mf"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(1, 2.3045654, 1)
@@ -215,6 +216,7 @@ mouse_filter = 2
 offset_right = 1366.0
 offset_bottom = 768.0
 mouse_filter = 2
+script = ExtResource("18_c35mf")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1427277278]
 stream = ExtResource("14_kb6p2")

@@ -208,7 +208,6 @@ func _on_start_labyrinth_pressed() -> void:
 	if scene_fader and scene_fader.has_method("fade_to_black"):
 		await scene_fader.fade_to_black(3)
 	
-	
 		
 	var scene_path = "res://game/main.tscn"
 	ResourceLoader.load_threaded_request(scene_path)

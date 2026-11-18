@@ -4,7 +4,7 @@ extends Node3D
 @onready var camera_3d: CameraLook = $Camera3D
 @onready var left_hand : ItemSway = $Camera3D/LeftHand
 @onready var right_hand : ItemSway = $Camera3D/RightHand
-@onready var white_fade_rect: ColorRect = $Effects/Fade
+@onready var fade: ColorRect = $Effects/Fade
 @onready var book_ref: Book = $Camera3D/RightHand/Book
 @onready var candle_lights: OmniLight3D= $Camera3D/CandleLight
 @onready var ambient_sound: AudioStreamPlayer3D=$AudioStreamPlayer3D
@@ -39,7 +39,7 @@ func setup(maze: MazeData, start: Vector2i) -> void:
 	global_position = GridUtils.cell_to_world(start, global_position.y)
 
 func _ready() -> void:
-	white_fade_rect.modulate.a = 0.0
+	fade.modulate.a = 0.0
 	left_hand.is_left_hand = 1
 	right_hand.is_left_hand = 0
 
@@ -273,11 +273,8 @@ func exit_sequence(win_scene_path: String, door_pos: Vector3) -> void:
 	var target_pos = Vector3(door_pos.x, global_position.y, door_pos.z - 2.2)
 	tween.tween_property(self, "global_position", target_pos, 0.8)
 
-	if white_fade_rect:
-		white_fade_rect.visible = true
-		white_fade_rect.modulate.a = 0.0
-		var fade_tween = create_tween()
-		fade_tween.tween_property(white_fade_rect, "modulate:a", 1.0, 1.0).set_delay(0.4)
+	if fade:
+		fade.fade_to_white(1.4)
 
 	await tween.finished
 	get_tree().change_scene_to_file(win_scene_path)
