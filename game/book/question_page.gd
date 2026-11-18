@@ -101,7 +101,7 @@ func _reveal(text: String, hold: float, lock: bool) -> void:
 
 	var ink := answer_label.material as ShaderMaterial
 	if ink and answer_label.modulate.a < 0.05:
-		ink.set_shader_parameter("hole_threshold", 1.0)  # start fully dissolved
+		ink.set_shader_parameter("hole_threshold", 1.0)
 
 	_answer_tween = create_tween()
 	_answer_tween.tween_property(answer_label, "modulate:a", 1.0, answer_fade_in)
@@ -177,7 +177,7 @@ func _closeness_answer() -> String:
 		return "Aproape"
 	if steps <= far_steps:
 		return "Departe"
-	return "Uită până ce"
+	return "👍"
 
 func _player_cell() -> Vector2i:
 	return GridUtils.world_to_cell(_player.global_position)

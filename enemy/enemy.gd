@@ -264,11 +264,6 @@ func _view_position() -> Vector3:
 		return cam.global_position
 	return player.global_position
 
-func _flat_distance_to_view() -> float:
-	var d := _view_position() - global_position
-	return Vector2(d.x, d.z).length()
-
-
 func _update_facing(delta: float) -> void:
 	var target := _view_position()
 	var d := target - global_position
@@ -432,14 +427,6 @@ func _find_closet() -> Node3D:
 		if "grid_pos" in node and node.grid_pos == _closet_cell:
 			return node
 	return null
-
-func _place_at_closet() -> void:
-	cell = _closet_cell
-	var wall := Vector3(_closet_dir.x, 0.0, _closet_dir.y)
-	var view := _view_position()
-	base_position = Vector3(view.x, base_position.y, view.z) - wall * closet_stand_distance
-	global_position = base_position
-	rotation.y = _yaw_to(view)
 
 func _teleport_away() -> void:
 	var pc: Vector2i = player.current_grid_pos
