@@ -23,9 +23,24 @@ var is_transitioning: bool = false
 var current_active_panel: Control = null
 
 var credits_data = [
-	{"name": "Autori", "desc": "Cula Cristian - Vibe Coder, Designer \nCojocaru Alexandru - Prezentare, Polish, Testing\nCiobanu Ion - Raport, Documentare, Polish, Testing"},
-	{"name": "Instrumente folosite", "desc": "Godot\nBlender\nFL Studio\nAseprite\nPixabay\n"},
-	{"name": "Cojocaru Alexandru", "desc": "Prezentarea proiectului, Testing\n\nCeva citat de la mine."}
+	{"name": "Autori", "desc": "Cula Cristian
+(Director, 80% Vibe Coder, Designer)
+
+Cojocaru Alexandru
+(Prezentare, Polish, Testing)
+
+Ciobanu Ion
+(Documentare, Raport, Polish, Testing)"},
+	{"name": "Instrumente", "desc": "Godot
+	(Dezvoltarea aplicației)
+	Blender
+	(Modelare 3D a obiectelor)
+	FL Studio
+	(Design de sunet)
+	Aseprite
+	(Crearea graficii 2D)
+	Pixabay
+	(Resurse Audio)"},
 ]
 var current_credit_index = 0
 
@@ -220,7 +235,7 @@ func _on_start_labyrinth_pressed() -> void:
 			break
 		elif status == ResourceLoader.THREAD_LOAD_FAILED:
 			is_transitioning = false
-			print("Eroare la încărcarea scenei principale!")
+			print("Error trans main")
 			break
 		await get_tree().process_frame
 
@@ -246,4 +261,4 @@ func _connect_button_safe(path: String, callable: Callable) -> void:
 		if not btn.pressed.is_connected(callable):
 			btn.pressed.connect(callable)
 	else:
-		print("ATENȚIE: Nu s-a găsit niciun buton la calea: ", path)
+		print("No path: ", path)

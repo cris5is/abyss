@@ -370,7 +370,6 @@ color = Color(0, 0, 0, 1)
 script = ExtResource("7_5ff6h")
 
 [node name="CreditsSubmenu" type="Control" parent="Main_Menu" unique_id=1155967907]
-visible = false
 anchors_preset = 0
 offset_left = 215.0
 offset_top = 70.0
@@ -415,23 +414,24 @@ material = ExtResource("4_xxb0p")
 custom_maximum_size = Vector2(441.64, 647.695)
 layout_mode = 0
 offset_left = 30.0
-offset_top = 47.0
+offset_top = 76.0
 offset_right = 367.0
-offset_bottom = 217.0
+offset_bottom = 246.0
 theme = ExtResource("5_w81vr")
 theme_override_font_sizes/font_size = 35
 text = "ceva interesant"
 horizontal_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
+uppercase = true
 
 [node name="Back" type="Button" parent="Main_Menu/CreditsSubmenu" unique_id=678384749]
 material = ExtResource("4_xxb0p")
 layout_mode = 0
 offset_left = 131.0
-offset_top = 526.0
+offset_top = 555.0
 offset_right = 269.0
-offset_bottom = 573.0
+offset_bottom = 602.0
 mouse_default_cursor_shape = 2
 theme = ExtResource("5_w81vr")
 theme_type_variation = &"FlatButton"
@@ -444,18 +444,26 @@ material = ExtResource("4_xxb0p")
 custom_maximum_size = Vector2(329.76, 640.87)
 layout_mode = 0
 offset_left = 35.0
-offset_top = 96.0
+offset_top = 125.0
 offset_right = 364.0
-offset_bottom = 430.0
+offset_bottom = 463.0
 theme = ExtResource("5_w81vr")
-theme_override_font_sizes/font_size = 29
-text = "ceva interesant rfegtyuvfwyfduvyfgcvuyi;
-degcruiywdgveryuvdwgeuiyrgdviuwyegrvdiyug"
+theme_override_font_sizes/font_size = 22
+text = "Cula Cristian
+(Director, Vibe Coder, Designer)
+
+Cojocaru Alexandru
+(Prezentare, Polish, Testing)
+
+Ciobanu Ion
+(Documentare, Raport, Polish, Testing)"
+horizontal_alignment = 1
 autowrap_mode = 3
 autowrap_trim_flags = 0
 clip_text = true
 
 [node name="TutorialSubmenu" type="Control" parent="Main_Menu" unique_id=131914583]
+visible = false
 anchors_preset = 0
 offset_left = 215.0
 offset_top = 70.0
