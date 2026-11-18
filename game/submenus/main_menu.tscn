@@ -519,7 +519,6 @@ mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="InkTransition" type="ColorRect" parent="." unique_id=159401861]
-visible = false
 material = ExtResource("4_xxb0p")
 offset_right = 1366.0
 offset_bottom = 768.0

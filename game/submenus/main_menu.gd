@@ -202,7 +202,7 @@ func _on_start_labyrinth_pressed() -> void:
 	)
 	tween.parallel().tween_method(
 		func(val): set_panel_shader_threshold(ink_fade, val),
-		1.0, 0.0, 2.0
+		1.0, 0.0, 2.5
 	)
 	tween.parallel().tween_property(camera,"zoom",Vector2(2,2),2)
 	if scene_fader and scene_fader.has_method("fade_to_black"):
