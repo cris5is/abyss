@@ -34,7 +34,7 @@ func play_3d(stream: AudioStream, world_position: Vector3, volume_db: float = 0.
 	player.play(offset)
 	return player
 
-func play_loop(stream: AudioStream, volume_db: float = 0.0, bound_to: Node = null,
+func play_loop(stream: AudioStream, volume_db: float = 0.0, bound_to: Node = null,offset: float = 0.0,
 		bus: StringName = &"Master") -> AudioStreamPlayer:
 	if stream == null:
 		return null
@@ -44,7 +44,7 @@ func play_loop(stream: AudioStream, volume_db: float = 0.0, bound_to: Node = nul
 	player.bus = bus
 	add_child(player)
 	player.finished.connect(player.play)
-	player.play()
+	player.play(offset)
 	if bound_to:
 		bound_to.tree_exited.connect(player.queue_free)
 	return player

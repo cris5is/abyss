@@ -16,5 +16,6 @@ func setup_wall_alignment(p_dir_bit: int) -> void:
 func play_interact_animation() -> void:
 	if anim.has_animation("Enter_Exit"):
 		anim.play("Enter_Exit")
+		
 func dim_light_closet(light:OmniLight3D):
 		light.create_tween().tween_property(light, "light_energy",0.0, 0.3)

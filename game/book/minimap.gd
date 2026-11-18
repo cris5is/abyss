@@ -5,7 +5,7 @@ extends Control
 @export var cell_texture: Texture2D
 @export var corridor_texture: Texture2D
 @export var player_icon: Texture2D
-@export var enemy_icon: Texture2D
+@export var enemy_icon: SpriteFrames
 @export var exit_texture: Texture2D
 
 @export_group("Size")
@@ -30,7 +30,7 @@ var _content: Control
 var _map: TextureRect
 var _exit_sprite: Sprite2D
 var _player_marker: Sprite2D
-var _enemy_marker: Sprite2D
+var _enemy_marker: AnimatedSprite2D
 
 var _player: Node3D
 var _enemy: Node3D
@@ -60,8 +60,8 @@ func _ready() -> void:
 	_exit_sprite.material = map_material
 	_content.add_child(_exit_sprite)
 
-	_enemy_marker = _make_marker(enemy_icon)
 	_player_marker = _make_marker(player_icon)
+	_enemy_marker = _make_animated_marker(enemy_icon)
 
 	set_process(false)
 
@@ -122,7 +122,7 @@ func _process(_delta: float) -> void:
 
 func _apply_marker_visibility() -> void:
 	_player_marker.visible = player_icon != null and show_player and _player != null
-	_enemy_marker.visible = enemy_icon != null and show_enemy and _enemy != null
+	_enemy_marker.visible = _enemy_marker.sprite_frames != null and show_enemy and _enemy != null
 
 func reveal_player(duration: float) -> void:
 	show_player = true
@@ -132,7 +132,7 @@ func reveal_enemy(duration: float) -> void:
 	show_enemy = true
 	_fade_marker(_enemy_marker, duration, func(): show_enemy = false)
 
-func _fade_marker(marker: Sprite2D, duration: float, on_done: Callable) -> void:
+func _fade_marker(marker: Node2D, duration: float, on_done: Callable) -> void:
 	marker.modulate.a = 0.0
 	var t := create_tween()
 	t.tween_property(marker, "modulate:a", 1.0, 0.3)
@@ -146,6 +146,13 @@ func _world_to_map(world: Vector3) -> Vector2:
 func _make_marker(tex: Texture2D) -> Sprite2D:
 	var s := Sprite2D.new()
 	s.texture = tex
-	s.visible = false
 	_content.add_child(s)
+	return s
+	
+func _make_animated_marker(tex: SpriteFrames) -> AnimatedSprite2D:
+	var s := AnimatedSprite2D.new()
+	s.sprite_frames = tex
+	s.scale=Vector2(0.8,0.8)
+	_content.add_child(s)
+	s.play("default")
 	return s

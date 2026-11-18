@@ -1,0 +1,46 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dr1px4cm4qvnw"]
+
+[ext_resource type="Texture2D" uid="uid://bhs733n7f6r2x" path="res://art/img/book_interface/enemy_locator_spritesheet.png" id="1_qa6pq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tnf0a"]
+atlas = ExtResource("1_qa6pq")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dnol2"]
+atlas = ExtResource("1_qa6pq")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_urv3y"]
+atlas = ExtResource("1_qa6pq")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_popio"]
+atlas = ExtResource("1_qa6pq")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4bsuc"]
+atlas = ExtResource("1_qa6pq")
+region = Rect2(128, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tnf0a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dnol2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_urv3y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_popio")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4bsuc")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]

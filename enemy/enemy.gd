@@ -176,7 +176,7 @@ func _ready() -> void:
 	_ensure_glitch_material()
 	for m in _meshes:
 		m.material_overlay = _glitch_mat
-	_hunt_player = AudioManager.play_loop(hunt_loop, hunt_loop_quiet_db, self)
+	_hunt_player = AudioManager.play_loop(hunt_loop, hunt_loop_quiet_db, self,0.06)
 	_scream_timer = randf_range(roam_scream_min, roam_scream_max)
 
 func setup(p_maze: MazeData, start_cell: Vector2i, p_player) -> void:

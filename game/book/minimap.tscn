@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dutx6r5ahydey" path="res://art/img/book_interface/cell_2d.png" id="2_uux3b"]
 [ext_resource type="Texture2D" uid="uid://cifffrhejm8n7" path="res://art/img/book_interface/cell_corridor_2d.png" id="3_35trg"]
 [ext_resource type="Texture2D" uid="uid://dhjfijllyaxpv" path="res://art/img/book_interface/player_locator.png" id="4_hpffd"]
-[ext_resource type="Texture2D" uid="uid://bbowwouk6bjv7" path="res://art/img/book_interface/enemy_locator.png" id="5_igmi4"]
+[ext_resource type="SpriteFrames" uid="uid://dr1px4cm4qvnw" path="res://art/img/book_interface/enemy_icon_anim.tres" id="5_igmi4"]
 [ext_resource type="Texture2D" uid="uid://b2lyg58tdq4u2" path="res://art/img/book_interface/exit_2d.png" id="6_35trg"]
 [ext_resource type="Material" uid="uid://bekhy6tay86i2" path="res://art/shaders/text_ink.tres" id="7_hpffd"]
 [ext_resource type="Texture2D" uid="uid://d14a7odct1ag5" path="res://art/img/book_interface/directions.png" id="8_igmi4"]
