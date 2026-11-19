@@ -30,6 +30,18 @@ window/size/viewport_height=768
 window/subwindows/embed_subwindows=false
 window/stretch/mode="canvas_items"
 
+[file_customization]
+
+folder_colors={
+"res://art/": "yellow",
+"res://audio/": "red",
+"res://core/": "green",
+"res://enemy/": "teal",
+"res://game/": "purple",
+"res://maze/": "gray",
+"res://player/": "orange"
+}
+
 [input]
 
 move_forward={
@@ -69,3 +81,4 @@ toggle_book={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+textures/vram_compression/import_etc2_astc=true

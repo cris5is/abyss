@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ukdb1anlcly3"
 path.s3tc="res://.godot/imported/candle_gold_handle.png-9bf35fd174c2887feb8830ea097ac04b.s3tc.ctex"
+path.etc2="res://.godot/imported/candle_gold_handle.png-9bf35fd174c2887feb8830ea097ac04b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://art/models/candle/candle_gold_handle.png"
-dest_files=["res://.godot/imported/candle_gold_handle.png-9bf35fd174c2887feb8830ea097ac04b.s3tc.ctex"]
+dest_files=["res://.godot/imported/candle_gold_handle.png-9bf35fd174c2887feb8830ea097ac04b.s3tc.ctex", "res://.godot/imported/candle_gold_handle.png-9bf35fd174c2887feb8830ea097ac04b.etc2.ctex"]
 
 [params]
 

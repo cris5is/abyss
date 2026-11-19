@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://drwqjjdp1mmj2"
 path.s3tc="res://.godot/imported/ink_bottle_bottle_stopper.png-613a1ec19d43f5d02b5f2e7a3a30d545.s3tc.ctex"
+path.etc2="res://.godot/imported/ink_bottle_bottle_stopper.png-613a1ec19d43f5d02b5f2e7a3a30d545.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://art/models/ink_bottle/ink_bottle_bottle_stopper.png"
-dest_files=["res://.godot/imported/ink_bottle_bottle_stopper.png-613a1ec19d43f5d02b5f2e7a3a30d545.s3tc.ctex"]
+dest_files=["res://.godot/imported/ink_bottle_bottle_stopper.png-613a1ec19d43f5d02b5f2e7a3a30d545.s3tc.ctex", "res://.godot/imported/ink_bottle_bottle_stopper.png-613a1ec19d43f5d02b5f2e7a3a30d545.etc2.ctex"]
 
 [params]
 

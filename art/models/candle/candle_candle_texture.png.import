@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://6r5a2d7n06sh"
 path.s3tc="res://.godot/imported/candle_candle_texture.png-0474f076c71935103aa49219e18ea701.s3tc.ctex"
+path.etc2="res://.godot/imported/candle_candle_texture.png-0474f076c71935103aa49219e18ea701.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://art/models/candle/candle_candle_texture.png"
-dest_files=["res://.godot/imported/candle_candle_texture.png-0474f076c71935103aa49219e18ea701.s3tc.ctex"]
+dest_files=["res://.godot/imported/candle_candle_texture.png-0474f076c71935103aa49219e18ea701.s3tc.ctex", "res://.godot/imported/candle_candle_texture.png-0474f076c71935103aa49219e18ea701.etc2.ctex"]
 
 [params]
 

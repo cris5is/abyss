@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dtjogsrb0xgok"
 path.s3tc="res://.godot/imported/wall_normal_map.png-1cc81bafccf635e6b0e0bf7d3c948d9f.s3tc.ctex"
+path.etc2="res://.godot/imported/wall_normal_map.png-1cc81bafccf635e6b0e0bf7d3c948d9f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/tiles/wall_normal_map.png"
-dest_files=["res://.godot/imported/wall_normal_map.png-1cc81bafccf635e6b0e0bf7d3c948d9f.s3tc.ctex"]
+dest_files=["res://.godot/imported/wall_normal_map.png-1cc81bafccf635e6b0e0bf7d3c948d9f.s3tc.ctex", "res://.godot/imported/wall_normal_map.png-1cc81bafccf635e6b0e0bf7d3c948d9f.etc2.ctex"]
 
 [params]
 

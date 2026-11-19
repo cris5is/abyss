@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dchbmuvt61vfk"
 path.s3tc="res://.godot/imported/book_book_page_margin.png-0e7ad69a5dcdb0cf6bfde3946e2f1b59.s3tc.ctex"
+path.etc2="res://.godot/imported/book_book_page_margin.png-0e7ad69a5dcdb0cf6bfde3946e2f1b59.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://art/models/book/book_book_page_margin.png"
-dest_files=["res://.godot/imported/book_book_page_margin.png-0e7ad69a5dcdb0cf6bfde3946e2f1b59.s3tc.ctex"]
+dest_files=["res://.godot/imported/book_book_page_margin.png-0e7ad69a5dcdb0cf6bfde3946e2f1b59.s3tc.ctex", "res://.godot/imported/book_book_page_margin.png-0e7ad69a5dcdb0cf6bfde3946e2f1b59.etc2.ctex"]
 
 [params]
 
