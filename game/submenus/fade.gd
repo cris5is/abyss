@@ -1,9 +1,13 @@
 extends ColorRect
 
 func _ready() -> void:
+	modulate.r=0
+	modulate.g=0
+	modulate.b=0
 	modulate.a = 1.0
 	visible = true
-	
+	await get_tree().create_timer(1.2).timeout
+
 	var tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_property(self, "modulate:a", 0.0, 0.6)
 	await tween.finished

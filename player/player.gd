@@ -39,7 +39,6 @@ func setup(maze: MazeData, start: Vector2i) -> void:
 	global_position = GridUtils.cell_to_world(start, global_position.y)
 
 func _ready() -> void:
-	fade.modulate.a = 0.0
 	left_hand.is_left_hand = 1
 	right_hand.is_left_hand = 0
 
