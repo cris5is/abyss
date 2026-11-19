@@ -12,18 +12,6 @@ const INK_SCENE = preload("res://maze/generation/ink_bottle.tscn")
 @export var maze_width: int = 10
 @export var maze_height: int = 10
 
-@export var rebuild_in_editor: bool = false:
-	set(value):
-		if value:
-			rebuild_in_editor = false
-			generate_in_editor()
-
-func generate_in_editor() -> void:
-	var maze = RecursiveBacktracker.generate(maze_width, maze_height, GameManager.ink_rate,GameManager.closet_rate)
-	LoopAdder.add_loops(maze, maze_width)
-	maze.print_box_ascii()
-	build_3d_maze(maze)
-
 func build_3d_maze(maze: MazeData) -> void:
 	for child in get_children():
 		child.queue_free()
