@@ -40,7 +40,9 @@ Ciobanu Ion
 	Aseprite
 	(Crearea graficii 2D)
 	Pixabay
-	(Resurse Audio)"},
+	(Resurse Audio)
+	OpenGameArt
+	(Tile-uri)"},
 ]
 var current_credit_index = 0
 

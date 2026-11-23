@@ -53,8 +53,6 @@ func open_book() -> void:
 
 	is_reading = true
 	GameManager.book_open = true
-	_prev_mouse_mode = Input.mouse_mode
-	Input.mouse_mode = Input.MOUSE_MODE_CONFINED
 	_go(1.0, func(): reading_started.emit())
 
 func close_book() -> void:
@@ -62,7 +60,6 @@ func close_book() -> void:
 		return
 	is_reading = false
 	GameManager.book_open = false
-	Input.mouse_mode = _prev_mouse_mode
 	_clear_pointer()
 	reading_ended.emit()
 	_go(0.0)
