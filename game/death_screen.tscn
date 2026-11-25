@@ -1,14 +1,27 @@
 [gd_scene format=3 uid="uid://ckpiaronead82"]
 
-[ext_resource type="Texture2D" uid="uid://bs7jnmvqrx4qm" path="res://art/img/menu/dead_screen/{0DA88B93-03A0-4B41-B7D4-0F13F45D965B}.png" id="1_8bowd"]
 [ext_resource type="Script" uid="uid://ukb7klilbr55" path="res://game/death_screen.gd" id="1_cop3f"]
+[ext_resource type="AudioStream" uid="uid://bpkv6f2k7x1ar" path="res://audio/sounds/gameover_sound.mp3" id="2_atkmj"]
+[ext_resource type="Texture2D" uid="uid://cmoxrexffnlvr" path="res://art/img/menu/dead_screen/gameover_screen.png" id="2_cop3f"]
+[ext_resource type="Script" uid="uid://g1dvpn70qh7c" path="res://game/submenus/fade.gd" id="3_j84e5"]
 
 [node name="DeathScreen" type="Node2D" unique_id=834005845]
 script = ExtResource("1_cop3f")
+sound = ExtResource("2_atkmj")
 
-[node name="Image" type="TextureRect" parent="." unique_id=1409945692]
-offset_left = 7.0
-offset_top = 14.0
-offset_right = 1345.0
-offset_bottom = 743.0
-texture = ExtResource("1_8bowd")
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1951066337]
+offset_right = 1366.0
+offset_bottom = 768.0
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=962273307]
+offset_left = 230.0
+offset_top = -6.0
+offset_right = 1127.9243
+offset_bottom = 751.0
+texture = ExtResource("2_cop3f")
+
+[node name="Fade" type="ColorRect" parent="." unique_id=641796287]
+offset_right = 1366.0
+offset_bottom = 768.0
+script = ExtResource("3_j84e5")
