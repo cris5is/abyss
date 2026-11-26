@@ -34,6 +34,7 @@ func fade_from_black(duration: float = 0.6) -> void:
 	var tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_property(self, "modulate:a", 0.0, duration)
 	await tween.finished
+	visible=false
 	
 func fade_to_white(duration: float = 0.6) -> void:
 	modulate.r=255

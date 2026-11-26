@@ -516,7 +516,7 @@ func _catch_now() -> void:
 	_caught = true
 	_run_id += 1
 	player_caught.emit()
-	get_tree().change_scene_to_file(death_scene_path)
+	Helper.load_scene(death_scene_path)
 
 
 func _set_effects(on: bool) -> void:

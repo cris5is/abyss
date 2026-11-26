@@ -276,4 +276,4 @@ func exit_sequence(win_scene_path: String, door_pos: Vector3) -> void:
 		fade.fade_to_white(1.4)
 
 	await tween.finished
-	get_tree().change_scene_to_file(win_scene_path)
+	Helper.load_scene(win_scene_path)

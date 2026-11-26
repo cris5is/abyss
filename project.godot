@@ -22,6 +22,7 @@ EventBus="*uid://bndpcefxmm8my"
 AudioManager="*uid://c5qlikpvo3x8q"
 GameManager="*uid://c5oqcyffblt2j"
 ButtonManager="*uid://bvex8fnc18rso"
+Helper="*uid://cqrfi0bodjpuc"
 
 [display]
 
