@@ -1,6 +1,4 @@
 shader_type canvas_item;
-// Uncomment so the ink soaks into the page instead of covering it:
-// render_mode blend_mul;
 
 uniform vec4 ink_color : source_color = vec4(0.04, 0.02, 0.01, 1.0);
 
