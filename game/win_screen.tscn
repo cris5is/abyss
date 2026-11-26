@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://dqofi1wd3mnp2"]
 
 [ext_resource type="Script" uid="uid://dfr3n2ooullh1" path="res://game/win_screen.gd" id="1_6epe3"]
-[ext_resource type="Texture2D" uid="uid://0tk6cirswe0q" path="res://art/img/menu/win screen/{A8696A6C-539C-428E-B47B-2AB672DF0C5D}.png" id="1_8rac4"]
+[ext_resource type="AudioStream" uid="uid://dllql1kvcxqnx" path="res://audio/sounds/winscreen_sound.mp3" id="2_ip362"]
+[ext_resource type="Texture2D" uid="uid://djo0p1nfxcg8y" path="res://art/img/menu/dead_screen/win_screen.png" id="3_duaxm"]
+[ext_resource type="Script" uid="uid://g1dvpn70qh7c" path="res://game/submenus/fade.gd" id="3_wgrna"]
 
 [node name="WinScreen" type="Node2D" unique_id=626201691]
 script = ExtResource("1_6epe3")
+sound = ExtResource("2_ip362")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=517025571]
 offset_right = 1366.0
@@ -14,4 +17,9 @@ color = Color(0, 0, 0, 1)
 [node name="TextureRect" type="TextureRect" parent="." unique_id=913739048]
 offset_right = 1359.0
 offset_bottom = 763.0
-texture = ExtResource("1_8rac4")
+texture = ExtResource("3_duaxm")
+
+[node name="Fade" type="ColorRect" parent="." unique_id=1479514119]
+offset_right = 1366.0
+offset_bottom = 768.0
+script = ExtResource("3_wgrna")
