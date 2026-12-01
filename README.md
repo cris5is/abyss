@@ -1,1 +1,1 @@
-this is 90% vibe-coded, refactor ts 
+this is 80% vibe-coded, refactor ts 
