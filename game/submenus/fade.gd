@@ -6,7 +6,7 @@ func _ready() -> void:
 	modulate.b=0
 	modulate.a = 1.0
 	visible = true
-	get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.5).timeout
 	var tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_property(self, "modulate:a", 0.0, 0.7)
 	await tween.finished
