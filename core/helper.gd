@@ -1,6 +1,5 @@
 extends Node
 
-
 func load_scene(scene_path:String):
 	ResourceLoader.load_threaded_request(scene_path)
 	
@@ -11,6 +10,6 @@ func load_scene(scene_path:String):
 			get_tree().change_scene_to_packed(ResourceLoader.load_threaded_get(scene_path))
 			break
 		elif status == ResourceLoader.THREAD_LOAD_FAILED:
-			print("Error trans main")
+			print("Error trans to {scene_path}")
 			break
 		await get_tree().process_frame

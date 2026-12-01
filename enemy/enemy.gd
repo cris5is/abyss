@@ -306,10 +306,7 @@ func _can_see_player() -> bool:
 		return false
 	var pc: Vector2i = player.current_grid_pos
 
-	if cell.x != pc.x and cell.y != pc.y:
-		return false
-
-	if GridBresenham.has_line_of_sight(cell, pc, maze):
+	if (cell.x == pc.x or cell.y == pc.y) and GridBresenham.has_line_of_sight(cell, pc, maze):
 		return true
 
 	return false

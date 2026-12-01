@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://tcixmbdqrk8k" path="res://player/player.tscn" id="2_5un7r"]
 [ext_resource type="PackedScene" uid="uid://r25kty7sub3g" path="res://maze/maze_level.tscn" id="2_xtpaf"]
 [ext_resource type="PackedScene" uid="uid://s36p8t7h3rfv" path="res://enemy/enemy.tscn" id="4_vop5m"]
-[ext_resource type="PackedScene" uid="uid://cn7caltu6utdt" path="res://art/world_environment.tscn" id="5_dgpao"]
 
 [node name="Main" type="Node3D" unique_id=959179555]
 script = ExtResource("1_oa506")
@@ -25,5 +24,3 @@ leash_radius = 3
 lunge_hit_distance = 0.1
 shake_strength = 0.03
 player = NodePath("../Player")
-
-[node name="WorldEnvironment" parent="." unique_id=2029472678 instance=ExtResource("5_dgpao")]
