@@ -1,12 +1,11 @@
 [gd_scene format=3 uid="uid://cf7p6xx6feud0"]
 
 [ext_resource type="Script" uid="uid://dtul38ul562h8" path="res://game/pure_aura.gd" id="1_prnff"]
-[ext_resource type="PackedScene" uid="uid://86kfx1k1oaj2" path="res://art/models/aurafarm/1.glb" id="2_4pj33"]
+[ext_resource type="PackedScene" uid="uid://xqibvqtkmecd" path="res://art/models/enemy/enemy.glb" id="2_4pj33"]
 [ext_resource type="PackedScene" uid="uid://2n38hm5utby" path="res://maze/world/closet.tscn" id="2_u4vv8"]
 [ext_resource type="PackedScene" uid="uid://6jwwyc1yk1v8" path="res://art/models/candle/candle.glb" id="4_4pj33"]
 [ext_resource type="Texture2D" uid="uid://cqny2syr7iypv" path="res://art/models/candle/candle_light.png" id="5_jtkne"]
 [ext_resource type="Environment" uid="uid://bko1vm76ddtsd" path="res://art/models/aurafarm/new_environment.tres" id="7_sc00l"]
-[ext_resource type="CameraAttributesPractical" uid="uid://bfbp5268vuns5" path="res://art/models/aurafarm/new_camera_attributes_practical.tres" id="8_87utn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hg6s5"]
 atlas = ExtResource("5_jtkne")
@@ -47,10 +46,13 @@ animations = [{
 [node name="PureAura" type="Node3D" unique_id=1802457441]
 script = ExtResource("1_prnff")
 
-[node name="1" parent="." unique_id=1030437521 instance=ExtResource("2_4pj33")]
-transform = Transform3D(-0.010976404, 0, -0.9999398, 0, 1, 0, 0.9999398, 0, -0.010976404, 0.980337, 0, 0)
+[node name="enemy" parent="." unique_id=724814967 instance=ExtResource("2_4pj33")]
+transform = Transform3D(0.052543707, 0, 0.9986186, 0, 1, 0, -0.9986186, 0, 0.052543707, 3.0826752, 0, 0)
 
 [node name="closet" parent="." unique_id=1956334744 instance=ExtResource("2_u4vv8")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=353990476]
+transform = Transform3D(0.32623553, -0.27195892, -0.90532243, 8.574789e-09, 0.95772076, -0.28769937, 0.94528854, 0.093857735, 0.31244248, -1.4654317, 0.839167, 0.20953143)
 
 [node name="candle" parent="." unique_id=1341464927 instance=ExtResource("4_4pj33")]
 transform = Transform3D(0.52, 0, 0, 0, 0.52, 0, 0, 0, 0.52, 0.37523484, 0, -0.3279792)
@@ -63,7 +65,7 @@ autoplay = "default"
 speed_scale = 1.435
 
 [node name="CandleLight" type="OmniLight3D" parent="candle" unique_id=382085093]
-transform = Transform3D(1.9230771, 0, 0, 0, 1.9230771, 0, 0, 0, 1.9230771, -0.23401704, 3.9838717, 0.22179177)
+transform = Transform3D(1.9230771, 0, 0, 0, 1.9230771, 0, 0, 0, 1.9230771, 0, 1.5052078, 0)
 light_color = Color(0.9789801, 0.70905817, 1.6942024e-05, 1)
 light_indirect_energy = 2.651
 light_volumetric_fog_energy = 5.123
@@ -73,13 +75,8 @@ shadow_bias = 1.368
 shadow_normal_bias = 1.282
 shadow_transmittance_bias = 2.304
 distance_fade_enabled = true
-omni_range = 12.528
-omni_attenuation = 1.563
+omni_range = 5.089
+omni_attenuation = 0.629
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=959093786]
-transform = Transform3D(-0.15846372, -0.12993737, -0.9787776, -0.020766413, 0.9915222, -0.12826721, 0.9871464, 1.8868986e-09, -0.15981863, 0.111424685, 2.1735933, -0.28126383)
-fov = 53.2
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1272589087]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=338511832]
 environment = ExtResource("7_sc00l")
-camera_attributes = ExtResource("8_87utn")
