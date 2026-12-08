@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cf7p6xx6feud0"]
+
+[ext_resource type="Script" uid="uid://dtul38ul562h8" path="res://game/pure_aura.gd" id="1_prnff"]
+[ext_resource type="PackedScene" uid="uid://xqibvqtkmecd" path="res://art/models/enemy/enemy.glb" id="2_4pj33"]
+[ext_resource type="PackedScene" uid="uid://cyx5nys3mi365" path="res://maze/world/new_cell.tscn" id="2_6vvxh"]
+[ext_resource type="PackedScene" uid="uid://2n38hm5utby" path="res://maze/world/closet.tscn" id="2_u4vv8"]
+
+[node name="PureAura" type="Node3D" unique_id=1802457441]
+script = ExtResource("1_prnff")
+
+[node name="enemy" parent="." unique_id=724814967 instance=ExtResource("2_4pj33")]
+transform = Transform3D(0.052543707, 0, 0.9986186, 0, 1, 0, -0.9986186, 0, 0.052543707, 3.0826752, 0, 0)
+
+[node name="closet" parent="." unique_id=1956334744 instance=ExtResource("2_u4vv8")]
+
+[node name="Cell" parent="." unique_id=1361026751 instance=ExtResource("2_6vvxh")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=353990476]
+transform = Transform3D(0.32623553, -0.27195892, -0.90532243, 8.574789e-09, 0.95772076, -0.28769937, 0.94528854, 0.093857735, 0.31244248, -1.4654317, 0.839167, 0.20953143)

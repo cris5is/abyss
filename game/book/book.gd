@@ -100,7 +100,7 @@ func _update_hover() -> void:
 		_send_motion(page, hit["pos"])
 
 func _input(event: InputEvent) -> void:
-	if InputMap.has_action(toggle_action) and event.is_action_pressed(toggle_action):
+	if InputMap.has_action(toggle_action) and event.is_action_pressed(toggle_action) and GameManager.can_toggle_book:
 		toggle()
 		get_viewport().set_input_as_handled()
 		return

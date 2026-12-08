@@ -386,13 +386,11 @@ func _closet_sequence(id: int) -> void:
 	if _move_tween:
 		_move_tween.kill()
 	_moving = false
-
 	await _wait(randf_range(closet_delay_min, closet_delay_max))
 	if id != _run_id:
 		return
 
 	if _saw_enter:
-		
 		await _closet_lunge(id)
 	else:
 		_teleport_away()

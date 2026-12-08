@@ -93,7 +93,7 @@ animations = [{
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qnjvg"]
 shader = ExtResource("19_6ob8j")
-shader_parameter/levels = 4
+shader_parameter/levels = 8
 
 [node name="MainMenu" type="Node2D" unique_id=1004562367]
 
@@ -516,9 +516,6 @@ animation = &"idle"
 autoplay = "idle"
 frame_progress = 0.35479698
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=763449779]
-offset = Vector2(683, 384)
-
 [node name="Posterize" type="ColorRect" parent="." unique_id=462231531]
 material = SubResource("ShaderMaterial_qnjvg")
 offset_right = 1366.0
@@ -532,3 +529,7 @@ offset_right = 1366.0
 offset_bottom = 768.0
 mouse_filter = 2
 color = Color(0.008515002, 0.011369914, 0.01615153, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=763449779]
+offset = Vector2(683, 384)
+zoom = Vector2(2, 2)

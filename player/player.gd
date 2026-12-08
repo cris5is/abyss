@@ -8,6 +8,7 @@ extends Node3D
 @onready var book_ref: Book = $Camera3D/RightHand/Book
 @onready var candle_lights: OmniLight3D= $Camera3D/CandleLight
 @onready var ambient_sound: AudioStreamPlayer3D=$AudioStreamPlayer3D
+@onready var hints: Label=$Effects/Hints
 const CLOSET_ANIM_SCENE = preload("res://player/animations/closet_animation.tscn")
 @export var closet_sound: AudioStream
 @export var walking: AudioStream
@@ -53,6 +54,8 @@ func _ready() -> void:
 	rotation.y = -facing_index * (PI / 2.0)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("hide_hints"):
+		hide_hints()
 	if is_busy:
 		return
 
@@ -72,7 +75,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		rotate_player(1, 1)
 	elif event.is_action_pressed("turn_around"):
 		rotate_player(-2, 2)
-
+func hide_hints():
+	hints.self_modulate.a=0.0
 func blow_out_candle() -> void:
 	is_busy = true
 	GameManager.can_toggle_book=false

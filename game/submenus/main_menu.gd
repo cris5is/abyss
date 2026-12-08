@@ -57,7 +57,7 @@ func _ready() -> void:
 	
 	posterize.material = posterize.material.duplicate()
 	if posterize.material and posterize.material is ShaderMaterial:
-		posterize.material.set_shader_parameter("levels", 25)
+		posterize.material.set_shader_parameter("levels", 8)
 	else:
 		printerr("Patare la material")
 	
@@ -211,7 +211,7 @@ func _on_start_labyrinth_pressed() -> void:
 	var tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_method(
 		func(val): posterize.material.set_shader_parameter("levels",val),
-		25.0, 1.0, 1.9
+		8.0, 1.0, 1.9
 	)
 	tween.parallel().tween_method(
 		func(val): set_panel_shader_threshold(current_active_panel, val),
@@ -221,7 +221,8 @@ func _on_start_labyrinth_pressed() -> void:
 		func(val): set_panel_shader_threshold(ink_fade, val),
 		1.0, 0.0, 2.5
 	)
-	tween.parallel().tween_property(camera,"zoom",Vector2(2,2),2)
+	tween.parallel().tween_property(camera,"zoom",Vector2(1.75,1.75),2)
+	tween.parallel().tween_property(camera,"position",Vector2(250,0),1.5)
 	if scene_fader and scene_fader.has_method("fade_to_black"):
 		await scene_fader.fade_to_black(3)
 	

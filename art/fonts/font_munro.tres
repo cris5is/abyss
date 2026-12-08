@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://k56vfgcrhy7w"]
+
+[ext_resource type="FontFile" uid="uid://dpahwu245qf2r" path="res://art/fonts/munro_small.ttf" id="1_u2dsj"]
+
+[resource]
+default_font = ExtResource("1_u2dsj")

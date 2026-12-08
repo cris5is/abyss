@@ -17,7 +17,7 @@
 [ext_resource type="AudioStream" uid="uid://cgnb41sym2bet" path="res://audio/sounds/answer_reveal.mp3" id="11_kb6p2"]
 [ext_resource type="AudioStream" uid="uid://ba8lvkfk01a4y" path="res://audio/sounds/scribble.mp3" id="12_wodsf"]
 [ext_resource type="AudioStream" uid="uid://btf4vkj6ltqu8" path="res://audio/sounds/ambient.mp3" id="14_kb6p2"]
-[ext_resource type="Texture2D" uid="uid://b51iegdl3odgf" path="res://game/submenus/controls.png" id="16_tqiix"]
+[ext_resource type="Theme" uid="uid://k56vfgcrhy7w" path="res://art/fonts/font_munro.tres" id="18_65viv"]
 [ext_resource type="Script" uid="uid://g1dvpn70qh7c" path="res://game/submenus/fade.gd" id="18_c35mf"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
@@ -78,6 +78,10 @@ resource_local_to_scene = true
 transparency = 1
 cull_mode = 2
 albedo_texture = SubResource("ViewportTexture_57qmd")
+
+[sub_resource type="LabelSettings" id="LabelSettings_cccjk"]
+line_spacing = 0.0
+font_size = 19
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rgyib"]
 shader = ExtResource("7_boad6")
@@ -198,13 +202,21 @@ text = ""
 
 [node name="Effects" type="CanvasLayer" parent="." unique_id=1818873271]
 
-[node name="Controls" type="TextureRect" parent="Effects" unique_id=926645885]
-self_modulate = Color(1, 1, 1, 0.28627452)
-offset_right = 245.0
-offset_bottom = 137.0
-texture = ExtResource("16_tqiix")
-expand_mode = 1
-stretch_mode = 4
+[node name="Hints" type="Label" parent="Effects" unique_id=1644542143]
+modulate = Color(1, 1, 1, 0.36862746)
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 304.0
+offset_bottom = 143.0
+theme = ExtResource("18_65viv")
+theme_override_font_sizes/font_size = 44
+text = "W,A,S,D - MISCARE SI ROTIRE
+W - INTERACTIUNEA CU DULAPUL
+RMB - DESCHIDEREA SI INCHIDEREA CARTII
+LMB - INTERACTIUNEA CU CARTEA SI CERNEALA
+"
+label_settings = SubResource("LabelSettings_cccjk")
+autowrap_mode = 3
 
 [node name="Dither" type="ColorRect" parent="Effects" unique_id=1689634890]
 material = SubResource("ShaderMaterial_rgyib")
