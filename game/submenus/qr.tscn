@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bko4mq1sr23ll"]
+
+[ext_resource type="Texture2D" uid="uid://mspxxkn26q4y" path="res://art/img/book_interface/qr.png" id="1_3fkqi"]
+[ext_resource type="Material" uid="uid://bekhy6tay86i2" path="res://art/shaders/text_ink.tres" id="2_v0tyi"]
+[ext_resource type="Theme" uid="uid://bho2pbxger581" path="res://art/fonts/text_font1.tres" id="3_5ohsp"]
+
+[node name="Qr" type="Control" unique_id=1319308515]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=19637421]
+self_modulate = Color(1.306, 1.306, 1.306, 1)
+layout_mode = 0
+offset_left = -45.0
+offset_top = -80.0
+offset_right = 723.0
+offset_bottom = 688.0
+texture = ExtResource("1_3fkqi")
+
+[node name="Label" type="Label" parent="." unique_id=1252042221]
+material = ExtResource("2_v0tyi")
+layout_mode = 0
+offset_left = 44.0
+offset_top = 593.0
+offset_right = 618.0
+offset_bottom = 672.0
+theme = ExtResource("3_5ohsp")
+theme_override_font_sizes/font_size = 40
+text = "QR-Cod la Repo de pe Github"
+horizontal_alignment = 1
+vertical_alignment = 1

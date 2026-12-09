@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://cf7p6xx6feud0"]
 
 [ext_resource type="Script" uid="uid://dtul38ul562h8" path="res://game/pure_aura.gd" id="1_prnff"]
-[ext_resource type="PackedScene" uid="uid://xqibvqtkmecd" path="res://art/models/enemy/enemy.glb" id="2_4pj33"]
-[ext_resource type="PackedScene" uid="uid://2n38hm5utby" path="res://maze/world/closet.tscn" id="2_u4vv8"]
+[ext_resource type="PackedScene" uid="uid://1ck3dlgw1c0" path="res://art/models/aurafarm/3.tscn" id="2_jtkne"]
 [ext_resource type="PackedScene" uid="uid://6jwwyc1yk1v8" path="res://art/models/candle/candle.glb" id="4_4pj33"]
 [ext_resource type="Texture2D" uid="uid://cqny2syr7iypv" path="res://art/models/candle/candle_light.png" id="5_jtkne"]
 [ext_resource type="Environment" uid="uid://bko1vm76ddtsd" path="res://art/models/aurafarm/new_environment.tres" id="7_sc00l"]
@@ -23,7 +22,7 @@ region = Rect2(64, 0, 32, 54)
 atlas = ExtResource("5_jtkne")
 region = Rect2(96, 0, 32, 54)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_2dbkv"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_jtkne"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -46,37 +45,37 @@ animations = [{
 [node name="PureAura" type="Node3D" unique_id=1802457441]
 script = ExtResource("1_prnff")
 
-[node name="enemy" parent="." unique_id=724814967 instance=ExtResource("2_4pj33")]
-transform = Transform3D(0.052543707, 0, 0.9986186, 0, 1, 0, -0.9986186, 0, 0.052543707, 3.0826752, 0, 0)
-
-[node name="closet" parent="." unique_id=1956334744 instance=ExtResource("2_u4vv8")]
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=353990476]
-transform = Transform3D(0.32623553, -0.27195892, -0.90532243, 8.574789e-09, 0.95772076, -0.28769937, 0.94528854, 0.093857735, 0.31244248, -1.4654317, 0.839167, 0.20953143)
+[node name="4" parent="." unique_id=1624318511 instance=ExtResource("2_jtkne")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.8280575)
 
 [node name="candle" parent="." unique_id=1341464927 instance=ExtResource("4_4pj33")]
-transform = Transform3D(0.52, 0, 0, 0, 0.52, 0, 0, 0, 0.52, 0.37523484, 0, -0.3279792)
+transform = Transform3D(0.27, 0, 0, 0, 0.27, 0, 0, 0, 0.27, -0.024322055, 1.6926411, 1.148942)
 
-[node name="light" type="AnimatedSprite3D" parent="candle" unique_id=1974967674]
-transform = Transform3D(0.04181137, 0, -0.39780876, 0, 0.39999998, 0, 0.39780876, 0, 0.04181137, 0, 0.92998147, 0)
+[node name="light" type="AnimatedSprite3D" parent="candle" unique_id=197440121]
+transform = Transform3D(0.39742497, 0, -0.04531449, 0, 0.39999998, 0, 0.04531449, 0, 0.39742497, 0, 0.92998147, 0)
 texture_filter = 0
-sprite_frames = SubResource("SpriteFrames_2dbkv")
+sprite_frames = SubResource("SpriteFrames_jtkne")
 autoplay = "default"
 speed_scale = 1.435
 
-[node name="CandleLight" type="OmniLight3D" parent="candle" unique_id=382085093]
-transform = Transform3D(1.9230771, 0, 0, 0, 1.9230771, 0, 0, 0, 1.9230771, 0, 1.5052078, 0)
+[node name="CandleLight" type="OmniLight3D" parent="candle" unique_id=479583000]
+transform = Transform3D(3.7037036, 0, 0, 0, 3.7037036, 0, 0, 0, 3.7037036, 0, 1.2714443, -1.02916)
 light_color = Color(0.9789801, 0.70905817, 1.6942024e-05, 1)
-light_indirect_energy = 2.651
-light_volumetric_fog_energy = 5.123
+light_energy = 0.428
+light_indirect_energy = 3.476
+light_volumetric_fog_energy = 5.504
 light_size = 0.01
-light_specular = 0.1
+light_bake_mode = 0
 shadow_bias = 1.368
 shadow_normal_bias = 1.282
 shadow_transmittance_bias = 2.304
 distance_fade_enabled = true
-omni_range = 5.089
-omni_attenuation = 0.629
+omni_range = 1.431
+omni_attenuation = 1.27
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=338511832]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=652735301]
+transform = Transform3D(-1, 2.414735e-15, -8.7422784e-08, -1.9070256e-10, 0.9999977, 0.0021814108, 8.742257e-08, 0.0021814108, -0.9999977, -0.048778772, 2.0461807, 0.48876238)
+fov = 59.423866
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1120483408]
 environment = ExtResource("7_sc00l")

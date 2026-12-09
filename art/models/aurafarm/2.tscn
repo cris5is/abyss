@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b0g1qfw1fmltr"]
+
+[ext_resource type="PackedScene" uid="uid://h33yyyvvr0he" path="res://art/models/aurafarm/2.glb" id="1_wlcer"]
+
+[node name="2" unique_id=617672824 instance=ExtResource("1_wlcer")]
+
+[node name="Skeleton3D" parent="metarig" parent_id_path=PackedInt32Array(617410134) index="0" unique_id=895854933]
+bones/11/rotation = Quaternion(-0.199838, -0.400336, 0.010126, 0.858623)
