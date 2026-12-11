@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c2drv4uro8xft"]
+
+[ext_resource type="PackedScene" uid="uid://bd5xcrndf4742" path="res://art/models/aurafarm/book_1.glb" id="1_s411c"]
+
+[node name="book_1" unique_id=254728986 instance=ExtResource("1_s411c")]
+
+[node name="Cube" parent="." index="0" unique_id=369878362]
+transform = Transform3D(0.7780254, -0.6282329, -1.4901161e-08, 0.5612326, 0.69504994, 0.449359, -0.28230208, -0.3496127, 0.89335126, 0, -1.6925381, 0)

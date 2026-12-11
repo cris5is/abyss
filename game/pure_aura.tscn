@@ -1,68 +1,27 @@
 [gd_scene format=3 uid="uid://cf7p6xx6feud0"]
 
 [ext_resource type="Script" uid="uid://dtul38ul562h8" path="res://game/pure_aura.gd" id="1_prnff"]
-[ext_resource type="PackedScene" uid="uid://1ck3dlgw1c0" path="res://art/models/aurafarm/3.tscn" id="2_jtkne"]
-[ext_resource type="PackedScene" uid="uid://6jwwyc1yk1v8" path="res://art/models/candle/candle.glb" id="4_4pj33"]
-[ext_resource type="Texture2D" uid="uid://cqny2syr7iypv" path="res://art/models/candle/candle_light.png" id="5_jtkne"]
+[ext_resource type="PackedScene" uid="uid://c2drv4uro8xft" path="res://art/models/aurafarm/book_1.tscn" id="2_6vvxh"]
+[ext_resource type="Theme" uid="uid://bho2pbxger581" path="res://art/fonts/text_font1.tres" id="5_jtkne"]
 [ext_resource type="Environment" uid="uid://bko1vm76ddtsd" path="res://art/models/aurafarm/new_environment.tres" id="7_sc00l"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hg6s5"]
-atlas = ExtResource("5_jtkne")
-region = Rect2(32, 0, 32, 54)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rgyib"]
-atlas = ExtResource("5_jtkne")
-region = Rect2(0, 0, 32, 54)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8t03j"]
-atlas = ExtResource("5_jtkne")
-region = Rect2(64, 0, 32, 54)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2ieo8"]
-atlas = ExtResource("5_jtkne")
-region = Rect2(96, 0, 32, 54)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_jtkne"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hg6s5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rgyib")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8t03j")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2ieo8")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
 
 [node name="PureAura" type="Node3D" unique_id=1802457441]
 script = ExtResource("1_prnff")
 
-[node name="4" parent="." unique_id=1624318511 instance=ExtResource("2_jtkne")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.8280575)
+[node name="book_1" parent="." unique_id=956377667 instance=ExtResource("2_6vvxh")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.8002014, -0.695)
 
-[node name="candle" parent="." unique_id=1341464927 instance=ExtResource("4_4pj33")]
-transform = Transform3D(0.27, 0, 0, 0, 0.27, 0, 0, 0, 0.27, -0.024322055, 1.6926411, 1.148942)
+[node name="Cube" parent="book_1" index="0" unique_id=369878362]
+transform = Transform3D(0.9850957, 0.17084688, 0, -0.16974685, 0.978753, 0, 0, 0, 1, -0.69472176, -0.107357115, 0)
 
-[node name="light" type="AnimatedSprite3D" parent="candle" unique_id=197440121]
-transform = Transform3D(0.39742497, 0, -0.04531449, 0, 0.39999998, 0, 0.04531449, 0, 0.39742497, 0, 0.92998147, 0)
-texture_filter = 0
-sprite_frames = SubResource("SpriteFrames_jtkne")
-autoplay = "default"
-speed_scale = 1.435
+[node name="AnimationPlayer" parent="book_1" index="1" unique_id=637768024]
+autoplay = &"FadeIN"
 
-[node name="CandleLight" type="OmniLight3D" parent="candle" unique_id=479583000]
-transform = Transform3D(3.7037036, 0, 0, 0, 3.7037036, 0, 0, 0, 3.7037036, 0, 1.2714443, -1.02916)
+[node name="CandleLight2" type="OmniLight3D" parent="." unique_id=2084473470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04864411, -0.6082041, -0.7201263)
 light_color = Color(0.9789801, 0.70905817, 1.6942024e-05, 1)
-light_energy = 0.428
-light_indirect_energy = 3.476
+light_energy = 0.623
+light_indirect_energy = 1.986
 light_volumetric_fog_energy = 5.504
 light_size = 0.01
 light_bake_mode = 0
@@ -70,12 +29,42 @@ shadow_bias = 1.368
 shadow_normal_bias = 1.282
 shadow_transmittance_bias = 2.304
 distance_fade_enabled = true
-omni_range = 1.431
-omni_attenuation = 1.27
+omni_range = 1.975
+omni_attenuation = 2.071
+
+[node name="CandleLight" type="OmniLight3D" parent="." unique_id=479583000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024322055, 1.4453847, -0.98681694)
+light_color = Color(0.9789801, 0.70905817, 1.6942024e-05, 1)
+light_energy = 0.898
+light_indirect_energy = 2.535
+light_volumetric_fog_energy = 5.504
+light_size = 0.01
+light_bake_mode = 0
+shadow_bias = 1.368
+shadow_normal_bias = 1.282
+shadow_transmittance_bias = 2.304
+distance_fade_enabled = true
+omni_range = 3.531
+omni_attenuation = 2.071
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=652735301]
-transform = Transform3D(-1, 2.414735e-15, -8.7422784e-08, -1.9070256e-10, 0.9999977, 0.0021814108, 8.742257e-08, 0.0021814108, -0.9999977, -0.048778772, 2.0461807, 0.48876238)
-fov = 59.423866
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7956359, 2.374)
+fov = 50.2
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1120483408]
 environment = ExtResource("7_sc00l")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1724628728]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1775824071]
+offset_left = 483.0
+offset_top = 318.0
+offset_right = 1155.0
+offset_bottom = 424.0
+theme = ExtResource("5_jtkne")
+theme_override_colors/font_color = Color(1, 0.69411767, 0, 1)
+theme_override_font_sizes/font_size = 67
+text = "ALEO, GARAJ?"
+vertical_alignment = 1
+
+[editable path="book_1"]
